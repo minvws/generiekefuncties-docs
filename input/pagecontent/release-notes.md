@@ -12,6 +12,7 @@ Every published version, with its guide, release notes and NPM package, is liste
 #### Significant changes:
 - Maintenance updates to FSH artifacts and local build tooling.
 - Payload types; the NL GF Payload Types value set directly includes HL7 endpoint-payload-type (`any` and `none`) and NL GF data categories, matching the Endpoint profile's existing coding requirement. It no longer imports the R4 example value set's IHE document-format codes, whose code system is unavailable during terminology expansion.
+- Care Services; **breaking:** the codes of the [NL GF Zorgvragen CodeSystem](CodeSystem-nl-gf-zorgvragen-cs.html) changed from hierarchical text codes (e.g. `aanvullende-zorg.leefstijlcoaching`) to 5-digit numeric codes, numbered from `10000` in the code system's order (e.g. `aanvullende-zorg` is `10000` and `aanvullende-zorg.leefstijlcoaching` is `10001`). The hierarchy and display names are unchanged. HealthcareService resources and searches using the previous codes must be updated.
 
 ### Version: 26.1.1
 - [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.1.1)
