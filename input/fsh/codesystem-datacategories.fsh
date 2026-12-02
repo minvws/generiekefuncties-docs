@@ -3,7 +3,6 @@ Id: nl-gf-data-categories-cs
 Title: "NL GF Data Categories CodeSystem"
 Description: "Local code system for data categories in NL Generic Functions, used in `Endpoint.payloadType`."
 * ^status = #active
-* ^experimental = true
 * ^caseSensitive = true
 * ^property[+].code = #path-query-param
 * ^property[=].description = "Relative path, optionally with query parameters, under the base URL in Endpoint.address at which the payload of this data category is offered, e.g. a FHIR resource type scoped by search parameters. A data category can have multiple values: e.g. an Endpoint with payloadType CareServiceEntities offers Organization, OrganizationAffiliation, Location, HealthcareService and Endpoint. Without a value, the payload is offered at Endpoint.address itself."

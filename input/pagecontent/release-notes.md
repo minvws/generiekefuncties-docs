@@ -4,15 +4,22 @@
 
 </div>
 
+Every published version, with its guide, release notes and NPM package, is listed in the [publication history](https://fhir.generiekefuncties.nl/history.html).
+
+### Version: 26.1.2
+- [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.1.2)
+- [Compare this version to 26.1.1](https://github.com/minvws/generiekefuncties-docs/compare/26.1.1...26.1.2)
+#### Significant changes:
+- Maintenance updates to FSH artifacts and local build tooling.
+- Payload types; the NL GF Payload Types value set directly includes HL7 endpoint-payload-type (`any` and `none`) and NL GF data categories, matching the Endpoint profile's existing coding requirement. It no longer imports the R4 example value set's IHE document-format codes, whose code system is unavailable during terminology expansion.
+
 ### Version: 26.1.1
-- [Implementation Guide](index.html)
 - [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.1.1)
 - [Compare this version to 26.1.0](https://github.com/minvws/generiekefuncties-docs/compare/26.1.0...26.1.1)
 #### Significant changes:
 - IG Publication improvements
 
 ### Version: 26.1.0
-- [Implementation Guide](https://fhir.generiekefuncties.nl/26.1.0/en/index.html)
 - [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.1.0)
 - [Compare this version to 26.0.0](https://github.com/minvws/generiekefuncties-docs/compare/26.0.0...26.1.0)
 #### Significant changes/Closed issues:
@@ -23,7 +30,6 @@
 - General; the canonical URL of this guide changed from `http://fhir.generiekefuncties.nl` to `https://fhir.generiekefuncties.nl`.
 
 ### Version: 26.0.0
-- [Implementation Guide](https://fhir.generiekefuncties.nl/26.0.0/en/index.html)
 - [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.0.0)
 - [Compare this version to 1.0.0](https://github.com/minvws/generiekefuncties-docs/compare/1.0.0...26.0.0)
 #### Significant changes/Closed issues:

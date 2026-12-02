@@ -2,9 +2,8 @@ CodeSystem: NlGfZorgvragenCS
 Id: nl-gf-zorgvragen-cs
 Title: "NL GF Zorgvragen CodeSystem"
 Description: "categorisering van zorgvragen, gebaseerd op de zorgvraagboom van de ZorgDomein verwijsapplicatie"
-* ^status = #draft
+* ^status = #active
 * ^content = #complete
-* ^experimental = true
 * ^caseSensitive = true
 * ^hierarchyMeaning = #grouped-by
 * #aanvullende-zorg "Additional care"

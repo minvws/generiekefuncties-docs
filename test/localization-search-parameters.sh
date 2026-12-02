@@ -35,7 +35,7 @@ done
 require_resource() {
   if [[ ! -f "${RESOURCES_DIR}/$1" ]]; then
     echo "Missing generated IG example: ${RESOURCES_DIR}/$1" >&2
-    echo "Generate the FHIR resources first (for example, with ./_genonce.sh)." >&2
+    echo "Generate the FHIR resources first (for example, with sushi .)." >&2
     exit 2
   fi
 }

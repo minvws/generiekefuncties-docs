@@ -1,5 +1,4 @@
 FROM eclipse-temurin:21-jdk-jammy
-LABEL maintainer="roland@headease.nl"
 
 # Install native compilation dependencies.
 RUN apt-get update -y && apt-get upgrade -y
@@ -13,23 +12,21 @@ RUN apt-get install -y nodejs
 RUN apt-get install -y ruby-full build-essential zlib1g-dev
 RUN gem install -N jekyll bundler
 
-# Build argument for IG Publisher version compatible with Nictiz/Simplifier profiles 
-# ARG PUBLISHER_VERSION=2.0.13
-# RUN curl -L https://github.com/HL7/fhir-ig-publisher/releases/download/${PUBLISHER_VERSION}/publisher.jar -o /usr/local/publisher.jar
-
-
 RUN mkdir /app
 WORKDIR /app
 
 # Install the FHIR Shorthand transfiler:
 RUN npm i -g fsh-sushi
 
-# Download the IG publisher.
-COPY ./_updatePublisher.sh .
-RUN bash ./_updatePublisher.sh -y
-RUN chmod +x *.sh *.bat
+RUN mkdir -p /opt/ig-publisher \
+    && curl -fL https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar \
+        -o /opt/ig-publisher/publisher.jar
+
+# Allow builds with the host UID/GID rather than root.
+RUN chmod 1777 /app
+ENV HOME=/tmp
 
 # Note: ig.ini and sushi-config.yaml should be mounted as volumes when running the container
 # This allows for configuration changes without rebuilding the image
 
-CMD ["bash", "_genonce.sh"]
+ENTRYPOINT ["java", "-Dfile.encoding=UTF-8", "-jar", "/opt/ig-publisher/publisher.jar", "-ig", "/app"]

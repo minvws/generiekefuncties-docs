@@ -3,7 +3,6 @@ Title: "COD163 Zorgzwaartepakket"
 Description: "Gecodeerde aanduiding van een zorgzwaartepakket uit iWlz COD163."
 * ^url = "https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/estafette/2.4/codelijsten/cod163"
 * ^status = #active
-* ^experimental = true
 * ^caseSensitive = true
 * ^content = #complete
 * #190 "9VV A: Geriatrische revalidatiezorg"

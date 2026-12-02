@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the publication history from a FHIR package list."""
+"""Generate the publication history page from a FHIR package list."""
 
 import json
 import sys
@@ -58,7 +58,8 @@ def render_history(package_list):
             f'<td><a href="{escape(path, quote=True)}">{escape(version)}</a></td>'
             f"<td>{escape(fhir_version)}</td>"
             f"<td>{escape(status)}</td>"
-            f"<td>{escape(description)}</td>"
+            f"<td>{escape(description)} "
+            f'<a href="{escape(path, quote=True)}/en/release-notes.html">Release notes</a></td>'
             f'<td><a href="{escape(path, quote=True)}/package.tgz">NPM package</a></td>'
             "</tr>"
         )
@@ -100,8 +101,8 @@ def render_history(package_list):
 
 def main():
     if len(sys.argv) != 3:
-        raise SystemExit("Usage: generate.py <package-list.json> <history.html>")
-    source, destination = map(Path, sys.argv[1:])
+        raise SystemExit("usage: generate.py <package-list.json> <history.html>")
+    source, destination = Path(sys.argv[1]), Path(sys.argv[2])
     with source.open(encoding="utf-8") as file:
         package_list = json.load(file)
     if not isinstance(package_list, dict):

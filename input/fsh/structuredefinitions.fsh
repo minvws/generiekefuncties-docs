@@ -4,7 +4,6 @@ Id: nl-gf-endpoint
 Title: "NL Generic Functions Endpoint Profile"
 Description: "Endpoint profile for electronic services, aligned with IHE mCSD Endpoint constraints and extended with a value set constraint on payloadType and connectionType."
 * ^extension[http://hl7.org/fhir/StructureDefinition/structuredefinition-compliesWithProfile].valueCanonical = "https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Endpoint"
-* ^experimental = true
 * implicitRules ..0 //compliance to https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Endpoint
 * extension contains https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.PurposeOfUse named purposeOfUse 0..* //compliance to https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Endpoint
 * modifierExtension ..0 //compliance to https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Endpoint
@@ -27,7 +26,6 @@ Id: nl-gf-healthcareservice
 Title: "NL Generic Functions HealthcareService Profile"
 Description: "HealthcareService profile aligned with IHE mCSD HealthcareService constraints, with required value set bindings on type and specialty, support for ActivityDefinition/PlanDefinition references on type, and a required custodian-assigned identifier."
 * ^extension[http://hl7.org/fhir/StructureDefinition/structuredefinition-compliesWithProfile].valueCanonical = "https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.HealthcareService"
-* ^experimental = true
 * identifier ^slicing.discriminator.type = #profile
 * identifier ^slicing.discriminator.path = "$this"
 * identifier ^slicing.rules = #open
@@ -59,7 +57,6 @@ Id: nl-gf-location
 Title: "NL Generic Functions Location Profile"
 Description: "Location profile based on NL Core Location and aligned with IHE mCSD Location constraints, with a required custodian-assigned identifier. The parent Nictiz NL Core profile does not currently resolve reliably in all tooling; when needed, inspect it manually via Simplifier, for example through https://simplifier.net/nictiz-r4-zib2020."
 * ^extension[http://hl7.org/fhir/StructureDefinition/structuredefinition-compliesWithProfile].valueCanonical = "https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Location"
-* ^experimental = true
 * identifier ^slicing.discriminator.type = #profile
 * identifier ^slicing.discriminator.path = "$this"
 * identifier ^slicing.rules = #open
@@ -81,7 +78,6 @@ Description: "Location profile based on NL Core Location and aligned with IHE mC
 
 * status 1.. //compliance to https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Location
 * managingOrganization 1..
-// * managingOrganization only Reference(NlGfOrganization)
 
 
 
@@ -106,7 +102,6 @@ Id: nl-gf-organization
 Title: "NL Generic Functions Organization Profile"
 Description: "Organization profile based on NL Core Healthcare Provider Organization and aligned with IHE mCSD Organization constraints, extended with CBS Standaard Bedrijfsindeling (SBI) typing."
 * ^extension[http://hl7.org/fhir/StructureDefinition/structuredefinition-compliesWithProfile].valueCanonical = "https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Organization"
-* ^experimental = true
 * obeys ura-identifier-or-partof
 * obeys only-ura-identified-organization-can-refer-to-an-endpoint
 // * identifier ^slicing.discriminator[0].type = #value
@@ -123,18 +118,7 @@ Description: "Organization profile based on NL Core Healthcare Provider Organiza
 * type 1.. //compliance to https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Organization
 * type from NlGfOrgTypesVS (extensible)
 * type obeys nl-gf-orgtype-req
-// * type ^slicing.discriminator[+].type = #value
-// * type ^slicing.discriminator[=].path = "$this"
-// * type ^slicing.rules = #open
-// * type contains
-//     SBI 0..*
-// * type[SBI] from NlGfOrgTypesVS (extensible)
-// * type[SBI] ^patternCodeableConcept.coding.system = "https://www.cbs.nl/standaard-bedrijfsindeling"
-// * type[SBI] ^short = "SBI"
-// * type[SBI] ^definition = "CBS Standaard Bedrijfsindeling code representing the primary activity of the organization."
-// * type[SBI] ^alias = "Standaard Bedrijfsindeling"
-// * partOf only Reference(NlGfOrganization)
-// * endpoint only Reference(NlGfEndpoint)
+
 
 
 Profile: NlGfOrganizationAffiliation
@@ -143,7 +127,6 @@ Id: nl-gf-organizationaffiliation
 Title: "NL Generic Functions OrganizationAffiliation Profile"
 Description: "OrganizationAffiliation profile aligned with IHE mCSD OrganizationAffiliation constraints, with a required custodian-assigned identifier and extended with a value set constraint on code."
 * ^extension[http://hl7.org/fhir/StructureDefinition/structuredefinition-compliesWithProfile].valueCanonical = "https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.OrganizationAffiliation"
-* ^experimental = true
 * identifier ^slicing.discriminator.type = #profile
 * identifier ^slicing.discriminator.path = "$this"
 * identifier ^slicing.rules = #open
@@ -187,7 +170,7 @@ Description: """An (unique) identifier ***that was assigned by the original cust
 
 Invariant: nl-gf-connectiontype-req
 Description: "The connectionType SHALL be from a code system of the NL GF Connection Types value set (HL7 endpoint-connection-type, NL GF Authorization Server, or Koppeltaal hti-smart-on-fhir)."
-Expression:  "system = 'http://terminology.hl7.org/CodeSystem/endpoint-connection-type' or system = 'https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-authorization-server-cs' or (system = 'http://vzvz.nl/fhir/CodeSystem/koppeltaal-endpoint-connection-type' and code = 'hti-smart-on-fhir')"
+Expression:  "system = 'http://terminology.hl7.org/CodeSystem/endpoint-connection-type' or system = 'https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-authorization-server-cs'"
 Severity:    #error
 
 Invariant: nl-gf-payloadtype-req

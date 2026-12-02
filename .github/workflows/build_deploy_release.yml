@@ -82,7 +82,7 @@ jobs:
             -v ${{ github.workspace }}/sushi-config.yaml:/app/sushi-config.yaml \
             -v ${{ github.workspace }}/publication-request.json:/app/publication-request.json \
             localhost:5000/fhir/publisher:${{ github.sha }} \
-            bash _genonce.sh -publish "$PUBLISH_URL"
+            -publish "$PUBLISH_URL"
       - name: Verify package is ready for publication
         run: |
           tar -xzOf output/package.tgz package/package.json \

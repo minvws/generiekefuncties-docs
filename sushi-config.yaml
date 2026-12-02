@@ -10,7 +10,7 @@ title: Generic Functions for data exchange - Implementation Guide
 language: en-US
 # description: Example Implementation Guide for getting started with SUSHI
 status: active # draft | active | retired | unknown
-version: 26.1.1
+version: 26.1.2
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2026+
 releaseLabel: trial-use # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
@@ -30,6 +30,9 @@ dependencies:
   # nictiz.fhir.nl.r4.zib2020: 0.12.0-beta.4
   ihe.iti.mcsd: 4.0.0
   hl7.fhir.eu.base: 2.0.1
+  # The current template sets IG parameter `path-image-source`, defined from tools 1.3.1;
+  # IG Publisher 3.0.8 otherwise validates against its built-in tools 1.3.0.
+  hl7.fhir.uv.tools.r4: 1.3.1
   # hl7.fhir.eu.base: 0.1.0-ballot # Depending on discussion with Nictiz if we want to base our profiles on this or not
 #
 #
@@ -108,7 +111,6 @@ parameters:
     - https://www.cbs.nl/standaard-bedrijfsindeling
     - urn:oid:2.16.840.1.113883.2.4.3.111.15.3
     - https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/estafette/2.4/codelijsten/cod163
-    - http://vzvz.nl/fhir/CodeSystem/koppeltaal-endpoint-connection-type
     - http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.17.2.3--20200901000000
     - http://ei.vektis.nl/codelijsten/COD016-VEKT
 
@@ -134,7 +136,6 @@ menu:
   Authentication: authentication.html
 
   Artifacts: artifacts.html
-  Release Notes: release-notes.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
