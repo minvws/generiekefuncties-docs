@@ -209,7 +209,7 @@ identifier=http://generiekefuncties.nl/nvi/identifier|{NVI-patient-identifier}
 &organization:identifier=http://fhir.nl/fhir/NamingSystem/ura|123,http://fhir.nl/fhir/NamingSystem/ura|456,http://fhir.nl/fhir/NamingSystem/ura|789,http://fhir.nl/fhir/NamingSystem/ura|012
 &organization.type=https://www.cbs.nl/standaard-bedrijfsindeling|8610
 &organization.endpoint.payload-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-data-categories-cs|medicationRequest
-&organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-zorgvragen-cs|10059
+&organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-servicetype-cs|10059
 ```
 
 `{NVI-patient-identifier}` is the base64url-encoded PRS object described under [GF-LOC-1](#gf-loc-1-register-patient). The NVI decrypts and unblinds it to find matching Patient resources.

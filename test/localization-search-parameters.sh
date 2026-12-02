@@ -215,11 +215,11 @@ check_search \
   1
 check_search \
   "organization._has:HealthcareService:organization:service-type" \
-  "organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-zorgvragen-cs|10276" \
+  "organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-servicetype-cs|10276" \
   1
 check_search \
   "organization._has excludes unrelated healthcare services" \
-  "organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-zorgvragen-cs|10059" \
+  "organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-servicetype-cs|10059" \
   0
 
 if (( FAILURES > 0 )); then

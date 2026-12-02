@@ -8,7 +8,7 @@ Description: "Definition of a nursing care request. To instantiate this activity
 * status = #draft
 * experimental = true
 * kind = #ServiceRequest
-* code = $zorgzwaartepakket#755 "6VV: Beschermd wonen met intensieve verzorging en verpleging"
+* code = NlGfServicetypeCS#10487 "6VV: Protected living with intensive personal care and nursing"
 * library = Canonical(nl-gf-nursing-care-6VV-input-requirements)
 
 

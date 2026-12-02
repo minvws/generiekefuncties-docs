@@ -2,7 +2,7 @@ Profile: NlGfEndpoint
 Parent: Endpoint
 Id: nl-gf-endpoint
 Title: "NL Generic Functions Endpoint Profile"
-Description: "Endpoint profile for electronic services, aligned with IHE mCSD Endpoint constraints and extended with a value set constraint on payloadType and connectionType."
+Description: "Endpoint profile for electronic services, aligned with IHE mCSD Endpoint constraints and extended with a value set constraint on payloadType and connectionType. An Endpoint does not state which implementation guides the system supports (for example the Nuts ANW, Huisarts-inzage or IKNL PZP implementation guides); for a FHIR endpoint, Update Clients and Local Replicas MAY retrieve these from CapabilityStatement.implementationGuide in the CapabilityStatement of the Endpoint ([address]/metadata)."
 * ^extension[http://hl7.org/fhir/StructureDefinition/structuredefinition-compliesWithProfile].valueCanonical = "https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Endpoint"
 * implicitRules ..0 //compliance to https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Endpoint
 * extension contains https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.PurposeOfUse named purposeOfUse 0..* //compliance to https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.Endpoint
@@ -179,8 +179,8 @@ Expression:  "coding.where(system = 'http://terminology.hl7.org/CodeSystem/endpo
 Severity:    #error
 
 Invariant: nl-gf-servicetype-req
-Description: "At least one type coding SHALL be from a code system of the NL GF Service Types value set (HL7 service-type or NL GF Zorgvragen); additional codes from other code systems are also allowed."
-Expression:  "coding.where(system = 'http://terminology.hl7.org/CodeSystem/service-type' or system = 'https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-zorgvragen-cs').exists()"
+Description: "At least one type coding SHALL be from a code system of the NL GF Service Types value set (HL7 service-type or NL GF Servicetype); additional codes from other code systems are also allowed."
+Expression:  "coding.where(system = 'http://terminology.hl7.org/CodeSystem/service-type' or system = 'https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-servicetype-cs').exists()"
 Severity:    #error
 
 Invariant: nl-gf-specialty-req

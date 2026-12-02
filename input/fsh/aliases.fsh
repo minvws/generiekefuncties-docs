@@ -14,4 +14,3 @@ Alias: $atc = http://www.whocc.no/atc
 Alias: $condition-clinical = http://terminology.hl7.org/CodeSystem/condition-clinical
 Alias: $condition-ver-status = http://terminology.hl7.org/CodeSystem/condition-ver-status
 Alias: $location-physical-type = http://terminology.hl7.org/CodeSystem/location-physical-type
-Alias: $zorgzwaartepakket = https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/estafette/2.4/codelijsten/cod163

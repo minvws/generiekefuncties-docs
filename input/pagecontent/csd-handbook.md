@@ -177,7 +177,7 @@ Organisaties leveren zorgdiensten, op een of meer locaties en/of voor een geogra
 |---|---|---|
 | Voor welke zorgvragen | Voor welke zorgvragen kan een andere zorgaanbieder u benaderen? U kiest codes uit de [NL-GF Service Types](ValueSet-nl-gf-service-types-vs.html), waaronder de [zorgvragen](CodeSystem-nl-gf-zorgvragen-cs.html). Eventueel vult u ook het specialisme in. | `type`, `specialty` |
 | Wie levert de zorg | De organisatie of het organisatieonderdeel dat de zorgdienst levert. | `providedBy` |
-| Waar | De locatie(s) waar de zorg wordt geleverd, en/of het werkgebied (bijvoorbeeld provincie, plaats of postcodegebied) als de zorg bij de patiënt of cliënt thuis wordt geleverd. | `location`, `coverageArea` |
+| Waar | De locatie(s) waar de zorg wordt geleverd, en/of het werkgebied (Nederland, een provincie of een postcodegebied) als de zorg bij de patiënt of cliënt thuis wordt geleverd. | `location`, `coverageArea` |
 | Wanneer en hoe bereikbaar | Naam, beschikbaarheid en contactgegevens van de zorgdienst. | `name`, `availableTime`, `telecom` |
 | Voor wie | Bijvoorbeeld welke verwijzers de zorgdienst mogen benaderen. | `eligibility` |
 | Welke informatie nodig is | Optioneel: welke informatie u nodig heeft om de zorgvraag in behandeling te nemen, vastgelegd in een ActivityDefinition. Een [voorbeeld voor verpleegzorg](ActivityDefinition-nl-gf-nursing-care-6VV.html) vraagt om de verzekeringsgegevens en de aandoening van de cliënt. | `type.extension:supportedActivityDefinitions` |
@@ -189,9 +189,9 @@ Organisaties leveren zorgdiensten, op een of meer locaties en/of voor een geogra
 Voorbeelden:
 
 - [Gynaecologie / verloskunde](HealthcareService-68f0a8c4-35dc-4c6c-a466-71a5d59a8647.html): een polikliniek op de hoofdvestiging van Zorggroep Duinzicht, met zorgvragen voor gynaecologie en verloskunde, de toegestane verwijzers en de digitale adressen waarop de zorgdienst verwijzingen ontvangt;
-- [Verpleging en verzorging (wijkverpleging)](HealthcareService-9af72573-912c-43fd-81b6-058a6e46b622.html): zorg bij de cliënt thuis, met als werkgebied de plaatsen Gorinchem en Leerdam en postcodegebieden daarbinnen.
+- [Verpleging en verzorging (wijkverpleging)](HealthcareService-9af72573-912c-43fd-81b6-058a6e46b622.html): zorg bij de cliënt thuis, met als werkgebied postcodegebieden in Gorinchem en Leerdam.
 
-Een register voor werkgebieden (provincies, gemeenten, wijken, postcodegebieden) is nog in ontwikkeling; zie de [roadmap](csd.html#roadmap-for-care-service-directory).
+De werkgebieden staan in deze implementatiegids: Nederland, de provincies en alle postcodegebieden (PC4), afgeleid van open data van het CBS.
 
 #### Endpoints: digitale adressen
 
@@ -320,7 +320,7 @@ Voorbeeld van een inventarisatie:
 | Naam | Verpleging en verzorging |
 | Geleverd door | Stichting Zorggroep Duinzicht |
 | Locaties | Duinzicht Wijkverpleging; Duinzicht Wijkverpleging locatie 2 |
-| Werkgebied | Gorinchem en Leerdam, en postcodegebieden daarbinnen |
+| Werkgebied | Postcodegebieden in Gorinchem en Leerdam |
 | Zorgvragen | o.a. verpleging, persoonlijke verzorging, specialistische verpleging, palliatieve zorg |
 | Toegestane verwijzers | o.a. huisarts, specialist ouderengeneeskunde, verpleegkundig specialist, transfermedewerker |
 | Digitale adressen | Twee adressen voor het ontvangen van verwijzingen en opdrachten |

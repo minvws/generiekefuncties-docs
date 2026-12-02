@@ -349,13 +349,17 @@ Description: "Example consultation healthcare service named Polikliniek 't Vaatj
 * providedBy = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8)
 * active = true
 * name = "Polikliniek 't Vaatje"
-* type.coding[+] = NlGfZorgvragenCS#10087 "Vascular surgery"
+* type.coding[+] = NlGfServicetypeCS#10087 "Vascular surgery"
 * type.coding[+] = $service-type#397 "Outpatients"
-* type.coding[+] = NlGfZorgvragenCS#10090 "Varicose veins"
-* type[+] = NlGfZorgvragenCS#10089 "Peripheral Arterial Disease (PAD)"
+* type.coding[+] = NlGfServicetypeCS#10090 "Varicose veins"
+* type[+] = NlGfServicetypeCS#10089 "Peripheral Arterial Disease (PAD)"
 * specialty[+].coding = $sct#394609007 "Surgery-general"
-* coverageArea[+] = Reference(Location/b03dbf73-23a1-4880-bda0-ee8dab1a0184) // City Gorinchem
-* coverageArea[+] = Reference(Location/0540de85-0f4b-4b5c-a6fa-256afb8c31de) // City Leerdam
+* coverageArea[+] = Reference(Location/2a57d11e-cf82-5988-83f3-1eeebba4ef67) // Postal code 4201 (Gorinchem)
+* coverageArea[+] = Reference(Location/d3ad5c06-2f20-5037-b468-93e6c0d43824) // Postal code 4204 (Gorinchem)
+* coverageArea[+] = Reference(Location/a5a4cdf7-7b38-5b9f-9a49-baa65d518f1c) // Postal code 4205 (Gorinchem)
+* coverageArea[+] = Reference(Location/2f81c40c-3f3b-5d29-9a3b-411b31bc5bd0) // Postal code 4206 (Gorinchem)
+* coverageArea[+] = Reference(Location/4db218cb-716d-523d-9e46-969104c25795) // Postal code 4141 (Leerdam)
+* coverageArea[+] = Reference(Location/57e13bed-c554-503f-917d-847447543c2f) // Postal code 4142 (Leerdam)
 
 Instance: d5cc8cb0-9ea2-5100-bd1b-d3d60075aee2
 InstanceOf: NlGfHealthcareService
@@ -368,13 +372,13 @@ Description: "Example: Organization 2 - HealthcareService Neurochirurgie"
 * providedBy = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8)
 * active = true
 * name = "Neurochirurgie"
-* type.coding[+] = NlGfZorgvragenCS#10276 "Neurology - neurosurgery"
+* type.coding[+] = NlGfServicetypeCS#10276 "Neurology - neurosurgery"
 * type.coding[+] = $service-type#216 "Neurosurgery"
-* type.coding[+] = NlGfZorgvragenCS#10287 "Radicular syndrome"
-* type.coding[+] = NlGfZorgvragenCS#10279 "Cerebrovascular conditions"
+* type.coding[+] = NlGfServicetypeCS#10287 "Radicular syndrome"
+* type.coding[+] = NlGfServicetypeCS#10279 "Cerebrovascular conditions"
 * specialty[+].coding = $sct#394610002 "Surgery-Neurosurgery"
-* coverageArea[+] = Reference(Location/c87925a9-f233-476f-98bc-1fac3ab38c43) // Province Zuid-Holland
-* coverageArea[+] = Reference(Location/edcf234e-8bd0-4326-8acf-ce0bd2f87b0e) // Province Utrecht
+* coverageArea[+] = Reference(Location/0218f130-fe07-5ef3-802f-2172235aca35) // Province Zuid-Holland
+* coverageArea[+] = Reference(Location/d59537f9-0935-5e6b-86de-a9f7cfec6ad7) // Province Utrecht
 
 Instance: 3b09ed4b-bd16-5562-b529-1ab18082cac8
 InstanceOf: NlGfHealthcareService
@@ -387,10 +391,10 @@ Description: "Example: Organization 2 - HealthcareService Orthopedie"
 * providedBy = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8)
 * active = true
 * name = "Orthopedie"
-* type.coding[+] = NlGfZorgvragenCS#10305 "Orthopaedics"
+* type.coding[+] = NlGfServicetypeCS#10305 "Orthopaedics"
 * type.coding[+] = $service-type#218 "Orthopaedic Surgery"
-* type.coding[+] = NlGfZorgvragenCS#10306 "Joint conditions"
-* type.coding[+] = NlGfZorgvragenCS#10323 "Traumatology"
+* type.coding[+] = NlGfServicetypeCS#10306 "Joint conditions"
+* type.coding[+] = NlGfServicetypeCS#10323 "Traumatology"
 * specialty[+].coding = $sct#394801008 "Surgery-Trauma and orthopedics"
 
 Instance: 02b32653-f18e-5e09-bab4-f49579d4f261
@@ -404,10 +408,10 @@ Description: "Example: Organization 2 - HealthcareService Interne Geneeskunde"
 * providedBy = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8)
 * active = true
 * name = "Interne Geneeskunde"
-* type.coding[+] = NlGfZorgvragenCS#10155 "Internal medicine"
+* type.coding[+] = NlGfServicetypeCS#10155 "Internal medicine"
 * type.coding[+] = $service-type#382 "Medical Services"
-* type.coding[+] = NlGfZorgvragenCS#10158 "Endocrine conditions"
-* type.coding[+] = NlGfZorgvragenCS#10175 "Vascular conditions"
+* type.coding[+] = NlGfServicetypeCS#10158 "Endocrine conditions"
+* type.coding[+] = NlGfServicetypeCS#10175 "Vascular conditions"
 * specialty[+].coding = $sct#419192003 "Internal medicine"
 
 
@@ -422,10 +426,10 @@ Description: "Example: Organization 2 - HealthcareService Geriatrie"
 * providedBy = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8)
 * active = true
 * name = "Geriatrie"
-* type.coding[+] = NlGfZorgvragenCS#10110 "Geriatrics"
+* type.coding[+] = NlGfServicetypeCS#10110 "Geriatrics"
 * type.coding[+] = $service-type#171 "Geriatric Medicine"
-* type.coding[+] = NlGfZorgvragenCS#10114 "Memory disorder / dementia"
-* type.coding[+] = NlGfZorgvragenCS#10112 "Functional decline"
+* type.coding[+] = NlGfServicetypeCS#10114 "Memory disorder / dementia"
+* type.coding[+] = NlGfServicetypeCS#10112 "Functional decline"
 * specialty[+].coding = $sct#394811001 "Geriatric medicine"
 
 Instance: 9c55a4a8-dda1-59d0-bee5-eae2ca4a917b
@@ -439,10 +443,10 @@ Description: "Example: Organization 2 - HealthcareService Urologie"
 * providedBy = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8)
 * active = true
 * name = "Urologie"
-* type.coding[+] = NlGfZorgvragenCS#10386 "Urology"
+* type.coding[+] = NlGfServicetypeCS#10386 "Urology"
 * type.coding[+] = $service-type#222 "Urology"
-* type.coding[+] = NlGfZorgvragenCS#10395 "Urinary tract infection"
-* type.coding[+] = NlGfZorgvragenCS#10399 "Elevated PSA"
+* type.coding[+] = NlGfServicetypeCS#10395 "Urinary tract infection"
+* type.coding[+] = NlGfServicetypeCS#10399 "Elevated PSA"
 * specialty[+].coding = $sct#394612005 "Urology"
 
 
@@ -566,10 +570,10 @@ Description: "Example: Organization 3 - HealthcareService Geriatrie"
 * providedBy = Reference(Organization/7c98f969-6c3b-5dd3-a18e-e9cf02c8497d)
 * active = true
 * name = "Geriatrie"
-* type.coding[+] = NlGfZorgvragenCS#10110 "Geriatrics"
+* type.coding[+] = NlGfServicetypeCS#10110 "Geriatrics"
 * type.coding[+] = $service-type#171 "Geriatric Medicine"
-* type.coding[+] = NlGfZorgvragenCS#10114 "Memory disorder / dementia"
-* type.coding[+] = NlGfZorgvragenCS#10112 "Functional decline"
+* type.coding[+] = NlGfServicetypeCS#10114 "Memory disorder / dementia"
+* type.coding[+] = NlGfServicetypeCS#10112 "Functional decline"
 * specialty[+].coding = $sct#394811001 "Geriatric medicine"
 
 
@@ -585,21 +589,21 @@ Description: "Example: Organization 3 - HealthcareService Verpleging"
 * name = "Verpleging"
 * location[+] = Reference(Location/f37e7fdb-21b9-54ac-bd36-70c56f2f09c7)
 * location[+] = Reference(Location/bbec4d2a-1be2-539b-817e-f85ef6e895f2)
-* coverageArea[+] = Reference(Location/2f04ef3b-2f14-42b1-8fc4-e15083d5d5fe) // Postal code 4201 Gorinchem
-* coverageArea[+] = Reference(Location/4b613504-7582-43de-b82a-4fd7313ccffe) // Postal code 4204 Gorinchem
-* coverageArea[+] = Reference(Location/71e864ec-231d-4b8c-8c0b-6f6435099985) // Postal code 4205 Gorinchem
-* coverageArea[+] = Reference(Location/6064e2a0-e93c-4e50-8b5e-bbaf7a675c70) // Postal code 4206 Gorinchem
-* coverageArea[+] = Reference(Location/12aee287-c4d1-4c6e-90c3-a07a5280f5ef) // Postal code 4141 Leerdam
-* coverageArea[+] = Reference(Location/defc8df0-5cd5-4287-ab16-48408924c2db) // Postal code 4142 Leerdam
+* coverageArea[+] = Reference(Location/2a57d11e-cf82-5988-83f3-1eeebba4ef67) // Postal code 4201 (Gorinchem)
+* coverageArea[+] = Reference(Location/d3ad5c06-2f20-5037-b468-93e6c0d43824) // Postal code 4204 (Gorinchem)
+* coverageArea[+] = Reference(Location/a5a4cdf7-7b38-5b9f-9a49-baa65d518f1c) // Postal code 4205 (Gorinchem)
+* coverageArea[+] = Reference(Location/2f81c40c-3f3b-5d29-9a3b-411b31bc5bd0) // Postal code 4206 (Gorinchem)
+* coverageArea[+] = Reference(Location/4db218cb-716d-523d-9e46-969104c25795) // Postal code 4141 (Leerdam)
+* coverageArea[+] = Reference(Location/57e13bed-c554-503f-917d-847447543c2f) // Postal code 4142 (Leerdam)
 * type.coding[+] = $service-type#59 "Nursing"
-* type[=].coding[+] = NlGfZorgvragenCS#10412 "Nursing"
+* type[=].coding[+] = NlGfServicetypeCS#10412 "Nursing"
 * type[=].extension[supportedActivityDefinitions].valueCanonical = Canonical(nl-gf-nursing-care-6VV)
-* type.coding[+] = NlGfZorgvragenCS#10411 "Specialist nursing"
-* type.coding[+] = NlGfZorgvragenCS#10409 "Palliative care"
-* type.coding[+] = $zorgzwaartepakket#754 "5VV: Beschermd wonen met intensieve dementiezorg"
-* type.coding[+] = $zorgzwaartepakket#755 "6VV: Beschermd wonen met intensieve verzorging en verpleging"
-* type.coding[+] = $zorgzwaartepakket#756 "7VV: Beschermd wonen met zeer intensieve zorg, vanwege specifieke aandoeningen, met nadruk op begeleiding"
-* type.coding[+] = $zorgzwaartepakket#757 "8VV: Beschermd wonen met zeer intensieve zorg, vanwege specifieke aandoeningen, met de nadruk op verzorging/verpleging"
+* type.coding[+] = NlGfServicetypeCS#10411 "Specialist nursing"
+* type.coding[+] = NlGfServicetypeCS#10493 "10VV: Protected stay with intensive palliative terminal care"
+* type.coding[+] = NlGfServicetypeCS#10486 "5VV: Protected living with intensive dementia care"
+* type.coding[+] = NlGfServicetypeCS#10487 "6VV: Protected living with intensive personal care and nursing"
+* type.coding[+] = NlGfServicetypeCS#10488 "7VV: Protected living with very intensive care due to specific conditions, with emphasis on support"
+* type.coding[+] = NlGfServicetypeCS#10489 "8VV: Protected living with very intensive care due to specific conditions, with emphasis on personal care/nursing"
 
 
 // // ----------------------------------------------------------------

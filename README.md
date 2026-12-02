@@ -30,6 +30,32 @@ The image accepts additional Publisher arguments, for example `-publish <url>`,
 after its image name in a custom Docker invocation. Override the entrypoint with
 `--entrypoint sh` for SUSHI-only checks.
 
+## Coverage areas
+
+`input/fsh/coverage-areas.fsh` contains the coverage-area Locations of this guide (the Netherlands, its provinces
+and all PC4 postal-code areas, linked via `partOf`; not examples) and is generated from CBS open data by
+`publication/coverage-areas/generate.py`; do not edit it manually. To add new PC4 areas, regenerate it with
+the latest CBS Gebiedsindelingen GeoPackage and CBS PC4 dataset (https://download.cbs.nl/postcode/):
+
+```sh
+python3 publication/coverage-areas/generate.py --gebiedsindelingen temp-docs/cbsgebiedsindelingen2026.gpkg \
+  --pc4 https://download.cbs.nl/postcode/2026-cbs_pc4_2025_v1.zip
+```
+
+Each area has an identifier with system `https://www.cbs.nl/postcode` and a value such as `NL`, `PV-Gelderland`
+or `PC4-1013`. Location ids are derived from the CBS codes, so existing areas keep their ids. The script lists added and
+removed areas and warns when another FSH file still references a removed area.
+
+With `--boundaries`, the script also adds each area's simplified boundary as GeoJSON (location-boundary-geojson
+extension; about 8 MB more FSH). This requires shapely and pyproj, for example in a throwaway container:
+
+```sh
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo -w /repo python:3.12-slim \
+  sh -c 'pip install -q --target /tmp/pylib shapely pyproj && PYTHONPATH=/tmp/pylib python3 \
+  publication/coverage-areas/generate.py --boundaries --gebiedsindelingen temp-docs/cbsgebiedsindelingen2026.gpkg \
+  --pc4 https://download.cbs.nl/postcode/2026-cbs_pc4_2025_v1.zip'
+```
+
 ## Releasing a version
 
 CI builds (GitHub Pages, build.fhir.org) are marked `"notForPublication": true` in their `package.tgz` and must not be used as a published package. A publishable package is built by the release workflow (`.github/workflows/build_deploy_release.yml`), which runs the IG Publisher with `-publish https://fhir.generiekefuncties.nl/<version>`.

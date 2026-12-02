@@ -185,13 +185,13 @@ Key attributes:
 |---|---|---|
 | identifier (CustodianAssignedIdentifier) | 1..1 | The identifier assigned by the custodian, for provenance and traceability. |
 | providedBy → Organization | 1..1 | The organization that provides this service. |
-| type | 1..* | The type of service. Extensible binding to [NL GF Service Types](./ValueSet-nl-gf-service-types-vs.html): each `type` SHALL contain at least one coding from HL7 service-type or NL GF Zorgvragen. Codings from other code systems, such as the procedure and care-type code systems of CBV, DHD, Geboortezorg, GGZ, NHG, NZa and WLZ, MAY be added. |
+| type | 1..* | The type of service. Extensible binding to [NL GF Service Types](./ValueSet-nl-gf-service-types-vs.html): each `type` SHALL contain at least one coding from HL7 service-type or [NL GF Servicetype](./CodeSystem-nl-gf-servicetype-cs.html), which combines the ZorgDomein care questions (zorgvragen), the Wlz care intensity packages (zorgzwaartepakketten) and the transmural referral orders (transmurale verwijsorders). Codings from other code systems, such as the procedure and care-type code systems of CBV, DHD, Geboortezorg, GGZ, NHG, NZa and WLZ, MAY be added. |
 | type.extension:supportedActivityDefinitions | 0..* | Canonical references to ActivityDefinitions or PlanDefinitions that specify the service type further. |
 | specialty | 0..* | The specialty of the service. Additional extensible binding to [NL GF HealthcareService Specialty](./ValueSet-nl-gf-healthcare-specialty-vs.html): each `specialty` SHALL contain at least one coding from SNOMED CT or Vektis COD016-VEKT. |
 | name | 1..1 | A human-readable name for the service. |
 | telecom | 0..* | Contact details for the service. |
 | location → Location | 0..* | The location(s) where this service is available. |
-| coverageArea → Location | 0..* | The geographic area(s) in which this service is provided, e.g. provinces, cities or postal-code areas. Coverage areas are Location resources that form a hierarchy via `partOf`; see the [example](./HealthcareService-4cec3d3b-5676-52aa-8c99-f4c7aecebc12.html). A register/structure for coverage-area Locations is work in progress (see [Roadmap](#roadmap-for-care-service-directory)). |
+| coverageArea → Location | 0..* | The geographic area(s) in which this service is provided, e.g. the Netherlands, provinces or postal-code areas (PC4). Coverage areas are Location resources that form a hierarchy via `partOf`. This guide publishes the coverage areas for the Netherlands, its provinces and all postal-code areas (PC4), derived from CBS open data, each with an identifier with system `https://www.cbs.nl/postcode` and value `NL`, `PV-<province>` (e.g. `PV-Gelderland`) or `PC4-<postal code>` (e.g. `PC4-1013`); see the [example](./HealthcareService-4cec3d3b-5676-52aa-8c99-f4c7aecebc12.html) of a HealthcareService that refers to them. |
 | availableTime | 0..* | Times the service is available. |
 | endpoint → Endpoint | 0..* | Technical endpoints for notifications or requests. |
 
@@ -249,6 +249,8 @@ The Directory only carries the metadata needed for *selecting* an Endpoint (`con
 - IHE SOAP-based profiles (e.g. XDS, XCA): these have no runtime conformance interface; conformance is established out-of-band through IHE Integration Statements and the qualification/admission within the applicable trust framework ("afsprakenstelsel"). What a receiving system can process is declared per document (e.g. `formatCode` in the document metadata), not per Endpoint.
 - DICOM(web) endpoints: the vendor's DICOM Conformance Statement.
 - Authorization server endpoints: the `.address` SHALL point to the metadata endpoint of the authorization server.
+
+An Endpoint does not state which implementation guides the system supports (for example the Nuts ANW, Huisarts-inzage or IKNL PZP implementation guides). For a FHIR endpoint, Update Clients and Local Replicas MAY retrieve the CapabilityStatement of the Endpoint (`[address]/metadata`) to determine the supported implementation guides from `CapabilityStatement.implementationGuide`.
 
 ##### Endpoint lifecycle and transition
 
@@ -600,4 +602,3 @@ sequenceDiagram
 - Security specifications must be aligned with LDN 'veilig netwerk' specifications
 - Digital signing of mutations (FHIR `Provenance`) is currently optional; making it mandatory will hardening security and trustworthiness of the data 
 - Versioning of information standards / implementation guides per Endpoint (e.g. which zib release or IG package) is to be elaborated in alignment with the national choice of standards ([epic standaardenkeuze](https://github.com/minvws/generiekefuncties-architectuur/issues/876)); the NDH [fhir-ig extension](https://hl7.org/fhir/us/ndh/StructureDefinition-base-ext-fhir-ig.html) is a candidate mechanism.
-- A register/structure for coverage-area Locations (referenced by `HealthcareService.coverageArea`) is work in progress. The examples use a hierarchy of provinces, cities and postal-code areas linked via `Location.partOf`; the source, management and identification of these Locations are yet to be determined.
