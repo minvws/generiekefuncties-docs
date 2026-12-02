@@ -63,6 +63,15 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
   * #10018 "Addiction problems"
     * ^designation[0].language = #nl-NL
     * ^designation[=].value = "Verslavingsproblemen"
+  * #10518 "Medical psychology"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Medische psychologie"
+  * #10519 "Psychiatry"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Psychiatrie"
+    * #10520 "Child and adolescent psychiatry"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Kinder- en jeugdpsychiatrie"
   * #10019 "Other care questions Mental health care"
     * ^designation[0].language = #nl-NL
     * ^designation[=].value = "Overige zorgvragen Geestelijke gezondheidszorg"
@@ -348,6 +357,21 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10057 "Oncological pain"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Oncologische pijn"
+    * #10521 "Anaesthesiology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Anesthesiologie"
+      * #10522 "Malignant hyperthermia"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Maligne hyperthermie"
+      * #10523 "Pain medicine"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Pijngeneeskunde"
+        * #10524 "Paediatric pain medicine"
+          * ^designation[0].language = #nl-NL
+          * ^designation[=].value = "Kinderpijngeneeskunde"
+      * #10525 "Preoperative screening"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Preoperatieve screening"
     * #10058 "Other care questions Anaesthesiology, pain and palliative medicine"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Anesthesiologie, pijn- en palliatieve geneeskunde"
@@ -369,6 +393,27 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10064 "Chest pain"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Pijn op de borst"
+    * #10526 "Congenital heart disease"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Aangeboren hartafwijkingen"
+    * #10527 "Cardiomyopathy"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Cardiomyopathie"
+    * #10528 "Cardiac emergency care"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Eerste harthulp"
+    * #10529 "Cardiac rehabilitation"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Hartrevalidatie"
+    * #10530 "Heart team"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Hartteam"
+    * #10531 "Heart transplantation"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Harttransplantatie"
+    * #10532 "Interventional cardiology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Interventiecardiologie"
     * #10065 "Other care questions Cardiology"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Cardiologie"
@@ -393,6 +438,15 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10072 "Proctological conditions"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Proctologische aandoeningen"
+      * #10533 "Hepato-pancreato-biliary surgery"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Hepato-pancreato-biliaire chirurgie"
+      * #10534 "Oesophageal and gastric surgery"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Slokdarm- en maagchirurgie"
+      * #10535 "Stoma care"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Stomazorg"
       * #10073 "Other care questions Abdominal surgery"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Buikchirurgie"
@@ -447,12 +501,27 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10090 "Varicose veins"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Varices"
+      * #10536 "Vascular laboratory"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Vaatlaboratorium"
       * #10091 "Other care questions Vascular surgery"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Vaatchirurgie"
     * #10092 "Wounds and infections"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Wonden en infecties"
+      * #10537 "Wound care"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Wondzorg"
+    * #10538 "Paediatric surgery"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Kinderchirurgie"
+    * #10539 "Surgical oncology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Oncologische chirurgie"
+    * #10540 "Transplant surgery"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Transplantatiechirurgie"
     * #10093 "Other care questions Surgery"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Chirurgie"
@@ -462,6 +531,9 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10095 "(Pre)malignant skin lesions"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "(Pre)maligne huidaflwijkingen"
+      * #10541 "Mohs surgery"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Mohs-chirurgie"
     * #10096 "Acne"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Acne"
@@ -591,6 +663,18 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10138 "Vulvar problems"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Vulva-problematiek"
+      * #10542 "Pelvic floor care"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Bekkenbodemzorg"
+      * #10543 "Endometriosis care"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Endometriosezorg"
+      * #10544 "Gynaecological oncology"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Gynaecologische oncologie"
+      * #10545 "Paediatric gynaecology"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Kindergynaecologie"
       * #10139 "Other care questions Gynaecology"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Gynaecologie"
@@ -636,6 +720,12 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10153 "Termination of pregnancy"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Zwangerschapsafbreking"
+      * #10546 "Fetal medicine"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Foetale geneeskunde"
+      * #10547 "POP clinic (psychiatry, obstetrics and paediatrics)"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "POP-poli (psychiatrie, obstetrie en pediatrie)"
       * #10154 "Other care questions Obstetrics"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Verloskunde"
@@ -660,6 +750,9 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10161 "Thyroid disorders"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Schildklierafwijkingen"
+      * #10548 "Endocrine oncology"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Endocriene oncologie"
       * #10162 "Other care questions Endocrine conditions"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Endocriene aandoeningen"
@@ -681,6 +774,15 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10168 "Elevated sedimentation rate"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Verhoogde bezinking"
+      * #10549 "Benign haematology"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Benigne hematologie"
+      * #10550 "Stem cell transplantation"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Stamceltransplantatie"
+      * #10551 "Anticoagulation clinic"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Trombosedienst"
       * #10169 "Other care questions Haematological conditions"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Hematologische aandoeningen"
@@ -690,12 +792,24 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10171 "Infectious diseases"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Infectieziekten"
+      * #10552 "Lyme disease"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Lymeziekte"
+      * #10553 "Tropical medicine"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Tropengeneeskunde"
     * #10172 "Fever of unknown origin"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Koorts eci"
     * #10173 "Nephrological conditions"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Nefrologische aandoeningen"
+      * #10554 "Dialysis"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Dialyse"
+      * #10555 "Kidney transplantation"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Niertransplantatie"
     * #10174 "Obesity"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Obesitas"
@@ -717,6 +831,12 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10180 "Other care questions Vascular conditions"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Vasculaire aandoeningen"
+    * #10556 "Clinical immunology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Klinische immunologie"
+    * #10557 "Medical oncology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Medische oncologie"
     * #10181 "Other care questions Internal medicine"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Interne geneeskunde"
@@ -807,6 +927,30 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10210 "Other care questions Paediatrics Urological conditions"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Kindergeneeskunde Urologische aandoeningen"
+    * #10558 "Paediatric cardiology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Kindercardiologie"
+    * #10559 "Paediatric haematology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Kinderhematologie"
+    * #10560 "Paediatric immunology, rheumatology and infectious diseases"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Kinderimmunologie, -reumatologie en -infectieziekten"
+    * #10561 "Paediatric metabolic diseases"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Kindermetabole ziekten"
+    * #10562 "Paediatric nephrology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Kindernefrologie"
+    * #10563 "Paediatric oncology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Kinderoncologie"
+    * #10564 "Neonatology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Neonatologie"
+    * #10565 "Social paediatrics"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Sociale pediatrie"
     * #10211 "Other care questions Paediatrics"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Kindergeneeskunde"
@@ -828,9 +972,18 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10217 "Prenatal diagnostics and preconception advice"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Prenatale diagnostiek en preconceptioneel advies"
+      * #10566 "Prenatal genetics"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Prenatale genetica"
     * #10218 "Skeletal and connective tissue disorders"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Skelet- en bindweefselaandoeningen"
+    * #10567 "Hereditary kidney diseases"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Erfelijke nierziekten"
+    * #10568 "Developmental delay"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Ontwikkelingsachterstand"
     * #10219 "Other care questions Clinical genetics"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Klinische genetica"
@@ -885,6 +1038,12 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10236 "Swellings head and neck"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Zwelllingen hoofd-hals"
+    * #10569 "Audiology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Audiologie"
+    * #10570 "Head and neck oncology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Hoofd-halsoncologie"
     * #10237 "Other care questions Otorhinolaryngology"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen KNO-heelkunde"
@@ -915,6 +1074,30 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10246 "Suspected malignancy / haemoptysis"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Verdenking maligniteit / hemoptöe"
+    * #10571 "Asthma and COPD"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Astma en COPD"
+    * #10572 "Interstitial lung disease"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Interstitiële longziekten"
+    * #10573 "Interventional pulmonology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Interventiepulmonologie"
+    * #10574 "Thoracic oncology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Longoncologie"
+    * #10575 "Lung transplantation"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Longtransplantatie"
+    * #10576 "Pulmonary hypertension"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Pulmonale hypertensie"
+    * #10577 "Home mechanical ventilation"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Thuisbeademing"
+    * #10578 "Tuberculosis"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Tuberculose"
     * #10247 "Other care questions Respiratory medicine"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Longziekten"
@@ -957,6 +1140,24 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10260 "Reflux / dyspepsia / upper abdominal pain"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Reflux / dyspepsie / bovenbuikspijn"
+    * #10579 "Endoscopy"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Endoscopie"
+    * #10580 "Gastrointestinal oncology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Gastro-intestinale oncologie"
+    * #10581 "Inflammatory bowel disease"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Inflammatoire darmziekten"
+    * #10582 "Liver diseases"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Leverziekten"
+      * #10583 "Liver transplantation"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Levertransplantatie"
+    * #10584 "Gastrointestinal function testing"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "MDL-functieonderzoek"
     * #10261 "Other care questions Gastroenterology and hepatology"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Maag-darm-leverziekten"
@@ -1008,6 +1209,9 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10277 "Movement disorder (incl. parkinsonism)"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Bewegingsstoornis (incl. parkinsonisme)"
+      * #10585 "Parkinson's disease"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Parkinson"
     * #10278 "Carpal tunnel syndrome"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Carpaal tunnelsyndroom"
@@ -1047,6 +1251,24 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10290 "Suspected malignancy"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Verdenking maligniteit"
+    * #10586 "Neurosurgery"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Neurochirurgie"
+      * #10587 "Paediatric neurosurgery"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Kinderneurochirurgie"
+      * #10588 "Neuro-oncology"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Neuro-oncologie"
+      * #10589 "Spinal neurosurgery"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Spinale neurochirurgie"
+    * #10590 "Neurology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Neurologie"
+      * #10591 "Clinical neurophysiology"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Klinische neurofysiologie"
     * #10291 "Other care questions Neurology - neurosurgery"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Neurologie - Neurochirurgie"
@@ -1083,9 +1305,48 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10302 "Reduced vision / refractive errors"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Verminderde visus / refractieafwijkingen"
+      * #10592 "Myopia"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Myopie"
     * #10303 "Floaters / flashes"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Vlekken / Flitsen"
+    * #10593 "Cornea"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Cornea"
+    * #10594 "Glaucoma and cataract"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Glaucoom en cataract"
+    * #10595 "Medical retina"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Medische retina"
+    * #10596 "Ocular genetics"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Oculogenetica"
+    * #10597 "Ocular oncology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Oogheelkundige oncologie"
+    * #10598 "Eyelids and lacrimal system"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Oogleden en traanwegen"
+    * #10599 "Optometry"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Optometrie"
+    * #10600 "Orbit"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Orbita"
+    * #10601 "Orthoptics"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Orthoptie"
+    * #10602 "Strabismus and neuro-ophthalmology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Strabismus en neuro-oftalmologie"
+    * #10603 "Uveitis"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Uveïtis"
+    * #10604 "Vitreoretinal surgery"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Vitreoretinale chirurgie"
     * #10304 "Other care questions Ophthalmology"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Oogheelkunde"
@@ -1098,6 +1359,9 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10307 "Pelvis / hip / thigh"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Bekken / heup / bovenbeen"
+        * #10605 "Hip"
+          * ^designation[0].language = #nl-NL
+          * ^designation[=].value = "Heup"
       * #10308 "Elbow"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Elleboog"
@@ -1122,6 +1386,15 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10315 "Thoracic spine"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Thoracale wervelkolom"
+      * #10606 "Upper extremity"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Bovenste extremiteit"
+      * #10607 "Lower extremity"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Onderste extremiteit"
+      * #10608 "Spine"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Wervelkolom"
       * #10316 "Other care questions Joint conditions"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Gewrichtsaandoeningen"
@@ -1146,6 +1419,15 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10323 "Traumatology"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Traumatologie"
+    * #10609 "Plaster room"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Gipskamer"
+    * #10610 "Orthopaedic infections"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Orthopedische infecties"
+    * #10611 "Sports orthopaedics"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Sportorthopedie"
     * #10324 "Other care questions Orthopaedics"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Orthopedie"
@@ -1221,12 +1503,54 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10348 "Other care questions Plastic surgery breasts"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Plastische chirurgie Mammae"
+    * #10612 "Burn care"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Brandwondenzorg"
+    * #10613 "Craniofacial surgery"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Craniofaciale chirurgie"
+    * #10614 "Paediatric plastic surgery"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Kinderplastische chirurgie"
     * #10349 "Other care questions Plastic surgery"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Plastische chirurgie"
   * #10350 "Radiotherapy"
     * ^designation[0].language = #nl-NL
     * ^designation[=].value = "Radiotherapie"
+    * #10615 "Proton therapy"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Protonentherapie"
+    * #10616 "Radiotherapy for gastrointestinal tumours"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie gastro-intestinale tumoren"
+    * #10617 "Radiotherapy for gynaecological tumours"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie gynaecologische tumoren"
+    * #10618 "Radiotherapy for haematological tumours"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie hematologische tumoren"
+    * #10619 "Radiotherapy for head and neck tumours"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie hoofd-halstumoren"
+    * #10620 "Radiotherapy for skin tumours"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie huidtumoren"
+    * #10621 "Radiotherapy for lung tumours"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie longtumoren"
+    * #10622 "Radiotherapy for breast tumours"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie mammatumoren"
+    * #10623 "Radiotherapy for neurological tumours"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie neurologische tumoren"
+    * #10624 "Radiotherapy for sarcomas"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie sarcomen"
+    * #10625 "Radiotherapy for urological tumours"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Radiotherapie urologische tumoren"
   * #10351 "Rheumatology"
     * ^designation[0].language = #nl-NL
     * ^designation[=].value = "Reumatologie"
@@ -1263,12 +1587,18 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10362 "Upper extremities"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Bovenste extremiteiten"
+        * #10626 "Hand rehabilitation"
+          * ^designation[0].language = #nl-NL
+          * ^designation[=].value = "Handrevalidatie"
       * #10363 "Lower extremities"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Onderste extremiteiten"
       * #10364 "Spine / trunk"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Wervelkolom / romp"
+      * #10627 "Gait rehabilitation"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Looprevalidatie"
       * #10365 "Other care questions Musculoskeletal system"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Bewegingsapparaat"
@@ -1290,9 +1620,24 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
       * #10371 "Spinal cord"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Ruggenmerg"
+      * #10628 "Rehabilitation for multiple sclerosis"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Revalidatie bij multiple sclerose"
+      * #10629 "Rehabilitation for neuromuscular disorders"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Revalidatie bij neuromusculaire aandoeningen"
       * #10372 "Other care questions Neurological conditions"
         * ^designation[0].language = #nl-NL
         * ^designation[=].value = "Overige zorgvragen Neurologische aandoeningen"
+    * #10630 "Vocational rehabilitation"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Arbeidsrevalidatie"
+    * #10631 "Diabetes rehabilitation"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Diabetesrevalidatie"
+    * #10632 "Pulmonary rehabilitation"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Longrevalidatie"
     * #10373 "Other care questions Rehabilitation medicine"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Revalidatiegeneeskunde"
@@ -1347,6 +1692,9 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10391 "Colic / urolithiasis"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Koliek(en) / urolithiasis"
+      * #10633 "Extracorporeal shock wave lithotripsy (ESWL)"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Niersteenvergruizing (ESWL)"
     * #10392 "Lower Urinary Tract Symptoms (LUTS)"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Lower Urinary Tract Symptoms (LUTS)"
@@ -1374,9 +1722,72 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
     * #10400 "Care question penis"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Zorgvraag penis"
+    * #10634 "Andrology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Andrologie"
+    * #10635 "Urological oncology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Uro-oncologie"
+      * #10636 "Bladder cancer care"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Blaaskankerzorg"
+      * #10637 "Prostate cancer care"
+        * ^designation[0].language = #nl-NL
+        * ^designation[=].value = "Prostaatkankerzorg"
     * #10401 "Other care questions Urology"
       * ^designation[0].language = #nl-NL
       * ^designation[=].value = "Overige zorgvragen Urologie"
+  * #10494 "Cardiothoracic surgery"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Cardiothoracale chirurgie"
+    * #10638 "Lung surgery"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Longchirurgie"
+  * #10495 "Gender care"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Genderzorg"
+  * #10496 "Hyperbaric medicine"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Hyperbare geneeskunde"
+  * #10497 "Intensive care"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Intensive care"
+  * #10498 "Clinical chemistry"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Klinische chemie"
+  * #10499 "Medical microbiology"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Medische microbiologie"
+  * #10500 "Nuclear medicine"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Nucleaire geneeskunde"
+  * #10501 "Pathology"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Pathologie"
+  * #10502 "Radiology"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Radiologie"
+    * #10639 "CT"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "CT"
+    * #10640 "Ultrasound"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Echografie"
+    * #10641 "Interventional radiology"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Interventieradiologie"
+    * #10642 "Mammography"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "Mammografie"
+    * #10643 "MRI"
+      * ^designation[0].language = #nl-NL
+      * ^designation[=].value = "MRI"
+  * #10503 "Sleep medicine"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Slaapgeneeskunde"
+  * #10504 "Emergency department"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Spoedeisende hulp"
 * #10402 "Residential care & housing"
   * ^designation[0].language = #nl-NL
   * ^designation[=].value = "Verblijf & wonen"
@@ -1479,3 +1890,42 @@ Description: "Codesysteem met zorgdiensttypen (service types) dat codes uit meer
   * #10423 "Other care questions Well-being"
     * ^designation[0].language = #nl-NL
     * ^designation[=].value = "Overige zorgvragen Welzijn"
+* #10505 "Oral care"
+  * ^designation[0].language = #nl-NL
+  * ^designation[=].value = "Mondzorg"
+  * #10506 "Special care dentistry"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Bijzondere tandheelkunde"
+  * #10507 "Orthodontics"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Orthodontie"
+* #10508 "Allied health care"
+  * ^designation[0].language = #nl-NL
+  * ^designation[=].value = "Paramedische zorg"
+  * #10509 "Dietetics"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Diëtetiek"
+  * #10510 "Occupational therapy"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Ergotherapie"
+  * #10511 "Physiotherapy"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Fysiotherapie"
+  * #10512 "Speech and language therapy"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Logopedie"
+  * #10513 "Podiatry"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Podotherapie"
+* #10514 "Support services"
+  * ^designation[0].language = #nl-NL
+  * ^designation[=].value = "Ondersteunende diensten"
+  * #10515 "3D lab"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "3D-lab"
+  * #10516 "Medical photography"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Medische fotografie"
+  * #10517 "Medical coordination centre"
+    * ^designation[0].language = #nl-NL
+    * ^designation[=].value = "Medisch coördinatiecentrum"
