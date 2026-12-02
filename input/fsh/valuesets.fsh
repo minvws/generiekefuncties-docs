@@ -68,4 +68,4 @@ Title: "NL GF Service Types ValueSet"
 Description: "The Service Types supported by the NL Generic Functions."
 * ^status = #active
 * include codes from system http://terminology.hl7.org/CodeSystem/service-type
-* include codes from system NlGfZorgvragenCS
+* include codes from system NlGfServicetypeCS
