@@ -13,10 +13,10 @@
       "current" : true
     },
     {
-      "version" : "26.1.2",
+      "version" : "26.2.0",
       "date" : "2026-12-02",
       "desc" : "Maintenance updates to FSH artifacts and local build tooling",
-      "path" : "https://fhir.generiekefuncties.nl/26.1.2",
+      "path" : "https://fhir.generiekefuncties.nl/26.2.0",
       "status" : "trial-use",
       "sequence" : "Publications",
       "fhirversion" : "4.0.1",

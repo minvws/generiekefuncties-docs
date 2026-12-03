@@ -6,9 +6,9 @@
 
 Every published version, with its guide, release notes and NPM package, is listed in the [publication history](https://fhir.generiekefuncties.nl/history.html).
 
-### Version: 26.1.2
-- [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.1.2)
-- [Compare this version to 26.1.1](https://github.com/minvws/generiekefuncties-docs/compare/26.1.1...26.1.2)
+### Version: 26.2.0
+- [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.2.0)
+- [Compare this version to 26.1.1](https://github.com/minvws/generiekefuncties-docs/compare/26.1.1...26.2.0)
 #### Significant changes:
 - Maintenance updates to FSH artifacts and local build tooling.
 - Payload types; the NL GF Payload Types value set directly includes HL7 endpoint-payload-type (`any` and `none`) and NL GF data categories, matching the Endpoint profile's existing coding requirement. It no longer imports the R4 example value set's IHE document-format codes, whose code system is unavailable during terminology expansion.
