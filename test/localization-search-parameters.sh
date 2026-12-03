@@ -35,7 +35,7 @@ done
 require_resource() {
   if [[ ! -f "${RESOURCES_DIR}/$1" ]]; then
     echo "Missing generated IG example: ${RESOURCES_DIR}/$1" >&2
-    echo "Generate the FHIR resources first (for example, with ./_genonce.sh)." >&2
+    echo "Generate the FHIR resources first (for example, with sushi .)." >&2
     exit 2
   fi
 }
@@ -215,11 +215,11 @@ check_search \
   1
 check_search \
   "organization._has:HealthcareService:organization:service-type" \
-  "organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-zorgvragen-cs|msz.neurologie-neurochirurgie" \
+  "organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-servicetype-cs|10276" \
   1
 check_search \
   "organization._has excludes unrelated healthcare services" \
-  "organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-zorgvragen-cs|msz.cardiologie" \
+  "organization._has:HealthcareService:organization:service-type=https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-servicetype-cs|10059" \
   0
 
 if (( FAILURES > 0 )); then

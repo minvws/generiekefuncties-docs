@@ -4,7 +4,6 @@ Usage: #definition
 * version = "20250828"
 * title = "Directory capability [ITI-91-NL] for an Update Client actor"
 * status = #active
-* experimental = false
 * date = "2025-08-28"
 * description = "ITI-91-NL; Dutch profile of the IHE ITI mCSD ITI-91 endpoint."
 * kind = #requirements

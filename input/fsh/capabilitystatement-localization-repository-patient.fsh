@@ -4,7 +4,6 @@ Usage: #definition
 * version = "20261008"
 * title = "Localization Service (Patient)"
 * status = #active
-* experimental = false
 * date = "2026-10-08"
 * description = """Dutch requirements for a Localization Service that registers and searches localization records as Patient resources."""
 * kind = #requirements

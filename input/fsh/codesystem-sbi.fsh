@@ -3,7 +3,6 @@ Title: "NL GF Standaard Bedrijfsindeling 2025"
 Description: "Standaard Bedrijfsindeling (SBI) 2025 codes. Based on the Dutch SBI 2025 classification system, which is used to classify business activities in the Netherlands. The codes and descriptions are derived from the official SBI 2025 documentation provided by the Dutch government."
 * ^url = "https://www.cbs.nl/standaard-bedrijfsindeling"
 * ^status = #active
-* ^experimental = false
 * ^caseSensitive = true
 * ^hierarchyMeaning = #is-a
 * ^property[+].code = #parent

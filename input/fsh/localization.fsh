@@ -15,7 +15,6 @@ Description: """A Patient resource used to register a patient at one custodian f
 It contains the NVI patient pseudonym, the custodian-assigned patient identifier,
 the custodian Organization identifier, and the registering OAuth client in meta.source.
 Demographic and clinical Patient data is not part of this profile."""
-* ^experimental = true
 * implicitRules ..0
 * contained ..0
 * extension ..0

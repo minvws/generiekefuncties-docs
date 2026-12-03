@@ -396,42 +396,42 @@ Description: "Example: combined gynaecology and obstetrics outpatient clinic at 
 * eligibility[+].code.text = "Verloskundige"
 * type[+] = $service-type#397 "Outpatients"
 // Gynaecologie
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.afwijkend-uitstrijkje "Abnormal cervical smear"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.anticonceptie "Contraception"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.cyclusstoorn-abn-vag-bloedverlies-premenopauzaal "Cycle disorder / abnormal vaginal bleeding premenopausal"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.cyclusstoorn-abn-vag-bloedverlies-post-menopauzaal "Cycle disorder / abnormal vaginal bleeding (post)menopausal"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.fluor-vaginalis "Vaginal discharge"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.incontinentie-prolaps "Incontinence / prolapse"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.infertiliteit-subfertiliteit-kinderwens "Infertility / subfertility / desire for children"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.onderbuikpijn "Lower abdominal pain"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.overgangsklachten "Menopausal symptoms"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.palpabele-afwijking-uterus-adnexen "Palpable abnormality of uterus / adnexa"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.pid "PID"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.pms-premenstrueel-syndroom "PMS (premenstrual syndrome)"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.preconceptioneel-advies "Preconception advice"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.prenatale-diagnostiek "Prenatal diagnostics"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.seksuele-disfunctie "Sexual dysfunction"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.soa "STI"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.sterilisatie-vrouw "Female sterilisation"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.vulva-problematiek "Vulvar problems"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.gynaecologie.overige-zorgvragen-gynaecologie "Other care questions Gynaecology"
+* type[+] = NlGfServicetypeCS#10121 "Abnormal cervical smear"
+* type[+] = NlGfServicetypeCS#10122 "Contraception"
+* type[+] = NlGfServicetypeCS#10124 "Cycle disorder / abnormal vaginal bleeding premenopausal"
+* type[+] = NlGfServicetypeCS#10123 "Cycle disorder / abnormal vaginal bleeding (post)menopausal"
+* type[+] = NlGfServicetypeCS#10125 "Vaginal discharge"
+* type[+] = NlGfServicetypeCS#10126 "Incontinence / prolapse"
+* type[+] = NlGfServicetypeCS#10127 "Infertility / subfertility / desire for children"
+* type[+] = NlGfServicetypeCS#10128 "Lower abdominal pain"
+* type[+] = NlGfServicetypeCS#10129 "Menopausal symptoms"
+* type[+] = NlGfServicetypeCS#10130 "Palpable abnormality of uterus / adnexa"
+* type[+] = NlGfServicetypeCS#10131 "PID"
+* type[+] = NlGfServicetypeCS#10132 "PMS (premenstrual syndrome)"
+* type[+] = NlGfServicetypeCS#10133 "Preconception advice"
+* type[+] = NlGfServicetypeCS#10134 "Prenatal diagnostics"
+* type[+] = NlGfServicetypeCS#10135 "Sexual dysfunction"
+* type[+] = NlGfServicetypeCS#10136 "STI"
+* type[+] = NlGfServicetypeCS#10137 "Female sterilisation"
+* type[+] = NlGfServicetypeCS#10138 "Vulvar problems"
+* type[+] = NlGfServicetypeCS#10139 "Other care questions Gynaecology"
 // Verloskunde
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.dreigende-miskraam "(Threatened) miscarriage"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.dreigende-serotoniteit "(Threatened) post-term pregnancy"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.belaste-medische-anamnese-medische-indicatie "Complicated medical history / medical indication"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.belaste-verloskundige-anamnese "Complicated obstetric history"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.bloedverlies "Bleeding"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.discongruente-groei "Discongruent growth"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.dreigende-vroeggeboorte "Threatened preterm birth"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.hyperemesis "Hyperemesis"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.liggingsafwijking "Malpresentation"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.meerlingzwangerschap "Multiple pregnancy"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.minder-leven "Reduced fetal movements"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.problemen-tijdens-bevalling "Problems during delivery"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.zwangerschapsafbreking "Termination of pregnancy"
-* type[+] = NlGfZorgvragenCS#msz.gynaecologie-verloskunde.verloskunde.overige-zorgvragen-verloskunde "Other care questions Obstetrics"
+* type[+] = NlGfServicetypeCS#10141 "(Threatened) miscarriage"
+* type[+] = NlGfServicetypeCS#10142 "(Threatened) post-term pregnancy"
+* type[+] = NlGfServicetypeCS#10143 "Complicated medical history / medical indication"
+* type[+] = NlGfServicetypeCS#10144 "Complicated obstetric history"
+* type[+] = NlGfServicetypeCS#10145 "Bleeding"
+* type[+] = NlGfServicetypeCS#10146 "Discongruent growth"
+* type[+] = NlGfServicetypeCS#10147 "Threatened preterm birth"
+* type[+] = NlGfServicetypeCS#10148 "Hyperemesis"
+* type[+] = NlGfServicetypeCS#10149 "Malpresentation"
+* type[+] = NlGfServicetypeCS#10150 "Multiple pregnancy"
+* type[+] = NlGfServicetypeCS#10151 "Reduced fetal movements"
+* type[+] = NlGfServicetypeCS#10152 "Problems during delivery"
+* type[+] = NlGfServicetypeCS#10153 "Termination of pregnancy"
+* type[+] = NlGfServicetypeCS#10154 "Other care questions Obstetrics"
 // Urologie (bekkenbodemklachten / incontinentie)
-* type[+] = NlGfZorgvragenCS#msz.urologie.incontinentie-prolaps "Incontinence / prolapse"
+* type[+] = NlGfServicetypeCS#10389 "Incontinence / prolapse"
 
 Instance: 9af72573-912c-43fd-81b6-058a6e46b622
 InstanceOf: NlGfHealthcareService
@@ -458,22 +458,20 @@ Description: "Example: district nursing / home care (wijkverpleging) service of 
 * eligibility[+].code.text = "Huisarts (waarnemend)"
 * eligibility[+].code.text = "Specialist ouderengeneeskunde"
 // Coverage area: province -> city -> postal-code hierarchy.
-* coverageArea[+] = Reference(Location/b03dbf73-23a1-4880-bda0-ee8dab1a0184)
-* coverageArea[+] = Reference(Location/0540de85-0f4b-4b5c-a6fa-256afb8c31de)
-* coverageArea[+] = Reference(Location/2f04ef3b-2f14-42b1-8fc4-e15083d5d5fe)
-* coverageArea[+] = Reference(Location/4b613504-7582-43de-b82a-4fd7313ccffe)
-* coverageArea[+] = Reference(Location/71e864ec-231d-4b8c-8c0b-6f6435099985)
-* coverageArea[+] = Reference(Location/6064e2a0-e93c-4e50-8b5e-bbaf7a675c70)
-* coverageArea[+] = Reference(Location/12aee287-c4d1-4c6e-90c3-a07a5280f5ef)
-* coverageArea[+] = Reference(Location/defc8df0-5cd5-4287-ab16-48408924c2db)
+* coverageArea[+] = Reference(Location/2a57d11e-cf82-5988-83f3-1eeebba4ef67) // Postal code 4201 (Gorinchem)
+* coverageArea[+] = Reference(Location/d3ad5c06-2f20-5037-b468-93e6c0d43824) // Postal code 4204 (Gorinchem)
+* coverageArea[+] = Reference(Location/a5a4cdf7-7b38-5b9f-9a49-baa65d518f1c) // Postal code 4205 (Gorinchem)
+* coverageArea[+] = Reference(Location/2f81c40c-3f3b-5d29-9a3b-411b31bc5bd0) // Postal code 4206 (Gorinchem)
+* coverageArea[+] = Reference(Location/4db218cb-716d-523d-9e46-969104c25795) // Postal code 4141 (Leerdam)
+* coverageArea[+] = Reference(Location/57e13bed-c554-503f-917d-847447543c2f) // Postal code 4142 (Leerdam)
 * type[+] = $service-type#59 "Nursing"
-* type[+] = NlGfZorgvragenCS#verpleging-verzorging-en-thuiszorg.verpleging "Nursing"
-* type[+] = NlGfZorgvragenCS#verpleging-verzorging-en-thuiszorg.persoonlijke-verzorging "Personal care"
-* type[+] = NlGfZorgvragenCS#verpleging-verzorging-en-thuiszorg.specialistische-verpleging "Specialist nursing"
-* type[+] = NlGfZorgvragenCS#verpleging-verzorging-en-thuiszorg.complexe-gezondheidsproblemen "Complex health problems"
-* type[+] = NlGfZorgvragenCS#verpleging-verzorging-en-thuiszorg.palliatieve-zorg "Palliative care"
-* type[+] = NlGfZorgvragenCS#verpleging-verzorging-en-thuiszorg.overige-zorgvragen-verpleging-en-verzorging "Other care questions Nursing & personal care"
-* type[+] = NlGfZorgvragenCS#hulpmiddelen.overige-hulpmiddelen "Other assistive devices"
+* type[+] = NlGfServicetypeCS#10412 "Nursing"
+* type[+] = NlGfServicetypeCS#10410 "Personal care"
+* type[+] = NlGfServicetypeCS#10411 "Specialist nursing"
+* type[+] = NlGfServicetypeCS#10408 "Complex health problems"
+* type[+] = NlGfServicetypeCS#10493 "10VV: Protected stay with intensive palliative terminal care"
+* type[+] = NlGfServicetypeCS#10413 "Other care questions Nursing & personal care"
+* type[+] = NlGfServicetypeCS#10030 "Other assistive devices"
 
 // // ----------------------------------------------------------------
 // // Endpoints (managed by Duinzicht)

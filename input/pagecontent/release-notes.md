@@ -4,15 +4,28 @@
 
 </div>
 
+Every published version, with its guide, release notes and NPM package, is listed in the [publication history](https://fhir.generiekefuncties.nl/history.html).
+
+### Version: 26.2.0
+- [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.2.0)
+- [Compare this version to 26.1.1](https://github.com/minvws/generiekefuncties-docs/compare/26.1.1...26.2.0)
+#### Significant changes:
+- Maintenance updates to FSH artifacts and local build tooling.
+- Payload types; the NL GF Payload Types value set directly includes HL7 endpoint-payload-type (`any` and `none`) and NL GF data categories, matching the Endpoint profile's existing coding requirement. It no longer imports the R4 example value set's IHE document-format codes, whose code system is unavailable during terminology expansion.
+- Care Services; **breaking:** the codes of the [NL GF Zorgvragen CodeSystem](CodeSystem-nl-gf-zorgvragen-cs.html) changed from hierarchical text codes (e.g. `aanvullende-zorg.leefstijlcoaching`) to 5-digit numeric codes, numbered from `10000` in the code system's order (e.g. `aanvullende-zorg` is `10000` and `aanvullende-zorg.leefstijlcoaching` is `10001`). The hierarchy and display names are unchanged. HealthcareService resources and searches using the previous codes must be updated.
+- Care Services; added the [NL GF Servicetype CodeSystem](CodeSystem-nl-gf-servicetype-cs.html) for types of care services, now used by the NL GF Service Types value set. It combines codes from several sources: the care questions of the NL GF Zorgvragen CodeSystem (with the same codes), and exactly one equivalent code for every Wlz care intensity package (zorgzwaartepakket) of iWlz COD163, except the administrative codes 996–999. Where a care question duplicates a care intensity package, only the package code is kept (Palliative care, `10409`, is covered by 10VV, `10493`). The care intensity packages are grouped under the care question for their Wlz sector: VV under Nursing, personal care & home care (with 9VV A and 9VV B under 9VV); GGZ B, C and W under Mental health care; VG, LVG/SGLVG, LG, ZGvis and ZGaud under new sector codes below Disability care. These additions are numbered `10424`–`10493`. The concept maps [Zorgvragen to Servicetypes](ConceptMap-zorgvragen-to-servicetypes.html) and [COD163 Zorgzwaartepakket to Servicetypes](ConceptMap-cod163-to-servicetypes.html) translate both sources to their equivalent Servicetype codes.
+- Care Services; added the [NL GF Transmurale verwijsorders CodeSystem](CodeSystem-nl-gf-transmurale-verwijsorders-cs.html) with 218 types of transmural referral orders (transmurale verwijsorders) of Dutch hospitals and rehabilitation centres (`20000`–`20217`). They are deduplicated from the descriptions of the individual orders, which differ in organisation name, location, abbreviation, spelling, urgency, setting and process. The [Transmurale verwijsorders to Servicetypes](ConceptMap-transmurale-verwijsorders-to-servicetypes.html) concept map maps each type to exactly one equivalent Servicetype code. Types of care that the Servicetype CodeSystem did not contain were added to it (`10494`–`10643`): disciplines without any Servicetype code (for example Radiology, Emergency department, Cardiothoracic surgery, Intensive care and allied health care), and more specific codes below an existing Servicetype code (for example Neurosurgery, Interventional cardiology and the radiotherapy tumour groups).
+- Care Services; **breaking:** each HealthcareService `type` SHALL now contain at least one coding from HL7 service-type or the NL GF Servicetype CodeSystem (previously NL GF Zorgvragen). 
+- Care Services; this guide now publishes the actual coverage areas (no longer examples) for the whole of the Netherlands: the country, all provinces (12) and all postal-code areas (PC4, 4,070), generated from CBS open data (CBS Gebiedsindelingen 2026 and the CBS PC4 dataset). Each PC4 area is part of its province, and each province is part of the Netherlands, via `Location.partOf`. Each area has an identifier with system `https://www.cbs.nl/postcode` (e.g. `NL`, `PV-Gelderland`, `PC4-1013`).
+- Care Services; clarified that an Endpoint does not state which implementation guides the system supports (e.g. Nuts ANW, Huisarts-inzage or IKNL PZP). For a FHIR endpoint, Update Clients and Local Replicas MAY retrieve these from `CapabilityStatement.implementationGuide` (`[address]/metadata`); see [Versioning and conformance](csd.html#versioning-and-conformance).
+
 ### Version: 26.1.1
-- [Implementation Guide](index.html)
 - [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.1.1)
 - [Compare this version to 26.1.0](https://github.com/minvws/generiekefuncties-docs/compare/26.1.0...26.1.1)
 #### Significant changes:
 - IG Publication improvements
 
 ### Version: 26.1.0
-- [Implementation Guide](https://fhir.generiekefuncties.nl/26.1.0/en/index.html)
 - [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.1.0)
 - [Compare this version to 26.0.0](https://github.com/minvws/generiekefuncties-docs/compare/26.0.0...26.1.0)
 #### Significant changes/Closed issues:
@@ -23,7 +36,6 @@
 - General; the canonical URL of this guide changed from `http://fhir.generiekefuncties.nl` to `https://fhir.generiekefuncties.nl`.
 
 ### Version: 26.0.0
-- [Implementation Guide](https://fhir.generiekefuncties.nl/26.0.0/en/index.html)
 - [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.0.0)
 - [Compare this version to 1.0.0](https://github.com/minvws/generiekefuncties-docs/compare/1.0.0...26.0.0)
 #### Significant changes/Closed issues:

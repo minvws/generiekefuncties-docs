@@ -33,6 +33,15 @@ class PublicationHistoryTest(unittest.TestCase):
         self.assertIn("&lt;img onerror=alert(1)&gt;", page)
         self.assertNotIn("<script>", page)
 
+    def test_release_notes_link_to_each_versions_guide(self):
+        self.package_list["list"][0]["path"] += "/"
+        page = history.render_history(self.package_list)
+        for entry in self.package_list["list"]:
+            with self.subTest(version=entry["version"]):
+                path = entry["path"].rstrip("/")
+                self.assertIn(f'href="{path}/en/release-notes.html">Release notes</a>', page)
+        self.assertEqual(page.count(">Release notes</a>"), len(self.package_list["list"]))
+
     def test_invalid_url_and_missing_description_fail(self):
         for invalid in ("javascript:alert(1)", "https://example.org/path?query=1", "https://example.org/#fragment"):
             with self.subTest(path=invalid):

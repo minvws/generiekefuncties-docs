@@ -108,57 +108,72 @@ erDiagram
     HealthcareService }o--o{ Location : coverageArea
     HealthcareService }o--o{ Endpoint : endpoint
     Location }o--|| Organization : managingOrganization
+    Location }o--o| Location : partOf
+    Organization }o--o| Organization : partOf
     Organization }o--o{ Endpoint : endpoint
     Endpoint }o--|| Organization : managingOrganization
     OrganizationAffiliation }o--|| Organization : organization
     OrganizationAffiliation }o--|| Organization : participatingOrganization
 
     HealthcareService {
+        identifier Identifier "1..* (1..1 CustodianAssignedIdentifier)"
         providedBy Reference  "1..1"
         type CodeableConcept "1..*"
-        supportedActivityDefinitions Reference "0..*"
+        supportedActivityDefinitions canonical "0..* (extension on type)"
         specialty CodeableConcept "0..*"
-        name string  "0..1"
+        name string  "1..1"
         telecom ContactPoint  "0..*"
         location Reference  "0..*"
         coverageArea Reference  "0..*"
-        availableTime Availability  "0..*"
+        availableTime BackboneElement  "0..*"
         endpoint Reference  "0..*"
     }
 
     Location {
-        name string  "0..1"
+        identifier Identifier "1..* (1..1 CustodianAssignedIdentifier)"
+        status code  "1..1"
+        name string  "1..1"
         alias string  "0..*"
+        type CodeableConcept  "1..*"
         address Address  "0..1"
         managingOrganization Reference  "1..1"
         partOf Reference  "0..1 (parent Location)"
     }
 
     Organization {
-        identifier Identifier  "0..1"
+        identifier Identifier  "1..* (1..1 CustodianAssignedIdentifier)"
         type CodeableConcept  "1..*"
         name string  "1..1"
         alias string  "0..*"
         telecom ContactPoint  "0..*"
+        address Address  "0..*"
         partOf Reference  "0..1 (parent Organization)"
         endpoint Reference  "0..*"
     }
 
     Endpoint {
         status code  "1..1"
+        period Period  "0..1"
         connectionType Coding  "1..1"
         payloadType CodeableConcept  "1..*"
+        payloadMimeType code  "0..*"
         address url  "1..1"
+        managingOrganization Reference  "1..1"
     }
 
     OrganizationAffiliation {
+        identifier Identifier "1..* (1..1 CustodianAssignedIdentifier)"
+        active boolean  "1..1"
         organization Reference  "1..1"
         participatingOrganization Reference  "1..1"
         code CodeableConcept  "1..*"
     }
 ```
 
-A brief description of the entities:
+A brief description of the entities. The tables list the key elements of each profile; the profiles themselves are normative.
+
+- *Custodian-assigned identifier.* The HealthcareService, Organization, Location and OrganizationAffiliation profiles each require exactly one `identifier` that conforms to [CustodianAssignedIdentifier](./StructureDefinition-nl-gf-custodianassignedidentifier.html). This identifier is assigned by the custodian (the organization that maintains the original record), and has the custodian's URA or KvK number as `assigner`. It is used for provenance and traceability. Other identifiers MAY be added.
+- *Value set bindings.* The bindings to NL GF value sets are *extensible*. In addition, an invariant requires that each coded value contains at least one coding from a code system of the bound value set; codings from other code systems MAY be added.
 
 #### HealthcareService
 Healthcare services are used to publish which (medical) services are provided by a (child) Organization at some Location(s). Examples include surgical services, antenatal care services, or primary care services. These services in `HealthcareService.type` can be extended by references to specific ActivityDefinitions and PlanDefinitions that are supported. The combination of a HealthcareService offered at a Location may have specific attributes including contact person, hours of operation, etc. Typically, HealthcareServices use Endpoints that support receiving notifications or requests. 
@@ -168,15 +183,15 @@ Key attributes:
 
 | Attribute | Card. | Description |
 |---|---|---|
-| identifier (CustodianAssignedIdentifier) | 1..1 | identifier for provenance and traceability. |
+| identifier (CustodianAssignedIdentifier) | 1..1 | The identifier assigned by the custodian, for provenance and traceability. |
 | providedBy → Organization | 1..1 | The organization that provides this service. |
-| type | 1..* | The type of service (required binding to [NL-GF Service Types](./ValueSet-nl-gf-service-types-vs.html), including procedure and care-type codesystems in CBV, DHD, Geboortezorg, GGZ, NHG, NZa and WLZ). |
-| type.supportedActivityDefinitions | 0..* | References to ActivityDefinitions or PlanDefinitions specifying the service type further. |
-| specialty | 0..* | The specialty of the service (required binding). |
-| name | 0..1 | A human-readable name for the service. |
+| type | 1..* | The type of service. Extensible binding to [NL GF Service Types](./ValueSet-nl-gf-service-types-vs.html): each `type` SHALL contain at least one coding from HL7 service-type or [NL GF Servicetype](./CodeSystem-nl-gf-servicetype-cs.html), which combines the ZorgDomein care questions (zorgvragen), the Wlz care intensity packages (zorgzwaartepakketten) and the transmural referral orders (transmurale verwijsorders). Codings from other code systems, such as the procedure and care-type code systems of CBV, DHD, Geboortezorg, GGZ, NHG, NZa and WLZ, MAY be added. |
+| type.extension:supportedActivityDefinitions | 0..* | Canonical references to ActivityDefinitions or PlanDefinitions that specify the service type further. |
+| specialty | 0..* | The specialty of the service. Additional extensible binding to [NL GF HealthcareService Specialty](./ValueSet-nl-gf-healthcare-specialty-vs.html): each `specialty` SHALL contain at least one coding from SNOMED CT or Vektis COD016-VEKT. |
+| name | 1..1 | A human-readable name for the service. |
 | telecom | 0..* | Contact details for the service. |
 | location → Location | 0..* | The location(s) where this service is available. |
-| coverageArea → Location | 0..* | The geographic area(s) in which this service is provided, e.g. provinces, cities or postal-code areas. Coverage areas are Location resources that form a hierarchy via `partOf`; see the [example](./HealthcareService-4cec3d3b-5676-52aa-8c99-f4c7aecebc12.html). A register/structure for coverage-area Locations is work in progress (see [Roadmap](#roadmap-for-care-service-directory)). |
+| coverageArea → Location | 0..* | The geographic area(s) in which this service is provided, e.g. the Netherlands, provinces or postal-code areas (PC4). Coverage areas are Location resources that form a hierarchy via `partOf`. This guide publishes the coverage areas for the Netherlands, its provinces and all postal-code areas (PC4), derived from CBS open data, each with an identifier with system `https://www.cbs.nl/postcode` and value `NL`, `PV-<province>` (e.g. `PV-Gelderland`) or `PC4-<postal code>` (e.g. `PC4-1013`); see the [example](./HealthcareService-4cec3d3b-5676-52aa-8c99-f4c7aecebc12.html) of a HealthcareService that refers to them. |
 | availableTime | 0..* | Times the service is available. |
 | endpoint → Endpoint | 0..* | Technical endpoints for notifications or requests. |
 
@@ -187,13 +202,15 @@ The [NL-GF-Organization profile](./StructureDefinition-nl-gf-organization.html) 
 
 | Attribute | Card. | Description |
 |---|---|---|
-| identifier (URA or KVK) | 0..* | An Organization SHALL have a URA identifier, or be `partOf` another Organization. |
-| type | 1..* | Type of organization, including an SBI (Standaard Bedrijfsindeling) code (extensible binding to [NL-GF Organization Types](./ValueSet-nl-gf-org-types-vs.html)). |
+| identifier (CustodianAssignedIdentifier) | 1..1 | The identifier assigned by the custodian, for provenance and traceability, for example the URA number. |
+| identifier (URA or KvK) | 0..* | An Organization SHALL have a URA or KvK identifier, or be `partOf` another Organization. The custodian-assigned identifier can be this identifier. |
+| type | 1..* | Type of organization. Extensible binding to [NL GF Organization Types](./ValueSet-nl-gf-org-types-vs.html): each `type` SHALL contain at least one coding from HL7 organization-type or SBI (Standaard Bedrijfsindeling). An SBI code is therefore not required. |
 | name | 1..1 | The name of the organization. |
 | alias | 0..* | Alternative names. |
 | telecom | 0..* | Contact details. |
+| address | 0..* | The address(es) of the organization. |
 | partOf → Organization | 0..1 | The parent organization (for departments or sub-units). |
-| endpoint → Endpoint | 0..* | Technical endpoints used by this organization. |
+| endpoint → Endpoint | 0..* | Technical endpoints used by this organization. Only an Organization with a URA identifier can refer to an Endpoint. |
 
 Organizations registered in the KvK and Dezi-register are imported by the LRZa Directory. When a URA number is linked to a KvK vestiging, that vestiging is also imported as an Organization that is `partOf` the Organization of the company. The elements copied from these registers (e.g. the KvK and URA `identifier`, SBI `type`, `name` and `address`) are managed by the LRZa and SHALL NOT be changed by a Data Source; in an Organization that originates from the KvK, a Data Source SHALL NOT add values to `alias`, `address`, `telecom` or `partOf` either. See [LRZa-managed elements](lrza-managed-elements.html).
 
@@ -206,8 +223,8 @@ The [NL-GF-Endpoints profile](./StructureDefinition-nl-gf-endpoint.html) is used
 |---|---|---|
 | status | 1..1 | The operational status of the endpoint (e.g. active, off). |
 | period | 0..1 | The interval during which the endpoint is expected to be operational. An absent `period.end` means the endpoint is operational until further notice. |
-| connectionType | 1..1 | The type of connection (extensible binding to [NL-GF Connection Types](./ValueSet-nl-gf-connection-types-vs.html), which includes the [Core connection types](https://hl7.org/fhir/R4/valueset-endpoint-connection-type.html)). |
-| payloadType | 1..* | The payload type(s) supported (extensible binding to [NL-GF Payload Types](./ValueSet-nl-gf-payload-type-vs.html)). |
+| connectionType | 1..1 | The type of connection. Extensible binding to [NL GF Connection Types](./ValueSet-nl-gf-connection-types-vs.html), which includes the [Core connection types](https://hl7.org/fhir/R4/valueset-endpoint-connection-type.html): the code SHALL come from HL7 endpoint-connection-type or NL GF Authorization Server, or be Koppeltaal `hti-smart-on-fhir`. |
+| payloadType | 1..* | The payload type(s) supported. Extensible binding to [NL GF Payload Types](./ValueSet-nl-gf-payload-type-vs.html): each `payloadType` SHALL contain at least one coding from HL7 endpoint-payload-type or NL GF Data Categories. |
 | payloadMimeType | 0..* | The mime type(s) of the payload, including the standard version for FHIR endpoints (e.g. `application/fhir+json; fhirversion=4.0`). |
 | address | 1..1 | The technical address (URL) of the endpoint. |
 | managingOrganization → Organization | 1..1 | The organization that manages this endpoint (e.g. IT vendor). |
@@ -233,6 +250,8 @@ The Directory only carries the metadata needed for *selecting* an Endpoint (`con
 - DICOM(web) endpoints: the vendor's DICOM Conformance Statement.
 - Authorization server endpoints: the `.address` SHALL point to the metadata endpoint of the authorization server.
 
+An Endpoint does not state which implementation guides the system supports (for example the Nuts ANW, Huisarts-inzage or IKNL PZP implementation guides). For a FHIR endpoint, Update Clients and Local Replicas MAY retrieve the CapabilityStatement of the Endpoint (`[address]/metadata`) to determine the supported implementation guides from `CapabilityStatement.implementationGuide`.
+
 ##### Endpoint lifecycle and transition
 
 An Endpoint's validity can expressed through `status` and `period`:
@@ -253,9 +272,9 @@ The [NL-GF-Location profile](./StructureDefinition-nl-gf-location.html) is used 
 
 | Attribute | Card. | Description |
 |---|---|---|
-| identifier (CustodianAssignedIdentifier) | 1..1 | identifier for provenance and traceability. |
+| identifier (CustodianAssignedIdentifier) | 1..1 | The identifier assigned by the custodian, for provenance and traceability. |
 | name | 1..1 | The name of the location. |
-| type | 1..1 | The type of location. |
+| type | 1..* | The type of location. Additional extensible binding to [NL GF Location Types](./ValueSet-nl-gf-location-type-vs.html): each `type` SHALL contain at least one coding from SBI or HL7 v3 RoleCode. |
 | status | 1..1 | The operational status (e.g. active, inactive). |
 | address | 0..1 | The physical address. |
 | managingOrganization → Organization | 1..1 | The organization responsible for this location. |
@@ -270,13 +289,14 @@ The [NL-GF-OrganizationAffiliation profile](./StructureDefinition-nl-gf-organiza
 
 | Attribute | Card. | Description |
 |---|---|---|
+| identifier (CustodianAssignedIdentifier) | 1..1 | The identifier assigned by the custodian, for provenance and traceability. |
 | active | 1..1 | Whether this affiliation is currently active. |
 | organization → Organization | 1..1 | The care provider organization. |
 | participatingOrganization → Organization | 1..1 | The affiliated party (e.g. IT vendor). |
-| code | 1..* | The type of affiliation (required binding to [NL-GF Authorization Types](./ValueSet-nl-gf-affiliation-type-vs.html)). |
+| code | 1..* | The type of affiliation. Extensible binding to [NL GF Authorization Types](./ValueSet-nl-gf-affiliation-type-vs.html): each `code` SHALL contain at least one coding from NL GF Authorization Types or HL7 organization-role. |
 
 #### Provenance
-A `Provenance` resource records the origin and (optionally) a digital signature of a mutation submitted to the LRZa Directory. Signing is optional; when present, a `Provenance` makes the origin and integrity of an accepted mutation independently verifiable by the LRZa Directory, local replicas, auditors and supervisors. A `Provenance` references the stored version of the mutated resource and carries a signature computed over the canonical JSON form of that resource. See the [signed Provenance example](./Provenance-b7d9e2a1-4c3f-5a6b-8e0d-1f2a3b4c5d6e.html) for an `OrganizationAffiliation` mandate, and the [Resource signing](signing.html) page for the step-by-step derivation of its signature. Key attributes:
+A `Provenance` resource records the origin and (optionally) a digital signature of a mutation submitted to the LRZa Directory. Signing is optional; when present, a `Provenance` makes the origin and integrity of an accepted mutation independently verifiable by the LRZa Directory, local replicas, auditors and supervisors. A `Provenance` references the stored version of the mutated resource and carries a signature computed over the canonical JSON form of that resource. See the [signed Provenance example](./Provenance-b7d9e2a1-4c3f-5a6b-8e0d-1f2a3b4c5d6e.html) for an `OrganizationAffiliation` mandate, and the [Resource signing](signing.html) page for the step-by-step derivation of its signature. This guide has no Provenance profile: the cardinalities below are those of FHIR R4, and the signing requirements are on the [Resource signing](signing.html) page. Key attributes:
 
 | Attribute | Card. | Description |
 |---|---|---|
@@ -284,12 +304,13 @@ A `Provenance` resource records the origin and (optionally) a digital signature 
 | recorded | 1..1 | The instant the Provenance record was created. |
 | agent.type | 0..1 | Role of the agent, e.g. `author` from the [provenance participant type](http://terminology.hl7.org/CodeSystem/provenance-participant-type) code system. |
 | agent.who → Organization | 1..1 | The organization responsible for the mutation (the care provider for an `OrganizationAffiliation` mandate, or the authorized Data Source for other mutations). |
+| signature | 0..* | The digital signature. Signing is optional. |
 | signature.type | 1..* | The signature purpose, from [`urn:iso-astm:E1762-95:2013`](https://hl7.org/fhir/R4/valueset-signature-type.html) (e.g. `1.2.840.10065.1.12.1.1` "Author's Signature"). |
 | signature.when | 1..1 | The instant the signature was created. |
 | signature.who → Organization | 1..1 | The signer. For an `OrganizationAffiliation` mandate this is the care provider (certificate: UZI or PKIoverheid); for other mutations the authorized Data Source (PKIoverheid). |
 | signature.targetFormat | 0..1 | The mime type of the signed content: `application/fhir+json;canonicalization=http://hl7.org/fhir/canonicalization/json#static`. |
 | signature.sigFormat | 0..1 | The mime type of the signature itself: `application/jose` (a detached JWS). |
-| signature.data | 1..1 | The base64-encoded detached JWS signature. |
+| signature.data | 0..1 | The base64-encoded detached JWS signature. SHALL be present in a signed Provenance. |
 
 The signature is computed over the **canonical JSON** form of the referenced resource, using canonicalization type `http://hl7.org/fhir/canonicalization/json#static`. This is the FHIR *static* JSON canonicalization: it fixes element ordering to the order defined by the specification and removes insignificant whitespace, so that a replica, auditor or supervisor can reproduce the exact byte sequence that was signed and verify the signature independently. Fixing the canonicalization method is what makes the signature verifiable across parties; both signer and verifier SHALL apply `http://hl7.org/fhir/canonicalization/json#static` before, respectively, computing and checking the detached JWS carried in `signature.data`.
 
@@ -581,4 +602,3 @@ sequenceDiagram
 - Security specifications must be aligned with LDN 'veilig netwerk' specifications
 - Digital signing of mutations (FHIR `Provenance`) is currently optional; making it mandatory will hardening security and trustworthiness of the data 
 - Versioning of information standards / implementation guides per Endpoint (e.g. which zib release or IG package) is to be elaborated in alignment with the national choice of standards ([epic standaardenkeuze](https://github.com/minvws/generiekefuncties-architectuur/issues/876)); the NDH [fhir-ig extension](https://hl7.org/fhir/us/ndh/StructureDefinition-base-ext-fhir-ig.html) is a candidate mechanism.
-- A register/structure for coverage-area Locations (referenced by `HealthcareService.coverageArea`) is work in progress. The examples use a hierarchy of provinces, cities and postal-code areas linked via `Location.partOf`; the source, management and identification of these Locations are yet to be determined.

@@ -4,7 +4,6 @@ Usage: #definition
 * version = "20250828"
 * title = "Directory capability [ITI-130-NL] for a Data Source actor"
 * status = #active
-* experimental = false
 * date = "2025-08-28"
 * description = "ITI-130-NL; Dutch profile of the IHE ITI-130 endpoint"
 * kind = #requirements

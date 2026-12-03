@@ -11,6 +11,11 @@ on:
         description: "Tag name of the existing release to attach the zip to"
         required: true
         type: string
+      deploy:
+        description: "Trigger deployment to fhir.generiekefuncties.nl after attaching the zip"
+        required: false
+        default: true
+        type: boolean
 
 
 permissions:
@@ -27,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+      CANONICAL: https://fhir.generiekefuncties.nl
     steps:
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -52,8 +58,10 @@ jobs:
       - name: Check tag against IG version and publication files
         run: |
           IG_VERSION="$(yq -o=json '.' sushi-config.yaml | jq -r '.version')"
-          CANONICAL="$(yq -o=json '.' sushi-config.yaml | jq -r '.canonical')"
+          IG_CANONICAL="$(yq -o=json '.' sushi-config.yaml | jq -r '.canonical')"
           PUBLISH_URL="${CANONICAL}/${TAG}"
+          test "$IG_CANONICAL" = "$CANONICAL" \
+            || { echo "::error::sushi-config.yaml canonical '$IG_CANONICAL' does not match '$CANONICAL'"; exit 1; }
           test "$IG_VERSION" = "$TAG" \
             || { echo "::error::sushi-config.yaml version '$IG_VERSION' does not match tag '$TAG'"; exit 1; }
           jq -e --arg v "$TAG" --arg p "$PUBLISH_URL" '.version == $v and .path == $p' publication-request.json > /dev/null \
@@ -64,7 +72,6 @@ jobs:
       - name: Check SD-JWT VC Type Metadata
         # publication/vct/<name>.json is published at https://<host>/vct/<name>.json; its vct must equal that URL
         run: |
-          CANONICAL="$(yq -o=json '.' sushi-config.yaml | jq -r '.canonical')"
           VCT_BASE="https://${CANONICAL#*://}/vct"
           for f in publication/vct/*.json; do
             VCT="${VCT_BASE}/$(basename "$f")"
@@ -82,7 +89,7 @@ jobs:
             -v ${{ github.workspace }}/sushi-config.yaml:/app/sushi-config.yaml \
             -v ${{ github.workspace }}/publication-request.json:/app/publication-request.json \
             localhost:5000/fhir/publisher:${{ github.sha }} \
-            bash _genonce.sh -publish "$PUBLISH_URL"
+            -publish "$PUBLISH_URL"
       - name: Verify package is ready for publication
         run: |
           tar -xzOf output/package.tgz package/package.json \
@@ -108,3 +115,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${TAG}" "fhir-ig.zip" --clobber --repo "${{ github.repository }}"
+      - name: Trigger deployment
+        # The deploy service downloads the release zip and checks size, path, timestamp (max. 5 minutes old),
+        # download URL (this repository) and an HMAC-SHA256 signature over the exact request body.
+        if: github.event_name == 'release' || inputs.deploy
+        env:
+          DEPLOY_SECRET: ${{ secrets.FHIR_DEPLOY_WEBHOOK_SECRET }}
+          ZIP_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download/${{ env.TAG }}/fhir-ig.zip
+        run: |
+          test -n "$DEPLOY_SECRET" || { echo "::error::Repository secret FHIR_DEPLOY_WEBHOOK_SECRET is not set"; exit 1; }
+          jq -cjn --arg version "$TAG" --arg url "$ZIP_URL" --argjson timestamp "$(date +%s)" \
+            '{version: $version, url: $url, timestamp: $timestamp}' > deploy-request.json
+          SIGNATURE="$(python3 -c 'import hashlib, hmac, os, sys; print(hmac.new(os.environ["DEPLOY_SECRET"].encode(), open(sys.argv[1], "rb").read(), hashlib.sha256).hexdigest())' deploy-request.json)"
+          echo "Deploying $(cat deploy-request.json) to ${CANONICAL}/_deploy"
+          curl --fail-with-body --silent --show-error --max-time 300 \
+            -X POST "${CANONICAL}/_deploy" \
+            -H "Content-Type: application/json" \
+            -H "X-Signature-256: sha256=${SIGNATURE}" \
+            --data-binary @deploy-request.json
