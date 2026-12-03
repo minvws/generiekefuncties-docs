@@ -458,12 +458,30 @@ Description: "Example: district nursing / home care (wijkverpleging) service of 
 * eligibility[+].code.text = "Huisarts (waarnemend)"
 * eligibility[+].code.text = "Specialist ouderengeneeskunde"
 // Coverage area: province -> city -> postal-code hierarchy.
-* coverageArea[+] = Reference(Location/2a57d11e-cf82-5988-83f3-1eeebba4ef67) // Postal code 4201 (Gorinchem)
-* coverageArea[+] = Reference(Location/d3ad5c06-2f20-5037-b468-93e6c0d43824) // Postal code 4204 (Gorinchem)
-* coverageArea[+] = Reference(Location/a5a4cdf7-7b38-5b9f-9a49-baa65d518f1c) // Postal code 4205 (Gorinchem)
-* coverageArea[+] = Reference(Location/2f81c40c-3f3b-5d29-9a3b-411b31bc5bd0) // Postal code 4206 (Gorinchem)
-* coverageArea[+] = Reference(Location/4db218cb-716d-523d-9e46-969104c25795) // Postal code 4141 (Leerdam)
-* coverageArea[+] = Reference(Location/57e13bed-c554-503f-917d-847447543c2f) // Postal code 4142 (Leerdam)
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4201"
+* coverageArea[=].display = "Postal code 4201 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4204"
+* coverageArea[=].display = "Postal code 4204 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4205"
+* coverageArea[=].display = "Postal code 4205 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4206"
+* coverageArea[=].display = "Postal code 4206 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4141"
+* coverageArea[=].display = "Postal code 4141 (Leerdam)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4142"
+* coverageArea[=].display = "Postal code 4142 (Leerdam)"
 * type[+] = $service-type#59 "Nursing"
 * type[+] = NlGfServicetypeCS#10412 "Nursing"
 * type[+] = NlGfServicetypeCS#10410 "Personal care"
