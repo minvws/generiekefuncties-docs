@@ -354,12 +354,30 @@ Description: "Example consultation healthcare service named Polikliniek 't Vaatj
 * type.coding[+] = NlGfServicetypeCS#10090 "Varicose veins"
 * type[+] = NlGfServicetypeCS#10089 "Peripheral Arterial Disease (PAD)"
 * specialty[+].coding = $sct#394609007 "Surgery-general"
-* coverageArea[+] = Reference(Location/2a57d11e-cf82-5988-83f3-1eeebba4ef67) // Postal code 4201 (Gorinchem)
-* coverageArea[+] = Reference(Location/d3ad5c06-2f20-5037-b468-93e6c0d43824) // Postal code 4204 (Gorinchem)
-* coverageArea[+] = Reference(Location/a5a4cdf7-7b38-5b9f-9a49-baa65d518f1c) // Postal code 4205 (Gorinchem)
-* coverageArea[+] = Reference(Location/2f81c40c-3f3b-5d29-9a3b-411b31bc5bd0) // Postal code 4206 (Gorinchem)
-* coverageArea[+] = Reference(Location/4db218cb-716d-523d-9e46-969104c25795) // Postal code 4141 (Leerdam)
-* coverageArea[+] = Reference(Location/57e13bed-c554-503f-917d-847447543c2f) // Postal code 4142 (Leerdam)
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4201"
+* coverageArea[=].display = "Postal code 4201 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4204"
+* coverageArea[=].display = "Postal code 4204 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4205"
+* coverageArea[=].display = "Postal code 4205 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4206"
+* coverageArea[=].display = "Postal code 4206 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4141"
+* coverageArea[=].display = "Postal code 4141 (Leerdam)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4142"
+* coverageArea[=].display = "Postal code 4142 (Leerdam)"
 
 Instance: d5cc8cb0-9ea2-5100-bd1b-d3d60075aee2
 InstanceOf: NlGfHealthcareService
@@ -377,8 +395,14 @@ Description: "Example: Organization 2 - HealthcareService Neurochirurgie"
 * type.coding[+] = NlGfServicetypeCS#10287 "Radicular syndrome"
 * type.coding[+] = NlGfServicetypeCS#10279 "Cerebrovascular conditions"
 * specialty[+].coding = $sct#394610002 "Surgery-Neurosurgery"
-* coverageArea[+] = Reference(Location/0218f130-fe07-5ef3-802f-2172235aca35) // Province Zuid-Holland
-* coverageArea[+] = Reference(Location/d59537f9-0935-5e6b-86de-a9f7cfec6ad7) // Province Utrecht
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PV-Zuid-Holland"
+* coverageArea[=].display = "Province Zuid-Holland"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PV-Utrecht"
+* coverageArea[=].display = "Province Utrecht"
 
 Instance: 3b09ed4b-bd16-5562-b529-1ab18082cac8
 InstanceOf: NlGfHealthcareService
@@ -589,12 +613,30 @@ Description: "Example: Organization 3 - HealthcareService Verpleging"
 * name = "Verpleging"
 * location[+] = Reference(Location/f37e7fdb-21b9-54ac-bd36-70c56f2f09c7)
 * location[+] = Reference(Location/bbec4d2a-1be2-539b-817e-f85ef6e895f2)
-* coverageArea[+] = Reference(Location/2a57d11e-cf82-5988-83f3-1eeebba4ef67) // Postal code 4201 (Gorinchem)
-* coverageArea[+] = Reference(Location/d3ad5c06-2f20-5037-b468-93e6c0d43824) // Postal code 4204 (Gorinchem)
-* coverageArea[+] = Reference(Location/a5a4cdf7-7b38-5b9f-9a49-baa65d518f1c) // Postal code 4205 (Gorinchem)
-* coverageArea[+] = Reference(Location/2f81c40c-3f3b-5d29-9a3b-411b31bc5bd0) // Postal code 4206 (Gorinchem)
-* coverageArea[+] = Reference(Location/4db218cb-716d-523d-9e46-969104c25795) // Postal code 4141 (Leerdam)
-* coverageArea[+] = Reference(Location/57e13bed-c554-503f-917d-847447543c2f) // Postal code 4142 (Leerdam)
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4201"
+* coverageArea[=].display = "Postal code 4201 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4204"
+* coverageArea[=].display = "Postal code 4204 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4205"
+* coverageArea[=].display = "Postal code 4205 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4206"
+* coverageArea[=].display = "Postal code 4206 (Gorinchem)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4141"
+* coverageArea[=].display = "Postal code 4141 (Leerdam)"
+* coverageArea[+].type = "Location"
+* coverageArea[=].identifier.system = "https://www.cbs.nl/postcode"
+* coverageArea[=].identifier.value = "PC4-4142"
+* coverageArea[=].display = "Postal code 4142 (Leerdam)"
 * type.coding[+] = $service-type#59 "Nursing"
 * type[=].coding[+] = NlGfServicetypeCS#10412 "Nursing"
 * type[=].extension[supportedActivityDefinitions].valueCanonical = Canonical(nl-gf-nursing-care-6VV)

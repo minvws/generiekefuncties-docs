@@ -32,8 +32,9 @@ after its image name in a custom Docker invocation. Override the entrypoint with
 
 ## Coverage areas
 
-`input/fsh/coverage-areas.fsh` contains the coverage-area Locations of this guide (the Netherlands, its provinces
-and all PC4 postal-code areas, linked via `partOf`; not examples) and is generated from CBS open data by
+`input/fsh/coverage-areas.fsh` contains the coverage areas of this guide as one Bundle (`Bundle/coverage-areas`,
+type `collection`) with Location resources for the Netherlands, its provinces and all PC4 postal-code areas,
+linked via `partOf` (not examples). HealthcareService examples refer to them by identifier. The file is generated from CBS open data by
 `publication/coverage-areas/generate.py`; do not edit it manually. To add new PC4 areas, regenerate it with
 the latest CBS Gebiedsindelingen GeoPackage and CBS PC4 dataset (https://download.cbs.nl/postcode/):
 
