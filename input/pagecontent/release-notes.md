@@ -6,6 +6,14 @@
 
 Every published version, with its guide, release notes and NPM package, is listed in the [publication history](https://fhir.generiekefuncties.nl/history.html).
 
+### Version: 26.3.0
+- [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.3.0)
+- [Compare this version to 26.2.0](https://github.com/minvws/generiekefuncties-docs/compare/26.2.0...26.3.0)
+#### Significant changes:
+- Identification; added concept documentation for secondary use, including ten design decisions tested against the EHDS and communication patterns for pseudo-BSN issuance and use in opt-out checks, localization, re-identification and data provision. The guide explains which parties process the BSN and includes an example of reversible pseudonyms.
+- General; reorganized the navigation around identification, authentication, authorization and addressing, with links to their related topics.
+- Authorization; the main authorization page and secondary-use authorization page are placeholders pending further documentation.
+
 ### Version: 26.2.0
 - [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.2.0)
 - [Compare this version to 26.1.1](https://github.com/minvws/generiekefuncties-docs/compare/26.1.1...26.2.0)

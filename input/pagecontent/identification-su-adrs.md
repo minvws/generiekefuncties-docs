@@ -1,6 +1,6 @@
 **Concept** · 25 november 2026
 
-Dit document legt de ontwerpbeslissingen vast voor de identificatie en koppeling van deelnemers bij secundair gebruik van gezondheidsgegevens. Het is de basis voor [GF Identificatie voor Secundair Gebruik](./identification-sg.html) (hierna: de SG-pagina), die de beslissingen uitwerkt in communicatiepatronen. Per beslissing staan de vraag, de opties, het besluit, de reden, de toets aan de EHDS en de gevolgen. Elke beslissing is getoetst aan de tekst van de EHDS ([Verordening (EU) 2025/327](https://eur-lex.europa.eu/eli/reg/2025/327/oj)) zelf. Waar richtlijnen (TEHDAS2), afsprakenstelsels (Health-RI) of de praktijk (ZorgTTP) eisen toevoegen of de verordening strikter uitleggen, staat dat apart. De bijlagen beschrijven de onderzochte referentiemodellen en de bronnen, en vatten voor wetgevers samen welke regelgeving het ontwerp vraagt ([bijlage C](#bijlage-c-samenvatting-voor-wetgevers)).
+Dit document legt de ontwerpbeslissingen vast voor de identificatie en koppeling van deelnemers bij secundair gebruik van gezondheidsgegevens. Het is de basis voor [GF Identificatie voor Secundair Gebruik](./identification-su.html) (hierna: de SG-pagina), die de beslissingen uitwerkt in communicatiepatronen. Per beslissing staan de vraag, de opties, het besluit, de reden, de toets aan de EHDS en de gevolgen. Elke beslissing is getoetst aan de tekst van de EHDS ([Verordening (EU) 2025/327](https://eur-lex.europa.eu/eli/reg/2025/327/oj)) zelf. Waar richtlijnen (TEHDAS2), afsprakenstelsels (Health-RI) of de praktijk (ZorgTTP) eisen toevoegen of de verordening strikter uitleggen, staat dat apart. De bijlagen beschrijven de onderzochte referentiemodellen en de bronnen, en vatten voor wetgevers samen welke regelgeving het ontwerp vraagt ([bijlage C](#bijlage-c-samenvatting-voor-wetgevers)).
 {: .ig-lead}
 
 > **Let op:** Dit is een concept. De [aannames](#aannames) zijn nog niet juridisch bevestigd. Wijzigt een beslissing, dan wordt de SG-pagina daarop aangepast.
@@ -68,7 +68,7 @@ Door aanname 2 is van belang welke partijen het BSN verwerken, in beide richting
 
 # Begrippen
 
-Deze begrippen gelden voor dit document en voor de [SG-pagina](./identification-sg.html).
+Deze begrippen gelden voor dit document en voor de [SG-pagina](./identification-su.html).
 
 | Begrip | Betekenis |
 |---|---|
@@ -223,7 +223,7 @@ De tabel vergelijkt A, B en C.
 **Gevolgen.**
 - De koppelkwaliteit hangt af van de dekking: van de registratie bij nieuwe deelnemers (A), en van de treffers van de BD bij bestaande datasets (C).
 - Niet-BSN-verwerkende bronhouders moeten de AD of de BD aansluiten en het pseudo-BSN bewaren.
-- De BD moet per deelnemer kunnen opzoeken op persoonskenmerken. Voor een record zonder eenduidige treffer krijgt de bronhouder geen pseudo-BSN, en kan hij geen zeggenschapscheck doen. Of zo'n record zonder pseudo-BSN mag worden geleverd, is een open punt ([roadmap](./identification-sg.html#roadmap-voor-gf-identificatie-voor-sg)).
+- De BD moet per deelnemer kunnen opzoeken op persoonskenmerken. Voor een record zonder eenduidige treffer krijgt de bronhouder geen pseudo-BSN, en kan hij geen zeggenschapscheck doen. Of zo'n record zonder pseudo-BSN mag worden geleverd, is een open punt ([roadmap](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
 - De vergelijking gaat over het model, niet over de leverancier. ZorgTTP kan de rol van de PD invullen ([GF-ID-ADR-4](#gf-id-adr-4-wie-is-verantwoordelijk-voor-de-pseudonimisatiedienst)). Haar omkeerbare dienst TRES lijkt technisch op de PD: deterministische versleuteling per afnemer, met een functie om om te zetten naar een andere sleutel.
 
 ## GF-ID-ADR-3: Hoe verkrijgt een bronhouder zonder BSN een pseudo-BSN?
@@ -251,7 +251,7 @@ De tabel vergelijkt A, B en C.
 **Toets aan de EHDS.** De EHDS regelt niet hoe een bronhouder een persoon identificeert of authenticeert. De routes volgen uit nationale wetgeving over het BSN en DigiD. Health-RI noemt de wetgeving over het BSN *"op dit moment nog een obstakel voor het gebruik van DigiD als inlogmiddel voor burgers en patiënten"* ([A.2](#a2-health-ri)). Dat is een nationaal obstakel, geen EHDS-eis.
 
 **Gevolgen.**
-- Bij de variant met DigiD-SAML is de AD de partij die op DigiD is aangesloten en het versleutelde BSN ontvangt, al kan zij het niet lezen. Logius moet bevestigen dat de AD zo kan aansluiten, met een sleutel van de PD. Of het doorsturen van het versleutelde BSN als verwerking door de AD geldt, is een open punt ([roadmap](./identification-sg.html#roadmap-voor-gf-identificatie-voor-sg)).
+- Bij de variant met DigiD-SAML is de AD de partij die op DigiD is aangesloten en het versleutelde BSN ontvangt, al kan zij het niet lezen. Logius moet bevestigen dat de AD zo kan aansluiten, met een sleutel van de PD. Of het doorsturen van het versleutelde BSN als verwerking door de AD geldt, is een open punt ([roadmap](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
 - Bij de variant met BSNk staat de PD op de Autorisatielijst BSN en heeft zij eigen BSNk-sleutels. Of DigiD via BSNk een versleutelde identiteit kan leveren voor een andere organisatie dan de partij die op DigiD is aangesloten, moet met Logius worden afgestemd.
 - De route via de BD vraagt een BD die op persoonskenmerken kan zoeken, en een werkwijze voor geen of meerdere treffers. De BD verwerkt het BSN.
 - Heeft de bronhouder het pseudo-BSN via de BD verkregen, dan hoeft hij de persoonskenmerken daarna alleen te bewaren als hij ze voor zijn eigen doel nodig heeft.
@@ -281,7 +281,7 @@ De tabel vergelijkt A, B en C.
 - Volgens overweging 79 is de bronhouder verwerkingsverantwoordelijke voor de verstrekking aan de HDAB, en de HDAB voor de voorbereiding. De PD werkt in beide fasen. In welke rol, als verwerker van de bronhouder of van de HDAB, of als zelfstandige TTP, moet de nationale wet bepalen.
 
 **Gevolgen.**
-- De nationale wet moet de PD aanwijzen als TTP. Dat staat als open punt in de [roadmap](./identification-sg.html#roadmap-voor-gf-identificatie-voor-sg).
+- De nationale wet moet de PD aanwijzen als TTP. Dat staat als open punt in de [roadmap](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg).
 - De PD heeft ook taken buiten secundair gebruik, zoals de OPRF-evaluatie voor [GF Localization](./localization.html) in het primair gebruik. Daarvoor geldt een andere grondslag. Voor de Lokalisatiedienst en het zeggenschapsregister gebruikt de PD in beide gevallen dezelfde sleutel, zodat het pseudoniem gelijk is ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem)).
 - Een bestaande partij, zoals ZorgTTP, kan na aanbesteding de rol van de PD invullen. De keuze tussen de modellen in [GF-ID-ADR-2](#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte) staat los van de leverancier.
 
@@ -327,7 +327,7 @@ De tabel vergelijkt A, B en C.
 **Toets aan de EHDS.** De EHDS schrijft geen techniek voor (overweging 72). Het advies om koppelingen te bewaren komt uit TEHDAS2.
 
 **Gevolgen.**
-- *Sleutelrotatie.* Na een nieuwe sleutelversie maakt de PD van hetzelfde BSN een ander pseudoniem. Na het vernietigen van een sleutelversie kan de PD een oud pseudoniem niet meer omzetten. Pseudo-BSN's die bronhouders lang bewaren, moeten daarom tijdig worden omgezet naar de nieuwe versie. Voor het niet-omkeerbare pseudoniem in het zeggenschapsregister kan dat niet ([GF-ID-ADR-7](#gf-id-adr-7-omkeerbaar-of-niet-omkeerbaar)) (roadmappunt [*Sleutelrotatie*](./identification-sg.html#roadmap-voor-gf-identificatie-voor-sg)).
+- *Sleutelrotatie.* Na een nieuwe sleutelversie maakt de PD van hetzelfde BSN een ander pseudoniem. Na het vernietigen van een sleutelversie kan de PD een oud pseudoniem niet meer omzetten. Pseudo-BSN's die bronhouders lang bewaren, moeten daarom tijdig worden omgezet naar de nieuwe versie. Voor het niet-omkeerbare pseudoniem in het zeggenschapsregister kan dat niet ([GF-ID-ADR-7](#gf-id-adr-7-omkeerbaar-of-niet-omkeerbaar)) (roadmappunt [*Sleutelrotatie*](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
 - *Correcties.* Wordt een BSN gecorrigeerd, bijvoorbeeld bij een persoon die twee BSN's heeft gekregen ([GF-ID-ADR-1](#gf-id-adr-1-waarmee-wordt-gekoppeld)), dan kan de PD de oude en de nieuwe pseudoniemen niet aan elkaar koppelen.
 - *Post-quantum.* De versleuteling is symmetrisch (AES-256). TEHDAS2 D7.2 vraagt bij de keuze van technieken rekening te houden met post-quantumveiligheid.
 
@@ -382,7 +382,7 @@ De tabel vergelijkt A, B en C.
 **Toets aan de EHDS.** De EHDS regelt de reikwijdte van een pseudoniem niet. De gegevensgebruiker mag niet re-identificeren (artikel 61, lid 3), en de vergunning beperkt de gegevens tot het doel (artikel 66, lid 1, en artikel 68, lid 10). *"Pseudonyms MUST NOT be reused across different data permits"* komt uit TEHDAS2 D7.2. Het is geen EHDS-eis, maar volgt wel uit het beginsel van dataminimalisatie. Lokalisatie regelt de EHDS niet.
 
 **Gevolgen.**
-- De voorbeeldimplementatie van de PD controleert nog geen verzoek van de HDAB (roadmappunt [*Verzoek en verklaring van de HDAB*](./identification-sg.html#roadmap-voor-gf-identificatie-voor-sg)).
+- De voorbeeldimplementatie van de PD controleert nog geen verzoek van de HDAB (roadmappunt [*Verzoek en verklaring van de HDAB*](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
 - Onderzoek over meerdere vergunningen heen vraagt een gewijzigde vergunning (artikel 68, lid 13), of een omzetting onder verantwoordelijkheid van de HDAB.
 - Bij het maken van het pseudoniem (Lokalisatiedienst) of het pseudoniem (ZR) uit een pseudo-BSN ziet de PD het BSN, en kan zij het pseudoniem berekenen. Bij de blinde evaluatie van GF-PSD-1 ziet zij geen van beide. De PD bewaart en logt geen van beide ([GF-ID-ADR-5](#gf-id-adr-5-centraal-lokaal-of-blind-pseudonimiseren)).
 - De voorbeeldimplementatie heeft deze functie nog niet. Haar niet-omkeerbare pseudoniem (`/exchange/irreversible-pseudonym`) gebruikt andere sleutels dan de OPRF-evaluatie, en komt daarom niet overeen met deze pseudoniemen.
@@ -413,7 +413,7 @@ De tabel vergelijkt A, B en C.
 
 **Gevolgen.**
 - Vóór het informeren controleert de bronhouder in het zeggenschapsregister of de deelnemer heeft verzocht om niet in kennis te worden gesteld. Dat is iets anders dan de opt-out ([GF-ID-ADR-10](#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats)).
-- De voorbeeldimplementatie van de PD zet een pseudoniem alleen terug voor de organisatie waaraan het is uitgegeven. Het pseudo-BSN (SPE) is uitgegeven aan de HDAB, dus de controle van de verklaring moet worden gebouwd (roadmappunt [*Verzoek en verklaring van de HDAB*](./identification-sg.html#roadmap-voor-gf-identificatie-voor-sg)).
+- De voorbeeldimplementatie van de PD zet een pseudoniem alleen terug voor de organisatie waaraan het is uitgegeven. Het pseudo-BSN (SPE) is uitgegeven aan de HDAB, dus de controle van de verklaring moet worden gebouwd (roadmappunt [*Verzoek en verklaring van de HDAB*](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
 
 
 ## GF-ID-ADR-10: Waar en wanneer vindt de zeggenschapscheck plaats?

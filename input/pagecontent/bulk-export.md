@@ -9,7 +9,7 @@ Use this guide when **all** of the following apply:
 
 The following preconditions SHALL be met before any transaction on this page is executed:
 
-1. The data holder is registered in the **HDAB catalogue** (the national dataset catalogue of the Health Data Access Body), including a FHIR `Endpoint` for its Bulk Export Server. For the discovery of that endpoint, [GF Addressing](./care-services.html) MAY be used.
+1. The data holder is registered in the **HDAB catalogue** (the national dataset catalogue of the Health Data Access Body), including a FHIR `Endpoint` for its Bulk Export Server. For the discovery of that endpoint, [GF Addressing](./csd.html) MAY be used.
 2. The data user holds a **data permit** issued by the HDAB (or another governing body) that covers, at minimum, the feasibility phase: establishing *how many* research subjects a data holder can contribute. A second, broader permit is required before data can be exported to the Secured Processing Environment.
 3. The data holder is able to evaluate the **EHDS secondary-use opt-out** for its patients. Subjects who have opted out are excluded at the moment the research-subjects group is activated.
 4. A **Secure Processing Environment** is designated in the data permit, and the data user is authorised to log in to it. 

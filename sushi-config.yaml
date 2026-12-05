@@ -10,7 +10,7 @@ title: Generic Functions for data exchange - Implementation Guide
 language: en-US
 # description: Example Implementation Guide for getting started with SUSHI
 status: active # draft | active | retired | unknown
-version: 26.2.0
+version: 26.3.0
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2026+
 releaseLabel: trial-use # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
@@ -33,7 +33,7 @@ dependencies:
   # The current template sets IG parameter `path-image-source`, defined from tools 1.3.1;
   # IG Publisher 3.0.8 otherwise validates against its built-in tools 1.3.0.
   hl7.fhir.uv.tools.r4: 1.3.1
-  # hl7.fhir.eu.base: 0.1.0-ballot # Depending on discussion with Nictiz if we want to base our profiles on this or not
+
 #
 #
 # The pages property corresponds to IG.definition.page. SUSHI can
@@ -64,8 +64,20 @@ pages:
   signing.md:
     title: Resource signing
 
-  # identification.md:
-  #   title: Identification
+  identification.md:
+    title: Identification
+
+  identification-su-adrs.md:
+    title: "Identificatie voor Secundair Gebruik: ontwerpbeslissingen"
+
+  identification-su.md:
+    title: Identificatie voor Secundair Gebruik
+
+  deidentification.md:
+    title: De-identification for secondary use
+
+  bulk-export.md:
+    title: Bulk Export
 
   authentication.md:
     title: Authentication (V&O)
@@ -80,11 +92,12 @@ pages:
     title: Harmonisatie van authenticatie en autorisatie voor BgZ en eOverdracht
   authenticatie-en-autorisatie-vervolg-mandaat-clientregistratie.md:
     title: "Vervolg harmonisatie: clientregistratie en machtiging"
-  # authenticatie-en-autorisatie-Normanalyse-eOverdracht-BgZ-vMT-DICIO.md:
-  #   title: Normanalyse authenticatie en autorisatie
 
-  # authorization.md:
-  #   title: Authorization
+  authorization.md:
+    title: Authorization
+
+  authorization-su.md:
+    title: Authorization for secondary use
 
   localization.md:
     title: Data Localization
@@ -126,14 +139,27 @@ parameters:
 # │ property below.                                                                                │
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
-  Home: index.html
-  Care Service Directory: csd.html
-  # Signing: signing.html
-  # Identification: identification.html
-  # Authorization: authorization.html
+  Identification:
+    Identification of actors: identification.html
+    Identification without BSN: identification-su.html
+    Deidentification: deidentification.html
+    Pseudonymisation: pseudonymisation.html
+
+  Authentication:
+    Authentication: authentication.html
+    Service provider mandate: authentication-mandate.html
+    BgZ-eOverdracht: authentication-bgz-eoverdracht.html
+
+  Authorization:
+    Authorization: authorization.html
+    Secondary use: authorization-su.html
+
+  Addressing:
+    Handbook: csd-handbook.html
+    Care Service Directory: csd.html
+    LRZa managed elements: lrza-managed-elements.html
+
   Localization: localization.html
-  Pseudonymisation: pseudonymisation.html
-  Authentication: authentication.html
 
   Artifacts: artifacts.html
 
