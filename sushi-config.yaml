@@ -141,8 +141,8 @@ parameters:
 menu:
   Identification:
     Identification of actors: identification.html
-    Identification without BSN: identification-su.html
-    Deidentification: deidentification.html
+    # Identification without BSN: identification-su.html
+    # Deidentification: deidentification.html
     Pseudonymisation: pseudonymisation.html
 
   Authentication:
@@ -150,9 +150,9 @@ menu:
     Service provider mandate: authentication-mandate.html
     BgZ-eOverdracht: authentication-bgz-eoverdracht.html
 
-  Authorization:
-    Authorization: authorization.html
-    Secondary use: authorization-su.html
+  Authorization: authorization.html
+    # Authorization: authorization.html
+    # Secondary use: authorization-su.html
 
   Addressing:
     Handbook: csd-handbook.html
@@ -161,7 +161,11 @@ menu:
 
   Localization: localization.html
 
-  Artifacts: artifacts.html
+  # Consent: consent.html
+
+  # Logging: logging.html
+
+  "Data Artifacts": artifacts.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
