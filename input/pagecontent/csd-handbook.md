@@ -130,7 +130,7 @@ Adressering kent vier hoofdbegrippen: de organisatie, de locatie, de zorgdienst 
 | Endpoint (digitaal adres) | Endpoint | Het adres (URL) waarop een systeem berichten ontvangt of waar gegevens kunnen worden opgevraagd. | Registreren: de IT-dienstverlener die het systeem beheert. Koppelen aan organisatie en zorgdiensten: de zorgaanbieder. |
 {: .grid}
 
-Daarnaast kent het datamodel samenwerkingsverbanden tussen organisaties (OrganizationAffiliation). Deze kunt u in de pilot buiten beschouwing laten. Het machtigen van uw IT-dienstverleners in het LRZa wordt technisch ook zo vastgelegd, maar dat regelt u via het LRZa-portaal (zie [stap 1](#stap-1-registreer-uw-it-dienstverleners-en-hun-rol-in-het-lrza)).
+Daarnaast kent het datamodel samenwerkingsverbanden tussen organisaties (OrganizationAffiliation), bijvoorbeeld met wie u in de regio samenwerkt. Deze kunt u in de pilot buiten beschouwing laten. Een samenwerkingsverband geeft geen rechten. Het machtigen van uw IT-dienstverleners staat hier los van (zie [stap 1](#stap-1-machtig-uw-it-dienstverleners-voor-hun-rol)).
 
 ```mermaid
 flowchart LR
@@ -225,7 +225,7 @@ IT-dienstverleners implementeren de technische rollen van Adressering; zie [Acto
 
 | Rol | Wat doet deze rol? | Voorbeelden |
 |---|---|---|
-| Zorgaanbieder | Bepaalt welke adresgegevens gepubliceerd worden en blijft verantwoordelijk voor de juistheid ervan. Registreert (machtigt) IT-dienstverleners in het LRZa. | |
+| Zorgaanbieder | Bepaalt welke adresgegevens gepubliceerd worden en blijft verantwoordelijk voor de juistheid ervan. Machtigt IT-dienstverleners om namens hem het LRZa bij te werken of te kopiëren. | |
 | LRZa (beheerd door het CIBG) | Centraal, landelijk adresboek. Neemt organisaties en vestigingen over uit het KvK Handelsregister en het Dezi-register, verzamelt de adresgegevens van alle zorgaanbieders en stelt deze beschikbaar. Het LRZa wordt niet gebruikt om in te zoeken. | |
 | Adresboek-bronsysteem (Data Source) | Systeem van een IT-dienstverlener waarin u uw adresgegevens vastlegt. Werkt namens u uw adresgegevens bij in het LRZa. | EPD, ECD, HIS of een losstaande adresboekapplicatie zoals ZorgAB |
 | IT-dienstverlener die digitale adressen registreert | Registreert de digitale adressen (Endpoints) van zijn systeem in het LRZa, zodat u deze aan uw organisatie en zorgdiensten kunt koppelen. | Leverancier van uw EPD, ECD of HIS |
@@ -254,15 +254,17 @@ flowchart LR
 
 #### Machtigen van IT-dienstverleners
 
-Alle IT-dienstverleners die voor u adresgegevens in het LRZa bijwerken, of daar een kopie van maken, registreert u in het LRZa. Zo krijgen zij de rechten om gegevens te schrijven en/of te lezen. Een bevoegde medewerker van uw organisatie doet dit in het LRZa-portaal, bijvoorbeeld door in te loggen met eHerkenning.
+Alle IT-dienstverleners die voor u adresgegevens in het LRZa bijwerken, of daar een kopie van maken, machtigt u. Zo krijgen zij de rechten om gegevens te schrijven en/of te lezen. U keurt een machtiging één keer goed bij uw vertrouwde dienstverlener. Dat is de partij die namens u machtigingen uitgeeft, met de sleutel van uw UZI-servercertificaat. Dat kan ook uw eigen IT-afdeling zijn. Zolang uw goedkeuring geldt, wordt de machtiging elke drie maanden automatisch vernieuwd. Uw IT-dienstverleners regelen de techniek; zie [Obtaining a mandate](authentication-mandate.html).
 
-Voor het bijwerken van adresgegevens zijn er twee soorten machtigingen:
+Voor Adressering zijn er twee soorten machtigingen:
 
-| Machtiging | Wat mag de IT-dienstverlener? |
-|---|---|
-| Beheer van alle adresgegevens | Namens u organisatieonderdelen, locaties, zorgdiensten en digitale adressen aanmaken en wijzigen. Koppelen van digitale adressen aan uw organisatie en zorgdiensten. |
-| Beheer van digitale adressen | De digitale adressen van een systeem aanmaken en wijzigen. Leesrechten op het LRZa om een lokale kopie te kunnen maken (synchroniseren). |
+| Machtiging | Code | Wat mag de IT-dienstverlener? |
+|---|---|---|
+| Beheer van alle adresgegevens | `HSYSADMIN-custodian` | Namens u organisatieonderdelen, locaties, zorgdiensten en samenwerkingsverbanden aanmaken en wijzigen. Koppelen van digitale adressen aan uw organisatie en zorgdiensten. |
+| Beheer van digitale adressen | `HSYSADMIN-user` | De digitale adressen van zijn eigen systeem aanmaken en wijzigen. Leesrechten op het LRZa om een lokale kopie te kunnen maken (synchroniseren). |
 {: .grid}
+
+Een IT-dienstverlener die beide doet, zoals een EPD-leverancier die ook de digitale adressen van zijn EPD registreert, krijgt beide codes in één machtiging. U kunt uw adresgegevens ook zelf bijwerken in het LRZa-portaal, bijvoorbeeld door in te loggen met eHerkenning.
 
 #### Kopie van het adresboek
 
@@ -285,7 +287,7 @@ De stappen hieronder richten zich op wat u als zorgaanbieder doet. De technische
 
 #### Voorbereiding
 
-- **Wijs verantwoordelijken aan.** Wie is eigenaar van uw adresgegevens? Wie mag namens uw organisatie IT-dienstverleners machtigen in het LRZa-portaal?
+- **Wijs verantwoordelijken aan.** Wie is eigenaar van uw adresgegevens? Wie mag namens uw organisatie machtigingen voor IT-dienstverleners goedkeuren? En wie is uw vertrouwde dienstverlener, die de machtigingen namens u uitgeeft?
 - **Inventariseer uw systemen en IT-dienstverleners.** Welke systemen gebruikt u (EPD, ECD, HIS, adresboekapplicatie, verwijsplatform) en welke ondersteunen Adressering, in welke rol?
 - **Controleer uw gegevens in de bronregisters.** Kloppen uw naam, vestigingen, adressen en website in het KvK Handelsregister, en uw URA-nummer in het Dezi-register? Corrigeer afwijkingen in het bronregister zelf.
 
@@ -297,12 +299,12 @@ Voorbeeld van een inventarisatie:
 | MDO-applicatie | Leverancier B | Registreert de digitale adressen van MDO-applicatie; is ook een adresboek-synchronisatie en adresboek-gebruikersysteem |
 {: .grid}
 
-#### Stap 1: Registreer uw IT-dienstverleners en hun rol in het LRZa
+#### Stap 1: Machtig uw IT-dienstverleners voor hun rol
 
-- Machtig in het LRZa-portaal elke IT-dienstverlener voor de rol die hij voor u vervult (zie [Machtigen van IT-dienstverleners](#machtigen-van-it-dienstverleners)).
+- Keur voor elke IT-dienstverlener de machtiging goed voor de rol die hij voor u vervult (zie [Machtigen van IT-dienstverleners](#machtigen-van-it-dienstverleners)).
 - Kies bij voorkeur één IT-dienstverlener voor het beheer van al uw adresgegevens. Zo voorkomt u dubbel beheer en tegenstrijdige gegevens.
 - Machtig elke leverancier van wie u digitale adressen gaat gebruiken voor het beheer van digitale adressen.
-- Trek een machtiging in zodra de samenwerking met een IT-dienstverlener stopt.
+- Trek uw goedkeuring in zodra de samenwerking met een IT-dienstverlener stopt. De machtiging wordt dan niet meer vernieuwd en verloopt binnen drie maanden.
 
 *Voorbeeld:* een VVT-organisatie machtigt leverancier A (ECD) voor het beheer van alle adresgegevens en leverancier B (MDO-applicatie) voor het beheer van digitale adressen. Leverancier B registreert de digitale adressen van de MDO-applicatie. Via het ECD koppelt de zorgaanbieder deze adressen aan haar zorgdiensten.
 
@@ -358,15 +360,15 @@ Afhankelijk van uw situatie registreert u ook:
 | Nieuwe of gewijzigde zorgdienst | Leg de zorgdienst vast of wijzig deze via uw IT-dienstverlener. Behoud bij een nieuwe naam dezelfde zorgdienst. |
 | Zorgdienst stopt | Zet de zorgdienst op inactief in plaats van deze te verwijderen. Informeer ketenpartners met lopende verwijzingen of opdrachten. |
 | Overstap naar een ander systeem | Laat het oude digitale adres eindigen en het nieuwe ingaan op hetzelfde overstapmoment. |
-| Samenwerking met een IT-dienstverlener stopt | Trek de machtiging in het LRZa-portaal in. |
+| Samenwerking met een IT-dienstverlener stopt | Trek uw goedkeuring van de machtiging in bij uw vertrouwde dienstverlener. De machtiging verloopt dan binnen drie maanden. |
 | Fusie of overname | Werk eerst de bronregisters bij; controleer daarna uw zorgdiensten, digitale adressen en machtigingen. |
 {: .grid}
 
 #### Checklist
 
-- ☐ Eigenaar van de adresgegevens en bevoegde medewerker(s) voor het LRZa-portaal zijn aangewezen.
+- ☐ Eigenaar van de adresgegevens, vertrouwde dienstverlener en bevoegde medewerker(s) voor het goedkeuren van machtigingen zijn aangewezen.
 - ☐ Gegevens in het KvK Handelsregister en het Dezi-register zijn gecontroleerd en waar nodig gecorrigeerd.
-- ☐ IT-dienstverleners en hun rollen zijn geïnventariseerd en gemachtigd in het LRZa.
+- ☐ IT-dienstverleners en hun rollen zijn geïnventariseerd en gemachtigd.
 - ☐ Zorgdiensten zijn geregistreerd met zorgvragen, locatie en/of werkgebied en contactgegevens.
 - ☐ Digitale adressen zijn gekoppeld aan de organisatie en de zorgdiensten.
 - ☐ Vindbaarheid is gecontroleerd en met een ketenpartner getest.
@@ -389,12 +391,14 @@ Afhankelijk van uw situatie registreert u ook:
 | KvK Handelsregister | Register van de Kamer van Koophandel, bron voor organisaties en vestigingen in Adressering. |
 | Locatie | Een fysieke plek waar zorg wordt geleverd, zoals een vestiging, gebouw, afdeling of kamer. |
 | LRZa | Landelijk Register Zorgaanbieders: het centrale, landelijke adresboek van Adressering, beheerd door het CIBG. |
-| LRZa-portaal | Webportaal waarin een bevoegde medewerker van een zorgaanbieder IT-dienstverleners machtigt. |
+| LRZa-portaal | Webportaal waarin een bevoegde medewerker van een zorgaanbieder de adresgegevens van zijn organisatie zelf kan bijwerken. |
+| Machtiging | Een door de zorgaanbieder goedgekeurde en ondertekende verklaring dat een IT-dienstverlener namens hem mag optreden, bijvoorbeeld voor het beheer van adresgegevens. Een machtiging is ten hoogste drie maanden geldig en wordt vernieuwd zolang de goedkeuring geldt. |
 | Notificatie | Een automatisch seintje van het ene systeem aan het andere dat er nieuwe of gewijzigde gegevens zijn. |
 | Organisatie | De zorgaanbieder of een organisatieonderdeel daarvan. |
 | Query Client | De technische rol van het adresboek-gebruikersysteem: zoeken in de kopie van het LRZa. |
 | Update Client | De technische rol van de adresboek-synchronisatie: de kopie van het LRZa maken en regelmatig bijwerken. |
 | URA-nummer | UZI-Register Abonneenummer: het identificerende nummer van een zorgaanbieder, vastgelegd in het Dezi-register. |
+| Vertrouwde dienstverlener | De partij die namens een zorgaanbieder machtigingen uitgeeft, met de sleutel van zijn UZI-servercertificaat. Dat kan ook de eigen IT-afdeling van de zorgaanbieder zijn. |
 | Werkgebied | Het geografische gebied (wijk of regio) dat een zorgdienst bedient. |
 | Zorgdienst | Een dienst die een zorgaanbieder levert, met de zorgvragen waarvoor anderen de zorgaanbieder kunnen benaderen. |
 {: .grid}

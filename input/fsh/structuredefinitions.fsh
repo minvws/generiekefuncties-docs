@@ -125,7 +125,7 @@ Profile: NlGfOrganizationAffiliation
 Parent: OrganizationAffiliation
 Id: nl-gf-organizationaffiliation
 Title: "NL Generic Functions OrganizationAffiliation Profile"
-Description: "OrganizationAffiliation profile aligned with IHE mCSD OrganizationAffiliation constraints, with a required custodian-assigned identifier and extended with a value set constraint on code."
+Description: "OrganizationAffiliation profile aligned with IHE mCSD OrganizationAffiliation constraints, with a required custodian-assigned identifier and extended with a value set constraint on code. It represents relationships between organizations, such as care providers that collaborate in a region. It does not represent mandates of service providers (see GF Authentication)."
 * ^extension[http://hl7.org/fhir/StructureDefinition/structuredefinition-compliesWithProfile].valueCanonical = "https://profiles.ihe.net/ITI/mCSD/StructureDefinition/IHE.mCSD.OrganizationAffiliation"
 * identifier ^slicing.discriminator.type = #profile
 * identifier ^slicing.discriminator.path = "$this"
@@ -199,6 +199,6 @@ Expression:  "coding.where(system = 'http://terminology.hl7.org/CodeSystem/organ
 Severity:    #error
 
 Invariant: nl-gf-affiliationcode-req
-Description: "At least one code coding SHALL be from a code system of the NL GF Affiliation Type value set (NL GF Authorization Types or HL7 organization-role); additional codes from other code systems are also allowed."
-Expression:  "coding.where(system = 'https://fhir.generiekefuncties.nl/CodeSystem/nl-gf-authorization-type-cs' or system = 'http://hl7.org/fhir/organization-role').exists()"
+Description: "At least one code coding SHALL be from the code system of the NL GF Affiliation Type value set (HL7 organization-role); additional codes from other code systems are also allowed."
+Expression:  "coding.where(system = 'http://hl7.org/fhir/organization-role').exists()"
 Severity:    #error

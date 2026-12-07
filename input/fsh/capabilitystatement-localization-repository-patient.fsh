@@ -1,16 +1,19 @@
 Instance: nl-gf-localization-repository-patient
 InstanceOf: CapabilityStatement
 Usage: #definition
-* version = "20261008"
+* version = "20261207"
 * title = "Localization Service (Patient)"
 * status = #active
-* date = "2026-10-08"
+* date = "2026-12-07"
 * description = """Dutch requirements for a Localization Service that registers and searches localization records as Patient resources."""
 * kind = #requirements
 * fhirVersion = #4.0.1
 * format[+] = #application/fhir+json
 * rest
   * mode = #server
+  * security
+    * service = http://terminology.hl7.org/CodeSystem/restful-security-service#OAuth "OAuth"
+    * description = """Clients SHALL authenticate as specified in [GF Authentication](authentication.html): over mTLS, with an access token requested with the JWT bearer grant, the mandate of the care provider on whose behalf they act, and a `purpose_of_use`. Registration and maintenance (create, delete, search by `_source`) accept `TREAT`, `PATRQT` or `HRESCH`, with the mandate code `TREAT-custodian`, `PATRQT-custodian` or `HRESCH-custodian` for that purpose. Data-user search accepts `TREAT`, `ETREAT`, `PATRQT` or `HRESCH`, with the mandate code `TREAT-user`, `ETREAT-user`, `PATRQT-user` or `HRESCH-user` for that purpose. See [Authentication and authorization](localization.html#authentication-and-authorization)."""
   * resource[+]
     * insert Expectation(SHALL)
     * type = #Patient

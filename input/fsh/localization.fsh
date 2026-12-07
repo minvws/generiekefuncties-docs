@@ -51,3 +51,4 @@ Demographic and clinical Patient data is not part of this profile."""
 * link ..0
 * meta.source 1..1
 * meta.source ^short = "URI identifying the OAuth client that registered this localization Patient."
+* meta.source ^definition = "URI identifying the OAuth client that registered this localization Patient: `urn:generiekefuncties:nvi:client-id:` followed by its `client_id`, which in GF Authentication is the URL of its Client ID Metadata Document."

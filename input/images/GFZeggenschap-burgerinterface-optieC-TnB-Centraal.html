@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Uw keuzes over uw gegevens | Voorbeeld</title>
+  <style>
+    @font-face {
+      font-family: "RO Sans";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("https://www.datavoorgezondheid.nl/fonts/rijks-sans-regular.woff2") format("woff2");
+    }
+    :root {
+      --navy: #154273;
+      --blue: #01689b;
+      --sky: #eef3f8;
+      --ink: #1b1b1b;
+      --muted: #526775;
+      --line: #d5e1e8;
+      --background: #f3f6f8;
+      --text-size: 0.95rem;
+      --small-text-size: 0.82rem;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; color: var(--ink); background: var(--background); font-family: "RO Sans", Calibri, Verdana, Arial, sans-serif; font-size: var(--text-size); line-height: 1.6; }
+    button, input, select { font: inherit; }
+    button, label { cursor: pointer; }
+    button { min-height: 46px; }
+    :focus-visible { outline: 3px solid #946000; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 1120px; margin: auto; padding-inline: 28px; }
+    .topbar { background: var(--navy); color: white; font-size: var(--small-text-size); }
+    .topbar .wrap { padding-block: 8px; }
+    header { background: white; border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 22px; }
+    .brand { margin: 0; color: var(--navy); font-size: 1.45rem; font-weight: 700; line-height: 1.25; }
+    .provider-nav { display: grid; grid-template-columns: auto minmax(230px, 340px); align-items: center; gap: 10px; }
+    .provider-nav label { color: var(--navy); font-weight: 700; }
+    .hint { color: var(--muted); font-size: var(--small-text-size); }
+    main { max-width: 920px; margin: auto; padding: 38px 28px 64px; }
+    h1, h2, h3 { color: var(--navy); font-weight: 400; line-height: 1.3; }
+    h1 { font-size: 1.85rem; margin: 10px 0 16px; }
+    h2 { font-size: 1.4rem; margin: 0 0 10px; }
+    h3 { font-size: 1.1rem; margin: 0 0 8px; }
+    p { margin: 0 0 14px; }
+    .card { margin: 20px 0; padding: 26px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 3px 10px #08345d05; }
+    .field-label, legend { display: block; color: var(--navy); font-weight: 700; margin-bottom: 8px; }
+    fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .select { width: 100%; min-height: 50px; border: 1px solid #9fb5c4; border-radius: 7px; padding: 10px 12px; background: white; color: var(--ink); }
+    .choices { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    .option { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 11px 18px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    .option:has(input:checked) { border-color: var(--blue); background: var(--sky); box-shadow: inset 0 0 0 1px var(--blue); color: var(--navy); }
+    input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; flex: 0 0 20px; margin: 0; accent-color: var(--blue); }
+    .selection { margin-top: 18px; }
+    .search { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #9fb5c4; border-radius: 7px; }
+    .provider-search-controls { display: grid; grid-template-columns: minmax(130px, 0.5fr) minmax(170px, 0.7fr) minmax(220px, 1.1fr); align-items: end; gap: 12px; }
+    .provider-search-controls.foreign { grid-template-columns: minmax(130px, 0.5fr) minmax(220px, 1.8fr); }
+    .provider-search-controls .field-label { margin-bottom: 6px; }
+    .provider-search-field { min-width: 0; }
+    .selection-instruction { margin-bottom: 14px; }
+    .provider-list { max-height: 240px; overflow-y: auto; margin-top: 8px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 8px; }
+    .provider-list label, .dialog-list label { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; }
+    .provider-list label + label, .dialog-list label + label { border-top: 1px solid #edf1f4; }
+    .provider-list input, .dialog-list input { margin-top: 4px; }
+    .provider-details { display: block; }
+    .provider-details small { display: block; color: var(--muted); font-size: var(--small-text-size); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 11px; border: 1px solid #b2d1e6; border-radius: 20px; background: var(--sky); color: var(--navy); }
+    .chips.exclude .chip { border-color: #e0b1ac; background: #fbefee; color: #7a160c; }
+    .chips.include .chip { border-color: #b3d39f; background: #f0f6ea; color: #275c08; }
+    .chip button { min-height: 24px; padding: 0; border: 0; background: transparent; color: inherit; font-weight: 700; }
+    .hint { margin: 8px 0 0; }
+    .question + .question { margin-top: 28px; }
+    .question > p { margin: 0; }
+    .question > .hint { margin-top: 4px; }
+    .question .choices { margin: 12px 0 0; }
+    .pou { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 8px; vertical-align: 1px; }
+    .pou a { padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--background); color: var(--muted); font-family: Consolas, "Courier New", monospace; font-size: 0.72rem; line-height: 1.6; text-decoration: none; }
+    .pou a:hover { border-color: var(--blue); color: var(--blue); }
+    .answer-summary { margin-top: 18px; padding: 16px 18px; border-radius: 8px; background: var(--sky); }
+    .answer-summary h3 { margin-bottom: 8px; }
+    .answer-summary ul { margin: 0; padding-left: 22px; }
+    .answer-summary li + li { margin-top: 5px; }
+    .actions { display: flex; justify-content: flex-end; margin-top: 24px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 10px 22px; border: 1px solid var(--blue); border-radius: 25px; background: white; color: var(--blue); font-weight: 700; }
+    .button:hover { background: var(--sky); }
+    .primary { background: var(--blue); color: white; }
+    .primary:hover { background: var(--navy); }
+    .status { margin-top: 20px; padding: 14px 18px; border-left: 4px solid var(--blue); background: var(--sky); }
+    dialog { width: min(650px, calc(100% - 32px)); max-height: 90vh; overflow-y: auto; padding: 26px; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 40px #08345d40; }
+    dialog::backdrop { background: #102b4380; }
+    .dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    @media (max-width: 620px) {
+      html { font-size: 16px; }
+      .wrap { padding-inline: 18px; }
+      main { padding: 26px 16px 40px; }
+      .card { padding: 20px 18px; }
+      .choices { flex-direction: column; }
+      .option { width: 100%; }
+      .header-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .brand { font-size: 1.2rem; }
+      .provider-nav { width: 100%; grid-template-columns: 1fr; gap: 4px; }
+      .provider-nav .select { width: 100%; }
+      .provider-search-controls { grid-template-columns: 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap">Burgerinterface voor GF Zeggenschap · Prototype: geen echte dienst  · variant Gelaagdheid C + Opslag Centraal + Toestemming na algemene beperking · labels zoals <code>TREAT</code> zijn het <i>purpose of use</i> (HL7 v3 ActReason) waarvoor een keuze geldt</div></div>
+  <header>
+    <div class="wrap header-inner">
+      <h1 class="brand">Uw keuzes over uw gezondheidsgegevens</h1>
+    </div>
+  </header>
+  <main>
+    <form id="consent-form">
+      <div id="choice-sections">
+        <section class="card" aria-labelledby="care-heading">
+        <h2 id="care-heading">Gegevens delen voor uw zorg</h2>
+        <p id="care-question">Mogen zorgverleners uw gezondheidsgegevens bij andere instellingen bekijken als dat nodig is voor uw zorg? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-TREAT" title="Purpose of use: treatment" target="_blank" rel="noopener">TREAT</a></span></p>
+        <fieldset aria-describedby="care-question" data-purpose-of-use="TREAT">
+          <legend class="sr-only">Gegevens bekijken voor uw behandeling</legend>
+          <div class="choices">
+            <label class="option"><input type="radio" name="care" value="yes" checked="checked" />Ja</label>
+            <label class="option"><input type="radio" name="care" value="no" />Nee</label>
+          </div>
+        </fieldset>
+        <section class="selection" id="care-selection" aria-label="Zorginstellingen kiezen">
+          <p class="selection-instruction" id="care-selection-instruction"></p>
+          <div class="provider-search-controls" id="care-search-controls">
+            <div>
+              <label class="field-label" for="care-country">Land</label>
+              <select class="select" id="care-country"></select>
+            </div>
+            <div id="care-category-field">
+              <label class="field-label" for="care-category">Categorie</label>
+              <select class="select" id="care-category" aria-controls="care-providers" aria-expanded="false">
+                <option value="all">Alle categorieën</option>
+              </select>
+            </div>
+            <div class="provider-search-field">
+              <label class="field-label" for="care-search">Zoek een zorginstelling</label>
+              <input class="search" id="care-search" type="search" placeholder="Typ een naam…" autocomplete="off" aria-controls="care-providers" aria-expanded="false" aria-describedby="care-country-instruction" />
+            </div>
+          </div>
+          <p class="hint" id="care-country-instruction"></p>
+          <div class="provider-list" id="care-providers" hidden="hidden">
+            <p class="hint" id="care-no-matches" hidden="hidden">Geen resultaten. Probeer een andere naam of een nummer.</p>
+            <button class="button" type="button" id="add-care-number" hidden="hidden"></button>
+          </div>
+          <div class="chips" id="care-selected" aria-label="Geselecteerde zorginstellingen"></div>
+        </section>
+        <p class="hint" id="care-choice-status" role="status" hidden="hidden"></p>
+        <p class="hint">Zorgverleners mogen uw gegevens niet zomaar, op basis van uw keuzes, bekijken. Alleen zorgverleners die u behandelen mogen dat. Zij moeten werken bij een zorginstelling in de Europese Unie. U moet daar patiënt zijn. Zij mogen alleen gegevens zien die nodig zijn voor uw zorg. In het MGO kunt u zien wie uw gegevens heeft bekeken.</p>
+        </section>
+
+        <section class="card" aria-labelledby="research-heading">
+        <h2 id="research-heading">Gegevens delen voor onderzoek en kwaliteit</h2>
+        <div class="question">
+          <p id="research-question">Mogen onderzoekers uw gezondheidsgegevens gebruiken voor onderzoek? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HRESCH" title="Purpose of use: healthcare research" target="_blank" rel="noopener">HRESCH</a></span></p>
+          <p class="hint" id="research-note">Gezondheidsgegevens zijn bijvoorbeeld gegevens over medicatie, ziekten en uitslagen. Onderzoekers zien uw naam en adres niet. Een ‘Ja’ is geen toestemming voor een specifiek onderzoek. Vaak moet een bevoegde instantie of onafhankelijke commissie het onderzoek eerst goedkeuren.</p>
+          <fieldset aria-describedby="research-question research-note" data-purpose-of-use="HRESCH">
+            <legend class="sr-only">Gebruik van gezondheidsgegevens voor onderzoek</legend>
+            <div class="choices">
+              <label class="option"><input type="radio" name="research" value="yes" checked="checked" />Ja</label>
+              <label class="option"><input type="radio" name="research" value="no" />Nee</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="question">
+          <p id="specimen-question">Mogen onderzoekers uw lichaamsmateriaal gebruiken voor onderzoek of betere zorg? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HRESCH" title="Purpose of use: healthcare research" target="_blank" rel="noopener">HRESCH</a><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HQUALIMP" title="Purpose of use: health quality improvement" target="_blank" rel="noopener">HQUALIMP</a></span></p>
+          <p class="hint" id="specimen-note">Lichaamsmateriaal is bijvoorbeeld bloed of een stukje weefsel dat overblijft na een onderzoek of behandeling. Deze keuze gaat niet over het afnemen van nieuw materiaal. Ook hier is vaak eerst goedkeuring van het onderzoek nodig.</p>
+          <fieldset aria-describedby="specimen-question specimen-note" data-purpose-of-use="HRESCH HQUALIMP">
+            <legend class="sr-only">Gebruik van lichaamsmateriaal voor onderzoek of betere zorg</legend>
+            <div class="choices">
+              <label class="option"><input type="radio" name="specimen" value="yes" checked="checked" />Ja</label>
+              <label class="option"><input type="radio" name="specimen" value="no" />Nee</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="question">
+          <p id="quality-question">Mogen kwaliteitsregistraties uw gezondheidsgegevens gebruiken om de zorg te verbeteren? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HQUALIMP" title="Purpose of use: health quality improvement" target="_blank" rel="noopener">HQUALIMP</a></span></p>
+          <p class="hint" id="quality-note">Kwaliteitsregistraties meten en verbeteren de zorg voor een groep patiënten, bijvoorbeeld na een operatie. Soms verplicht de wet (Wkkgz) zorgaanbieders om gegevens aan te leveren. Uw ‘Nee’ geldt alleen als de wet u een keuze geeft.</p>
+          <fieldset aria-describedby="quality-question quality-note" data-purpose-of-use="HQUALIMP">
+            <legend class="sr-only">Gebruik van gezondheidsgegevens in kwaliteitsregistraties</legend>
+            <div class="choices">
+              <label class="option"><input type="radio" name="quality" value="yes" checked="checked" />Ja</label>
+              <label class="option"><input type="radio" name="quality" value="no" />Nee</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="question">
+          <p id="findings-question">Wilt u het weten als onderzoek een aandoening vindt die te behandelen is? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HRESCH" title="Purpose of use: healthcare research" target="_blank" rel="noopener">HRESCH</a></span></p>
+          <p class="hint" id="findings-note">Zijn uw gegevens beschikbaar voor onderzoek (geweest)? En vindt een onderzoeker een aandoening die te behandelen is? Dan meldt de onderzoeker dit bij de instantie die hierover gaat. Koos u ‘Ja’? Dan hoort u dit. Vaak vertelt uw arts het.</p>
+          <fieldset aria-describedby="findings-question findings-note" data-purpose-of-use="HRESCH">
+            <legend class="sr-only">Bericht krijgen over een aandoening die te behandelen is</legend>
+            <div class="choices">
+              <label class="option"><input type="radio" name="findings" value="yes" checked="checked" />Ja, ik wil dit weten</label>
+              <label class="option"><input type="radio" name="findings" value="no" />Nee, ik wil dit niet weten</label>
+            </div>
+          </fieldset>
+        </div>
+        </section>
+
+        <div class="actions">
+          <button class="button primary" id="save-button" type="button">Controleren</button>
+        </div>
+        <p class="status" id="save-status" role="status" hidden="hidden"></p>
+      </div>
+    </form>
+  </main>
+  <dialog id="save-dialog" aria-labelledby="dialog-heading" aria-describedby="dialog-destination">
+    <form method="dialog" id="save-dialog-form">
+      <h2 id="dialog-heading">Controleer keuzes</h2>
+      <section class="answer-summary" aria-labelledby="answer-summary-heading">
+        <h3 id="answer-summary-heading">Uw antwoorden</h3>
+        <ul id="answer-summary"></ul>
+      </section>
+      <p id="dialog-destination">Uw antwoorden worden op één centrale plek opgeslagen. Alle zorginstellingen gebruiken dezelfde keuzes.</p>
+      <div class="dialog-actions">
+        <button class="button" type="button" id="cancel-save">Annuleren</button>
+        <button class="button primary" type="submit" id="confirm-save">Keuzes opslaan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    "use strict";
+    const form = document.querySelector("#consent-form");
+    const careSearch = document.querySelector("#care-search");
+    const careCategory = document.querySelector("#care-category");
+    const careCountry = document.querySelector("#care-country");
+    const careCountryInstruction = document.querySelector("#care-country-instruction");
+    const careProviders = document.querySelector("#care-providers");
+    const addCareNumber = document.querySelector("#add-care-number");
+    const careSelection = document.querySelector("#care-selection");
+    const selectedProviders = document.querySelector("#care-selected");
+    const careRadios = Array.from(form.querySelectorAll('input[name="care"]'));
+    const careChoiceStatus = document.querySelector("#care-choice-status");
+    const saveDialog = document.querySelector("#save-dialog");
+    const countries = [
+      { code: "NLD", name: "Nederland", instruction: " ", placeholder: "Typ een naam…" },
+      { code: "BEL", name: "België", pattern: /^\d{10}$/, invalid: "Voer het 10-cijferige ondernemingsnummer in.", instruction: "Zoek eerst het ondernemingsnummer (KBO, 10 cijfers) van de zorginstelling op via de Kruispuntbank van Ondernemingen (kbopub.economie.fgov.be). Voer het nummer hier in.", placeholder: "Voer het 10-cijferige KBO-nummer in…" },
+      { code: "DNK", name: "Denemarken", pattern: /^\d{4,}$/, invalid: "Voer de SOR-code in (alleen cijfers).", instruction: "Zoek eerst de SOR-code van de zorginstelling op via de Deense SOR Browser (sorbrowser.sundhedsdatastyrelsen.dk). Voer de code hier in.", placeholder: "Voer de SOR-code in…" },
+      { code: "DEU", name: "Duitsland", pattern: /^\d{9}$/, invalid: "Voer het 9-cijferige IK-nummer in.", instruction: "Zoek eerst het 9-cijferige IK-nummer van de zorginstelling op via de IK-adressuche (www.dguv.de/arge-ik). Voer het nummer hier in.", placeholder: "Voer het 9-cijferige IK-nummer in…" },
+      { code: "FRA", name: "Frankrijk", pattern: /^(\d{2}|2A|2B)\d{7}$/i, invalid: "Voer het FINESS-nummer van 9 tekens in.", instruction: "Zoek eerst het FINESS-nummer (9 tekens) van de zorginstelling op via het Franse FINESS-register (finess.esante.gouv.fr). Voer het nummer hier in.", placeholder: "Voer het FINESS-nummer in…" },
+      { code: "LUX", name: "Luxemburg", pattern: /^\d{2,}$/, invalid: "Voer de CNS-code in (alleen cijfers).", instruction: "Voer de CNS-code (code prestataire) van de zorginstelling in. Deze code staat op de factuur van de zorginstelling; er is geen publiek zoekregister.", placeholder: "Voer de CNS-code in…" }
+    ];
+    countries.forEach(country => {
+      const option = document.createElement("option");
+      option.value = country.code;
+      option.textContent = country.name;
+      if (country.code === "NLD") option.selected = true;
+      careCountry.append(option);
+    });
+
+    function selectedCountry() {
+      return countries.find(country => country.code === careCountry.value);
+    }
+
+    function updateCountryControls() {
+      const country = selectedCountry();
+      const isDomestic = country.code === "NLD";
+      careCountryInstruction.textContent = country.instruction;
+      careSearch.placeholder = country.placeholder;
+      document.querySelector("#care-category-field").hidden = !isDomestic;
+      document.querySelector("#care-search-controls").classList.toggle("foreign", !isDomestic);
+      careSearch.value = "";
+      filterCareProviders();
+    }
+
+    careCountry.addEventListener("change", updateCountryControls);
+    const categories = [
+      { code: "RPZAC001", label: "Huisartsen en huisartsenposten" },
+      { code: "RPZAC003", label: "Geestelijke gezondheidszorg (GGZ)" },
+      { code: "RPZAC004", label: "Verpleging en verzorging" },
+      { code: "RPZAC005", label: "Apotheken" },
+      { code: "RPZAC103", label: "Overige zorg (tandartsen, paramedici, jeugdgezondheidszorg)" },
+      { code: "RPZAC104", label: "Ziekenhuizen, gespecialiseerde klinieken, ambulancezorg, laboratoria en diagnostische centra" }
+    ];
+    const providerGroups = [
+      {
+        category: "RPZAC001",
+        existing: [{ id: "acacia", name: "Acacia Huisartsenpraktijk" }],
+        examples: ["Huisartsenpraktijk De Linde", "Huisartsenpraktijk De Brink", "Huisartsenpraktijk Het Park", "Huisartsenpraktijk De Haven", "Huisartsenpraktijk De Molen", "Huisartsenpraktijk De Veste", "Huisartsenpost Noord", "Huisartsenpost Zuid", "Huisartsenpost Midden"]
+      },
+      {
+        category: "RPZAC003",
+        existing: [{ id: "altrecht", name: "Stichting Altrecht" }, { id: "rivierduinen", name: "Stichting Rivierduinen" }],
+        examples: ["GGZ De Linde", "GGZ De Brink", "GGZ Het Park", "GGZ De Haven", "GGZ De Molen", "GGZ De Veste", "GGZ Noord", "GGZ Zuid"]
+      },
+      {
+        category: "RPZAC004",
+        existing: [{ id: "buurtzorg", name: "Stichting Buurtzorg Nederland" }, { id: "zorggroep-florence", name: "Stichting Zorggroep Florence" }],
+        examples: ["Thuiszorg De Linde", "Thuiszorg De Brink", "Thuiszorg Het Park", "Thuiszorg De Haven", "Verpleeghuis De Molen", "Verpleeghuis De Veste", "Verpleeghuis Noord", "Verpleeghuis Zuid"]
+      },
+      {
+        category: "RPZAC005",
+        existing: [{ id: "apotheek-utrecht", name: "Apotheek Utrecht-Centrum" }],
+        examples: ["Apotheek De Linde", "Apotheek De Brink", "Apotheek Het Park", "Apotheek De Haven", "Apotheek De Molen", "Apotheek De Veste", "Apotheek Noord", "Apotheek Zuid", "Apotheek Midden"]
+      },
+      {
+        category: "RPZAC103",
+        existing: [{ id: "tandarts", name: "2J Tandartspraktijk" }, { id: "fysiotherapie", name: "Fysiotherapie Bertrand-Schepers" }],
+        examples: ["Tandartspraktijk De Linde", "Tandartspraktijk De Brink", "Fysiotherapie Het Park", "Fysiotherapie De Haven", "Logopedie De Molen", "Logopedie De Veste", "Jeugdgezondheidszorg Noord", "Jeugdgezondheidszorg Zuid"]
+      },
+      {
+        category: "RPZAC104",
+        existing: [{ id: "umcutrecht", name: "Universitair Medisch Centrum Utrecht" }, { id: "isala", name: "Stichting Isala Klinieken" }],
+        examples: ["Ziekenhuis De Linde", "Ziekenhuis De Brink", "Kliniek Het Park", "Kliniek De Haven", "Ambulancezorg Noord", "Ambulancezorg Zuid", "Laboratorium De Molen", "Diagnostisch centrum De Veste"]
+      }
+    ];
+    const providers = providerGroups.flatMap(group => [
+      ...group.existing.map(provider => ({ ...provider, category: group.category })),
+      ...group.examples.map((name, index) => ({
+        id: `example-${group.category}-${index + 1}`,
+        name: `${name}`,
+        category: group.category
+      }))
+    ]);
+
+    categories.forEach(category => {
+      const option = document.createElement("option");
+      option.value = category.code;
+      option.textContent = category.label;
+      careCategory.append(option);
+    });
+
+    providers.forEach(provider => {
+      const label = document.createElement("label");
+      label.dataset.provider = provider.name;
+      label.dataset.category = provider.category;
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = provider.id;
+      const details = document.createElement("span");
+      details.className = "provider-details";
+      const name = document.createElement("span");
+      name.textContent = provider.name;
+      const category = document.createElement("small");
+      category.textContent = categories.find(item => item.code === provider.category).label;
+      details.append(name, category);
+      label.append(checkbox, details);
+      careProviders.insertBefore(label, document.querySelector("#care-no-matches"));
+    });
+
+    function selectedCareChoice() {
+      return form.querySelector('input[name="care"]:checked').value;
+    }
+
+    function updateCareChoice() {
+      const allowByDefault = selectedCareChoice() === "yes";
+      careSelection.hidden = false;
+      document.querySelector("#care-selection-instruction").textContent = allowByDefault
+        ? `Met ‘Ja’ mogen zorgverleners uw gezondheidsgegevens bij andere instellingen bekijken, behalve de zorgverleners van de zorginstellingen die u hieronder kiest.`
+        : `Met ‘Nee’ mogen alleen zorgverleners van de zorginstellingen die u hieronder kiest uw gezondheidsgegevens bij andere instellingen bekijken.`;
+      selectedProviders.setAttribute("aria-label", allowByDefault
+        ? "Uitgesloten zorginstellingen"
+        : "Zorginstellingen die u kiest");
+      selectedProviders.classList.toggle("exclude", allowByDefault);
+      selectedProviders.classList.toggle("include", !allowByDefault);
+    }
+
+    let previousCareChoice = selectedCareChoice();
+    careRadios.forEach(radio => radio.addEventListener("change", () => {
+      const currentChoice = selectedCareChoice();
+      if (currentChoice !== previousCareChoice) {
+        const hadSelections = careProviders.querySelector('input[type="checkbox"]:checked') !== null;
+        careProviders.querySelectorAll('input[type="checkbox"]').forEach(input => {
+          input.checked = false;
+        });
+        renderSelectedProviders();
+        careChoiceStatus.textContent = hadSelections
+          ? "Uw keuze is gewist. De lijst heeft nu een andere betekenis."
+          : "";
+        careChoiceStatus.hidden = !hadSelections;
+        previousCareChoice = currentChoice;
+      }
+      updateCareChoice();
+    }));
+
+    function renderSelectedProviders() {
+      selectedProviders.replaceChildren();
+      careProviders.querySelectorAll('input[type="checkbox"]:checked').forEach(input => {
+        const label = input.closest("label").dataset.provider;
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        const name = document.createElement("span");
+        name.textContent = label;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", `${label} verwijderen uit uw keuze`);
+        remove.addEventListener("click", () => {
+          input.checked = false;
+          renderSelectedProviders();
+          input.focus();
+        });
+        chip.append(name, remove);
+        selectedProviders.append(chip);
+      });
+    }
+
+    function updateAnswerSummary() {
+        const selectedCareProviders = Array.from(
+          careProviders.querySelectorAll('input[type="checkbox"]:checked'),
+          input => input.closest("label").dataset.provider
+        );
+        const careText = selectedCareChoice() === "yes"
+          ? selectedCareProviders.length
+            ? `Zorgverleners mogen uw gezondheidsgegevens bij andere instellingen bekijken, behalve zorgverleners van deze zorginstellingen: ${selectedCareProviders.join(", ")}.`
+            : `Uw zorgverleners mogen uw gezondheidsgegevens bij andere instellingen bekijken. U sluit geen zorginstellingen uit.`
+          : selectedCareProviders.length
+            ? `Alleen zorgverleners van deze zorginstellingen mogen uw gezondheidsgegevens bekijken bij andere instellingen: ${selectedCareProviders.join(", ")}.`
+            : `Uw zorgverleners mogen geen gezondheidsgegevens bekijken bij andere instellingen.`;
+        const researchText = form.querySelector('input[name="research"]:checked').value === "yes"
+          ? "Uw gezondheidsgegevens mogen voor onderzoek worden gebruikt."
+          : "U staat via deze keuze het gebruik van uw gezondheidsgegevens voor onderzoek niet toe.";
+        const specimenText = form.querySelector('input[name="specimen"]:checked').value === "yes"
+          ? "Uw lichaamsmateriaal mag voor onderzoek of betere zorg worden gebruikt."
+          : "U staat via deze keuze het gebruik van uw lichaamsmateriaal voor onderzoek of betere zorg niet toe.";
+        const qualityText = form.querySelector('input[name="quality"]:checked').value === "yes"
+          ? "Uw gezondheidsgegevens mogen in kwaliteitsregistraties worden gebruikt."
+          : "U staat via deze keuze het gebruik van uw gezondheidsgegevens in kwaliteitsregistraties niet toe.";
+        const findingsText = form.querySelector('input[name="findings"]:checked').value === "yes"
+          ? "U wilt het weten als onderzoek een aandoening vindt die te behandelen is."
+          : "Als onderzoek een aandoening vindt die te behandelen is, wilt u dit niet horen.";
+        const summary = document.querySelector("#answer-summary");
+        summary.replaceChildren();
+        [careText, researchText, specimenText, qualityText, findingsText].forEach(text => {
+          const item = document.createElement("li");
+          item.textContent = text;
+          summary.append(item);
+        });
+    }
+
+    function filterCareProviders() {
+      const rawQuery = careSearch.value.trim();
+      const query = rawQuery.toLocaleLowerCase("nl");
+      const country = selectedCountry();
+      const isDomestic = country.code === "NLD";
+      const category = careCategory.value;
+      const number = !isDomestic && country.pattern.test(rawQuery) ? rawQuery.toLocaleUpperCase("nl") : "";
+      const showResults = query.length > 0 || (isDomestic && category !== "all");
+      careProviders.hidden = !showResults;
+      careSearch.setAttribute("aria-expanded", String(showResults));
+      careCategory.setAttribute("aria-expanded", String(showResults));
+      const options = Array.from(careProviders.querySelectorAll("label"));
+      options.forEach(option => {
+        const optionCountry = option.dataset.country || "NLD";
+        const matchesName = option.dataset.provider.toLocaleLowerCase("nl").includes(query);
+        const matchesCategory = !isDomestic || category === "all" || option.dataset.category === category;
+        option.hidden = optionCountry !== country.code || !matchesName || !matchesCategory;
+      });
+      const alreadyAdded = options.some(option => option.dataset.country === country.code && option.dataset.number === number);
+      addCareNumber.hidden = !number || alreadyAdded;
+      addCareNumber.textContent = number ? `${country.code}: ${number} toevoegen` : "";
+      const noMatches = document.querySelector("#care-no-matches");
+      noMatches.textContent = isDomestic
+        ? "Geen resultaten. Probeer een andere naam."
+        : country.invalid;
+      noMatches.hidden = !showResults || options.some(option => !option.hidden) || !addCareNumber.hidden;
+    }
+
+    careSearch.addEventListener("input", filterCareProviders);
+    careCategory.addEventListener("change", filterCareProviders);
+
+    addCareNumber.addEventListener("click", () => {
+      const country = selectedCountry();
+      if (country.code === "NLD" || !country.pattern.test(careSearch.value.trim())) return;
+      const number = careSearch.value.trim().toLocaleUpperCase("nl");
+      const label = document.createElement("label");
+      label.dataset.provider = `${country.code}: ${number}`;
+      label.dataset.category = "";
+      label.dataset.number = number;
+      label.dataset.country = country.code;
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = `number-${country.code}-${number}`;
+      checkbox.checked = true;
+      const details = document.createElement("span");
+      details.className = "provider-details";
+      details.textContent = label.dataset.provider;
+      label.append(checkbox, details);
+      careProviders.insertBefore(label, document.querySelector("#care-no-matches"));
+      renderSelectedProviders();
+      filterCareProviders();
+      checkbox.focus();
+    });
+
+    careSearch.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !addCareNumber.hidden) {
+        event.preventDefault();
+        addCareNumber.click();
+      }
+    });
+
+    careProviders.addEventListener("change", event => {
+      if (event.target.matches('input[type="checkbox"]')) renderSelectedProviders();
+    });
+
+    document.querySelector("#save-button").addEventListener("click", () => {
+      updateAnswerSummary();
+      saveDialog.showModal();
+    });
+
+    document.querySelector("#cancel-save").addEventListener("click", () => saveDialog.close("cancel"));
+
+    document.querySelector("#save-dialog-form").addEventListener("submit", event => {
+      event.preventDefault();
+      document.querySelector("#save-status").textContent =
+        "Uw keuzes zouden centraal worden opgeslagen. Echter, dit is slechts een prototype. Er is niets verstuurd of opgeslagen.";
+      document.querySelector("#save-status").hidden = false;
+      saveDialog.close("saved");
+      document.querySelector("#save-button").focus();
+    });
+
+    updateCareChoice();
+    renderSelectedProviders();
+  </script>
+</body>
+</html>

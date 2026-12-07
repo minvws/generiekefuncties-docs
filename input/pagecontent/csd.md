@@ -11,8 +11,8 @@ This specification is based on the [IHE mCSD](https://profiles.ihe.net/ITI/mCSD/
 
  Here is a brief overview of the processes that are involved: 
 
-1. Every care provider registers one or more parties (e.g. an IT vendor) that is authorized to manage their addressable entities at the ['Directory'](#lrza-directory) of the 'Landelijk Register Zorgaanbieders' (LRZa). Care provider administrators register their addressable entities in an Service Provider application (e.g. an EHR).
-1. The authorized Service Providers create and manage addressable entities in the LRZa Directory. In the schema below, this is represented as the 'Data source' performing 'Care Service Feed' transactions.
+1. Every care provider mandates one or more service providers (e.g. an IT vendor) to manage its addressable entities in the ['Directory'](#lrza-directory) of the 'Landelijk Register Zorgaanbieders' (LRZa), with a mandate as specified in [GF Authentication](authentication.html) (see [Authentication and authorization](#authentication-and-authorization)). Care provider administrators register their addressable entities in a Service Provider application (e.g. an EHR).
+1. The mandated Service Providers create and manage addressable entities in the LRZa Directory. In the schema below, this is represented as the 'Data source' performing 'Care Service Feed' transactions.
 1. An 'Update Client' is used to copy and (periodically) fetch updates from the LRZa Directory to a local replica Directory. 
 1. A practitioner and/or system (e.g. an EHR) can now use the local replica of the LRZa Directory to match resources defined within mCSD (for example: a practitioner searching for a healthcare service or a system searching for a specific endpoint)
 
@@ -48,7 +48,7 @@ The LRZa SLA specifies the *most frequent* interval the Directory accepts (the r
 The LRZa Directory SHALL support optimistic locking: it SHALL return an `ETag` (resource `versionId`) on read and on create/update responses, and SHALL honour the `If-Match` header on `update` interactions, rejecting an update that carries a stale version with HTTP `412 Precondition Failed` (the server advertises this through `versioning = versioned-update`). A Data Source SHALL send `If-Match` on updates and, on a `412`, re-read and re-apply. It prevents silent overwrite where a resource can be mutated through more than one channel (e.g. from CIBG as Data Source with update records from KvK/DEZI and one or more Data Sources). For more info on this topic, see [FHIR transactional integrity](http://hl7.org/fhir/R4/http.html#transactional-integrity) and [FHIR concurrency](https://hl7.org/fhir/R4/http.html#concurrency)
 
 1. Mutation signing (optional):
-Digitally signing mutations with a FHIR `Provenance` resource is currently OPTIONAL. The LRZa Directory SHALL NOT require a digital signature to accept a mutation, and the absence of a `Provenance` SHALL NOT be a reason for rejection. A Data Source MAY accompany a mutation with a signed `Provenance` resource that references the stored resource. When a `Provenance` is present, the LRZa Directory SHALL verify its signature against the relevant trust chain (a `Provenance` is signed with a PKIoverheid certificate of the organization; a UZI certificate is provisionally allowed on the `OrganizationAffiliation` mandate) and SHALL reject an invalid signature with an `OperationOutcome`. Provenance records are stored in the LRZa Directory and synchronized to local replicas (see ITI-90-NL/ITI-91-NL), so that any party that wishes to — replica operators, auditors or supervisors — MAY independently verify the origin and integrity of an accepted mutation. As a growth path, use of digital signatures may be made mandatory later; see [Roadmap](#roadmap-for-care-service-directory). For a worked, step-by-step example of creating and verifying a signature, see [Resource signing](signing.html).
+Digitally signing mutations with a FHIR `Provenance` resource is currently OPTIONAL. The LRZa Directory SHALL NOT require a digital signature to accept a mutation, and the absence of a `Provenance` SHALL NOT be a reason for rejection. A Data Source MAY accompany a mutation with a signed `Provenance` resource that references the stored resource. When a `Provenance` is present, the LRZa Directory SHALL verify its signature against the relevant trust chain (a `Provenance` is signed with a PKIoverheid certificate of the organization responsible for the mutation; a care provider that signs a mutation itself MAY provisionally use its UZI server certificate) and SHALL reject an invalid signature with an `OperationOutcome`. Provenance records are stored in the LRZa Directory and synchronized to local replicas (see ITI-90-NL/ITI-91-NL), so that any party that wishes to — replica operators, auditors or supervisors — MAY independently verify the origin and integrity of an accepted mutation. As a growth path, use of digital signatures may be made mandatory later; see [Roadmap](#roadmap-for-care-service-directory). For a worked, step-by-step example of creating and verifying a signature, see [Resource signing](signing.html).
 
 ### Actors
 Each actor will now be discussed in more detail.
@@ -59,11 +59,11 @@ The LRZa Directory is the central national directory for publishing and distribu
 - for Update Clients: [ITI-90-NL](./CapabilityStatement-nl-gf-directory-for-ITI-90-NL.html) and [ITI-91-NL](./CapabilityStatement-nl-gf-directory-for-ITI-91-NL.html)
 
 #### Data Source
-A Data Source is a client/actor of an authorized party (e.g. an IT vendor or the care provider itself) that publishes and maintains directory entities on behalf of care providers. The Data Source actor SHALL use interactions conforming to [CapabilityStatement ITI-130-NL](./CapabilityStatement-nl-gf-directory-for-ITI-130-NL.html), including create/update for Organization, Location, HealthcareService, and Endpoint.
+A Data Source is a client/actor of a mandated service provider (e.g. an IT vendor, or the care provider itself) that publishes and maintains directory entities on behalf of care providers. The Data Source actor SHALL use interactions conforming to [CapabilityStatement ITI-130-NL](./CapabilityStatement-nl-gf-directory-for-ITI-130-NL.html), including create/update for Organization, Location, HealthcareService, and Endpoint. It needs a mandate with the code `HSYSADMIN-custodian` of each care provider whose entities it maintains, and `HSYSADMIN-user` to register its own Endpoints (see [Authentication and authorization](#authentication-and-authorization)).
 
 #### Update Client
 The Update Client refers to two separate actors defined in [IHE mCSD](https://profiles.ihe.net/ITI/mCSD/index.html) a 'lite version' of the Query Client and the Update Client. These clients are grouped for the Dutch national context. This actor uses the `search-type` interaction (without search parameters) for the initial load of the local Directory (replica). It also periodically synchronizes from the LRZa Directory to a local replica using `history-type` interactions and `_since` parameter to request incremental updates. It consumes search interactions conforming to [CapabilityStatement ITI-90-NL](./CapabilityStatement-nl-gf-directory-for-ITI-90-NL.html) and update-oriented interactions defined in [CapabilityStatement ITI-91-NL](./CapabilityStatement-nl-gf-directory-for-ITI-91-NL.html).
-The Update Client *synchronizes* (replicates) directory content; it does *not* aggregate. Aggregation of source registers and self-registered data is performed centrally by the LRZa Directory. Incremental synchronization SHALL be processed idempotently (re-applying a delta SHALL be safe), and on transient failure the client SHALL retry from the last successfully processed `_since` watermark.
+The Update Client *synchronizes* (replicates) directory content; it does *not* aggregate. Aggregation of source registers and self-registered data is performed centrally by the LRZa Directory. Incremental synchronization SHALL be processed idempotently (re-applying a delta SHALL be safe), and on transient failure the client SHALL retry from the last successfully processed `_since` watermark. The Update Client needs a mandate with the code `HSYSADMIN-user` of a care provider (see [Authentication and authorization](#authentication-and-authorization)).
 For more information, see the [initial load](#use-case-2a-update-client-initial-load) and [incremental sync](#use-case-2b-update-client-incremental-sync) examples.
 
 #### Query Client
@@ -92,7 +92,7 @@ The Update Client retrieves changes from the LRZa Directory using `history-type`
 CapabilityStatement: [ITI-91-NL](./CapabilityStatement-nl-gf-directory-for-ITI-91-NL.html)
 
 #### Error handling and resilience
-All transactions SHALL return a standard FHIR `OperationOutcome` with an appropriate HTTP status code (e.g. `400` malformed request, `412` stale version on a concurrent update, `422` profile validation failure or business-rule violation such as a change to an [LRZa-managed element](lrza-managed-elements.html), `429` too many requests when rate limiting applies, `5xx` server error). Clients (Data Source, Update Client) SHALL implement retry with exponential backoff for transient failures (`5xx`, network) and SHALL process synchronization idempotently. When the LRZa Directory applies rate limiting and responds with `429 Too Many Requests`, the client SHALL honor the `Retry-After` header where present and back off before retrying, rather than retrying immediately. A Query Client reads whatever the local replica currently holds; it cannot itself resolve staleness and relies on the Update Client's next synchronization to bring in newer data. Where a workflow cannot tolerate the replica's bounded staleness for a critical decision, the consuming application verifies the relevant information out of band (e.g. directly against the addressed party) rather than treating the directory as authoritative for that decision.
+All transactions SHALL return a standard FHIR `OperationOutcome` with an appropriate HTTP status code (e.g. `400` malformed request, `401` missing or invalid access token, `403` mutation not covered by the mandate codes of the access token (see [Authentication and authorization](#authentication-and-authorization)), `412` stale version on a concurrent update, `422` profile validation failure or business-rule violation such as a change to an [LRZa-managed element](lrza-managed-elements.html), `429` too many requests when rate limiting applies, `5xx` server error). Clients (Data Source, Update Client) SHALL implement retry with exponential backoff for transient failures (`5xx`, network) and SHALL process synchronization idempotently. When the LRZa Directory applies rate limiting and responds with `429 Too Many Requests`, the client SHALL honor the `Retry-After` header where present and back off before retrying, rather than retrying immediately. A Query Client reads whatever the local replica currently holds; it cannot itself resolve staleness and relies on the Update Client's next synchronization to bring in newer data. Where a workflow cannot tolerate the replica's bounded staleness for a critical decision, the consuming application verifies the relevant information out of band (e.g. directly against the addressed party) rather than treating the directory as authoritative for that decision.
 
 
 
@@ -233,7 +233,7 @@ The [NL-GF-Endpoints profile](./StructureDefinition-nl-gf-endpoint.html) is used
 
 The purpose of an Endpoint in this directory is *discovery*: it tells a system *where* a service can be reached and *which* technical protocol and payload to use (`connectionType`, `payloadType`, `payloadMimeType`, `address`). The terms of use, authentication requirements and security requirements that apply when actually invoking an Endpoint are determined by the trust framework ("afsprakenstelsel") within which the exchange takes place, not by the directory entry. Registering Endpoints centrally is valuable precisely because it makes them discoverable across trust frameworks and use cases, independent of conditions that govern their use.
 
-The directory therefore does not carry per-Endpoint terms of use, authentication or security policy. Transport security for publishing to the LRZa Directory is covered under [Security](#security); the broader authentication and security requirements for invoking endpoints are addressed in the dedicated security and authentication tracks (see epics [security (#854)](https://github.com/minvws/generiekefuncties-architectuur/issues/854) and [authentication means (#855)](https://github.com/minvws/generiekefuncties-architectuur/issues/855)).
+The directory therefore does not carry per-Endpoint terms of use, authentication or security policy. Transport security and authentication for publishing to the LRZa Directory are covered under [Security](#security); authentication for invoking endpoints is specified in [GF Authentication](authentication.html), and the broader security requirements are addressed in the dedicated security track (see epic [security (#854)](https://github.com/minvws/generiekefuncties-architectuur/issues/854)).
 ##### Versioning and conformance
 
 Systems may support multiple versions of a standard at the same time, for instance during the transition from FHIR STU3 to FHIR R4 (zib2017 to zib2020). The version of the standard is therefore part of the selection criteria for an Endpoint and is expressed machine-readably in `payloadMimeType`:
@@ -259,7 +259,7 @@ An Endpoint's validity can expressed through `status` and `period`:
 - `status` describes the operational state of the endpoint itself (`active`, `suspended`, `off`, `entered-in-error`).
 - `period` describes the interval during which the endpoint is expected to be operational. An Endpoint without `period.end` is operational until further notice. A `period.start` in the future MAY be used to announce an endpoint ahead of its activation; no separate scheduling mechanism is provided.
 
-When a care provider migrates to another system, the Endpoints of the old and the new system may be *registered* simultaneously, but their periods SHALL be set such that at most one of them is *valid* at any moment: the superseded Endpoint receives a `period.end` at the planned cutover moment and the replacing Endpoint a `period.start` at that same moment. This removes any ambiguity about which Endpoint to use during a transition: data exchange partners select the Endpoint whose period includes the current time (see [Query Client](#query-client)). When a single Data Source is authorized for both changes, it SHOULD apply them atomically in one FHIR transaction Bundle. When two different service providers are involved, both can safely register their change ahead of the cutover moment, because Endpoint selection is driven by `period`, not by registration time.
+When a care provider migrates to another system, the Endpoints of the old and the new system may be *registered* simultaneously, but their periods SHALL be set such that at most one of them is *valid* at any moment: the superseded Endpoint receives a `period.end` at the planned cutover moment and the replacing Endpoint a `period.start` at that same moment. This removes any ambiguity about which Endpoint to use during a transition: data exchange partners select the Endpoint whose period includes the current time (see [Query Client](#query-client)). When a single Data Source is mandated for both changes, it SHOULD apply them atomically in one FHIR transaction Bundle. When two different service providers are involved, both can safely register their change ahead of the cutover moment, because Endpoint selection is driven by `period`, not by registration time.
 
 After the old system has actually been taken out of operation, its Endpoint status SHOULD be set to `off` or deleted.
 
@@ -284,30 +284,30 @@ Establishments (NL: vestigingen) registered in the KvK are imported by the LRZa 
 
 
 #### OrganizationAffiliation
-OrganizationAffiliation resources are used to represent relationships between organizations, primarily a software vendor managing the Endpoint that is used by a care provider. The LRZa Directory uses OrganizationAffiliations to authorize incoming create and update interactions of service providers. It could also be used to represent multiple care providers working together under some agreement (e.g. in a region).
+OrganizationAffiliation resources represent relationships between organizations, for example care providers that collaborate in a region or under an agreement.
 The [NL-GF-OrganizationAffiliation profile](./StructureDefinition-nl-gf-organizationaffiliation.html) is used to represent organizational relationships in this guide. Key attributes:
 
 | Attribute | Card. | Description |
 |---|---|---|
 | identifier (CustodianAssignedIdentifier) | 1..1 | The identifier assigned by the custodian, for provenance and traceability. |
 | active | 1..1 | Whether this affiliation is currently active. |
-| organization → Organization | 1..1 | The care provider organization. |
-| participatingOrganization → Organization | 1..1 | The affiliated party (e.g. IT vendor). |
-| code | 1..* | The type of affiliation. Extensible binding to [NL GF Authorization Types](./ValueSet-nl-gf-affiliation-type-vs.html): each `code` SHALL contain at least one coding from NL GF Authorization Types or HL7 organization-role. |
+| organization → Organization | 1..1 | The care provider that registers the relationship. |
+| participatingOrganization → Organization | 1..1 | The affiliated organization, e.g. a care provider it collaborates with. |
+| code | 1..* | The type of affiliation. Extensible binding to [NL GF Affiliation Types](./ValueSet-nl-gf-affiliation-type-vs.html): each `code` SHALL contain at least one coding from HL7 organization-role, e.g. `member` for a collaboration. |
 
 #### Provenance
-A `Provenance` resource records the origin and (optionally) a digital signature of a mutation submitted to the LRZa Directory. Signing is optional; when present, a `Provenance` makes the origin and integrity of an accepted mutation independently verifiable by the LRZa Directory, local replicas, auditors and supervisors. A `Provenance` references the stored version of the mutated resource and carries a signature computed over the canonical JSON form of that resource. See the [signed Provenance example](./Provenance-b7d9e2a1-4c3f-5a6b-8e0d-1f2a3b4c5d6e.html) for an `OrganizationAffiliation` mandate, and the [Resource signing](signing.html) page for the step-by-step derivation of its signature. This guide has no Provenance profile: the cardinalities below are those of FHIR R4, and the signing requirements are on the [Resource signing](signing.html) page. Key attributes:
+A `Provenance` resource records the origin and (optionally) a digital signature of a mutation submitted to the LRZa Directory. Signing is optional; when present, a `Provenance` makes the origin and integrity of an accepted mutation independently verifiable by the LRZa Directory, local replicas, auditors and supervisors. A `Provenance` references the stored version of the mutated resource and carries a signature computed over the canonical JSON form of that resource. See the [signed Provenance example](./Provenance-b7d9e2a1-4c3f-5a6b-8e0d-1f2a3b4c5d6e.html) for an `OrganizationAffiliation`, and the [Resource signing](signing.html) page for the step-by-step derivation of its signature. This guide has no Provenance profile: the cardinalities below are those of FHIR R4, and the signing requirements are on the [Resource signing](signing.html) page. Key attributes:
 
 | Attribute | Card. | Description |
 |---|---|---|
 | target → (mutated resource) | 1..* | A reference(s) to the stored resource this Provenance covers (e.g. `OrganizationAffiliation/{id}`). |
 | recorded | 1..1 | The instant the Provenance record was created. |
 | agent.type | 0..1 | Role of the agent, e.g. `author` from the [provenance participant type](http://terminology.hl7.org/CodeSystem/provenance-participant-type) code system. |
-| agent.who → Organization | 1..1 | The organization responsible for the mutation (the care provider for an `OrganizationAffiliation` mandate, or the authorized Data Source for other mutations). |
+| agent.who → Organization | 1..1 | The organization responsible for the mutation: the mandated Data Source, or the care provider when it signs a mutation itself. |
 | signature | 0..* | The digital signature. Signing is optional. |
 | signature.type | 1..* | The signature purpose, from [`urn:iso-astm:E1762-95:2013`](https://hl7.org/fhir/R4/valueset-signature-type.html) (e.g. `1.2.840.10065.1.12.1.1` "Author's Signature"). |
 | signature.when | 1..1 | The instant the signature was created. |
-| signature.who → Organization | 1..1 | The signer. For an `OrganizationAffiliation` mandate this is the care provider (certificate: UZI or PKIoverheid); for other mutations the authorized Data Source (PKIoverheid). |
+| signature.who → Organization | 1..1 | The signer: the mandated Data Source (PKIoverheid), or the care provider when it signs a mutation itself (PKIoverheid, or provisionally UZI). |
 | signature.targetFormat | 0..1 | The mime type of the signed content: `application/fhir+json;canonicalization=http://hl7.org/fhir/canonicalization/json#static`. |
 | signature.sigFormat | 0..1 | The mime type of the signature itself: `application/jose` (a detached JWS). |
 | signature.data | 0..1 | The base64-encoded detached JWS signature. SHALL be present in a signed Provenance. |
@@ -321,56 +321,34 @@ The data model of the IHE mCSD contains resourcetypes/profiles for Practioner an
 ### Security
 
 A Data Source actor SHALL use mTLS for transport layer security. Qualified certificates from Qualified Trusted Service Providers (like PKIoverheid) should be trusted. ([GF-Adressering, ADR#178](https://github.com/minvws/generiekefuncties-adressering/issues/178)).
-The LRZa-Directory SHALL only support creation/updates of OrganizationAffiliations by Care Providers, not by the parties that are being authorized (the `.participatingOrganization`).
+
+#### Authentication and authorization
+
+Data Sources and Update Clients authenticate to the LRZa Directory as specified in [GF Authentication](authentication.html): over mTLS, with an access token that the service provider requests with the JWT bearer grant ([GF-AUTN-4](authentication.html#gf-autn-4-request-access-token)). The assertion contains the mandate of the care provider on whose behalf the service provider acts (`sub`), and `purpose_of_use` `HSYSADMIN`. A care provider mandates a service provider through its trusted service provider ([Obtaining a mandate](authentication-mandate.html)); it does not register mandates in the LRZa Directory.
+
+The LRZa Directory authorizes each request on the care provider (`sub`) and the `HSYSADMIN` codes in the mandate ([Mandate codes](authentication.html#mandate-codes)):
+
+| Mandate code | The service provider may, on behalf of the care provider in `sub`… | Used by |
+|---|---|---|
+| `HSYSADMIN-custodian` | read, create, update and delete the care provider's Organizations (the Organization with its URA, and the Organizations that are `partOf` it), Locations (`managingOrganization`), HealthcareServices (`providedBy`) and OrganizationAffiliations (`organization`), including the references from these resources to Endpoints. [LRZa-managed elements](lrza-managed-elements.html) remain excluded. | Data Source |
+| `HSYSADMIN-user` | retrieve the LRZa Directory for a local replica ([ITI-90-NL](#search-care-services-iti-90-nl), [ITI-91-NL](#request-care-services-updates-iti-91-nl)), and create, update and delete Endpoints of which the service provider itself is `managingOrganization`. | Update Client; Data Source that registers its own Endpoints |
+
+The LRZa Directory SHALL:
+- accept a token request with a mandate that contains `HSYSADMIN-custodian`, `HSYSADMIN-user` or both, and record these codes with the access token;
+- reject a request that the mandate codes recorded for the access token do not cover with `403` and an `OperationOutcome`; it rejects a `transaction` Bundle as a whole if one of its entries is not covered;
+- for an Endpoint, check that the identifier of `Endpoint.managingOrganization` corresponds to the [service provider identifier](authentication.html#service-provider-identifier) derived from the client certificate: `NTRNL-` followed by its KvK number, or `URA-` followed by its URA.
+
+A service provider that maintains the care provider's entities and also registers its own Endpoints or replicates the LRZa Directory needs both codes; the care provider gives them in one mandate. A care provider that maintains its entities in its own system acts as its own service provider. A care provider can also maintain its entities in the LRZa portal, which then acts as Data Source for that care provider.
+
+An `OrganizationAffiliation` grants no rights (see [OrganizationAffiliation](#organizationaffiliation)). Earlier versions of this guide recorded in an `OrganizationAffiliation` which service provider may manage the entities of a care provider. That was an option in [GF-AUTN-ADR-1](authenticatie-en-autorisatie-vervolg-mandaat-clientregistratie.html#gf-autn-adr-1-waar-staat-de-machtiging), which was not chosen: the mandate is presented by the service provider, and the LRZa Directory needs no replica of mandates to verify it.
 
 #### Mutation signing (optional)
 
-Beyond transport security, mutations MAY be signed at record level with a FHIR `Provenance` resource (see National Constraint "Mutation signing (optional)"). Signing is currently *not* mandatory: the LRZa Directory accepts mutations without a `Provenance`. When a `Provenance` is present, the LRZa Directory SHALL verify its signature, and parties that wish to (replica operators, auditors, supervisors) MAY verify it as well. A `Provenance` is signed with a PKIoverheid certificate of the organization; because not every care provider holds a PKIoverheid certificate, a UZI certificate is provisionally allowed for signing the `Provenance` on the `OrganizationAffiliation` (the mandate expressing which Data Source may mutate on behalf of which care provider). This makes the provenance chain of each accepted record independently verifiable and detectable across the whole system, without introducing a new certificate chain. The [Resource signing](signing.html) page gives a worked example of how such a signature is created and verified.
+Beyond transport security, mutations MAY be signed at record level with a FHIR `Provenance` resource (see National Constraint "Mutation signing (optional)"). Signing is currently *not* mandatory: the LRZa Directory accepts mutations without a `Provenance`. When a `Provenance` is present, the LRZa Directory SHALL verify its signature, and parties that wish to (replica operators, auditors, supervisors) MAY verify it as well. A `Provenance` is signed with a PKIoverheid certificate of the organization responsible for the mutation; because not every care provider holds a PKIoverheid certificate, a care provider that signs a mutation itself MAY provisionally use its UZI server certificate. This makes the provenance chain of each accepted record independently verifiable and detectable across the whole system, without introducing a new certificate chain. The [Resource signing](signing.html) page gives a worked example of how such a signature is created and verified.
 
 
 ### Example use cases
 
-
-
-#### Use Case #1: Admin Registers Affiliation, Service Provider Publishes Resources
-This sequence shows a two-step onboarding flow: first, the care provider administrator creates an OrganizationAffiliation that authorizes the service provider. After this authorization exists, the service provider is able to register their Endpoints (if not already registered). Finally, the care provider administrator is able to register and update the remaining mCSD resource types in the application of the service provider (e.g. the EHR).
-
-```mermaid
-sequenceDiagram
-    actor Admin as Care provider<br/>administrator
-    actor SPAdmin as Service Provider<br/>administrator
-    participant SP as Service Provider<br/>(Data Source)
-    participant DSAdmin as LRZa Portal<br/>(Data Source)
-    participant LRZa as LRZa Directory
-
-    activate Admin
-    activate DSAdmin
-    Admin->>DSAdmin: Register authorization for IT vendor
-    activate LRZa
-    DSAdmin->>LRZa: POST /OrganizationAffiliation<br/>(organization,<br/>participatingOrganization, code)
-    LRZa-->>DSAdmin: 201 Created
-    DSAdmin-->>Admin: Authorization active
-    deactivate DSAdmin
-
-    Note over Admin,LRZa: After affiliation is active
-
-    activate SPAdmin
-    activate SP
-    SPAdmin->>SP: Register new endpoints for EHR system
-    SP->>LRZa: POST /Endpoint
-    Note right of SP: If the endpoints were already registered<br/>for other care providers, these Endpoint<br/>updates can be skipped.
-    deactivate SPAdmin
-    Admin->>SP: Link endpoints to organization
-    SP->>LRZa: PUT /Organization/ura-123
-    Admin->>SP: Register new location
-    SP->>LRZa: POST /Location
-    Admin->>SP: Register new healthcare service<br/>with links to location and endpoints
-    SP->>LRZa: POST /HealthcareService
-    Note over LRZa: Authorization checks are based on<br/>OrganizationAffiliation and requested scope.
-    deactivate SP
-    deactivate LRZa
-    deactivate Admin
-```
 
 #### Use Case #2a: Update Client Initial Load
 The following sequence diagram illustrates how an Update Client performs the paged initial load of a local replica, records the sync timestamp, and runs a `_history` catch-up before serving Query Clients:
@@ -550,7 +528,7 @@ sequenceDiagram
 #### Use Case #5: Endpoint Transition
 The general practice from use case #1 replaces its EHR system and plans a cutover moment at which the new system takes over:
 - The new service provider registers the Endpoint(s) of the new system with `period.start` set to the cutover moment.
-- The superseded Endpoint receives a `period.end` at the same cutover moment — applied by the currently authorized service provider, or combined with the previous step in one transaction Bundle when a single Data Source is authorized for both changes.
+- The superseded Endpoint receives a `period.end` at the same cutover moment — applied by the currently mandated service provider, or combined with the previous step in one transaction Bundle when a single Data Source is mandated for both changes.
 - Update Clients synchronize both registrations to the local replicas. Query Clients keep selecting the old Endpoint until the cutover moment, and the new Endpoint thereafter; at no moment are both Endpoints valid.
 - After the old system is decommissioned, its Endpoint status is set to `off`.
 
@@ -600,5 +578,7 @@ sequenceDiagram
 ### Roadmap for Care Service Directory
 
 - Security specifications must be aligned with LDN 'veilig netwerk' specifications
+- Profile of [GF Authentication](authentication.html) for the LRZa Directory: how a client finds the authorization server of the LRZa Directory, and which values it uses for `locations_organization_id` and `locations` in the assertion. The LRZa Directory is not a care provider and has no mandate, so [Verification of the source](authentication.html#verification-of-the-source) does not apply.
+- Access for parties that replicate the LRZa Directory without acting on behalf of a care provider, such as the NVI.
 - Digital signing of mutations (FHIR `Provenance`) is currently optional; making it mandatory will hardening security and trustworthiness of the data 
 - Versioning of information standards / implementation guides per Endpoint (e.g. which zib release or IG package) is to be elaborated in alignment with the national choice of standards ([epic standaardenkeuze](https://github.com/minvws/generiekefuncties-architectuur/issues/876)); the NDH [fhir-ig extension](https://hl7.org/fhir/us/ndh/StructureDefinition-base-ext-fhir-ig.html) is a candidate mechanism.

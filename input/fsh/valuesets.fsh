@@ -45,10 +45,9 @@ Description: "The data exchange capabilities supported: HL7 endpoint-payload-typ
 
 ValueSet: NlGfAffiliationTypeVS
 Id: nl-gf-affiliation-type-vs
-Title: "NL GF Authorization Type ValueSet"
-Description: "Authorization types supported by NL Generic Functions."
+Title: "NL GF Affiliation Type ValueSet"
+Description: "Types of relationships between organizations, for example care providers that collaborate in a region."
 * ^status = #active
-* include codes from system NlGfAuthorizationTypeCS
 * include codes from system http://hl7.org/fhir/organization-role
 
 ValueSet: NlGfPurposeOfUseVS

@@ -118,7 +118,7 @@ Each registered Patient SHALL contain:
 - the NVI pseudonym in `identifier` with system `http://generiekefuncties.nl/nvi/identifier`;
 - the custodian-assigned Patient identifier, with the custodian as its `Identifier.assigner`;
 - the custodian's ID in `managingOrganization.identifier`;
-- the registering OAuth `client_id` represented as a URI in `meta.source`, using the form `urn:generiekefuncties:nvi:client-id:{client_id}`.
+- the registering OAuth `client_id` represented as a URI in `meta.source`, using the form `urn:generiekefuncties:nvi:client-id:{client_id}`. In [GF Authentication](./authentication.html#client-id-metadata-document), the `client_id` is the URL of the client's Client ID Metadata Document, for example `urn:generiekefuncties:nvi:client-id:https://zorgsoftware-midden.example/oauth/client`.
 
 The custodian-assigned identifier SHALL be accepted as the `patient` search value at the custodian's FHIR Endpoint.
 
@@ -197,7 +197,7 @@ The Localization Search Client searches for custodians that hold relevant data f
 
 The filters use standard chained or reverse-chained parameters. `Organization.endpoint` can only refer to an `Endpoint`, so the Endpoint chain needs no type qualifier. The NVI SHALL also accept the equivalent type-qualified form `organization.endpoint:Endpoint.payload-type`. The NVI SHALL resolve the `managingOrganization` URA against its Care Service Directory replica when evaluating these filters. Implementations SHALL support `organization:identifier` for the profile's identifier-only reference, including when the underlying FHIR server does not support that standard modifier natively.
 
-Search parameters are combined with AND; comma-separated values within a parameter are combined with OR. The data user is identified from the access token's `authorization_details` object, never from search parameters.
+Search parameters are combined with AND; comma-separated values within a parameter are combined with OR. The data user is identified from the access token (the care provider in `sub`, and the practitioner in `authorization_details`), never from search parameters (see [Authentication and Authorization](#authentication-and-authorization)).
 
 Example: a patient held by any of custodian ids `123`, `456`, `789`, or `012`, where the care provider is type `8610`, has an Endpoint supporting `medicationRequest`, and provides cardiology services:
 ```
@@ -277,7 +277,7 @@ HEAD [fhir-base-url]/[fhir-resourcetype]?patient.identifier=[custodian-assigned 
 
 For a resource type of `Patient`, use `HEAD [fhir-base-url]/Patient?identifier=[custodian-assigned identifier]` instead of `patient.identifier`.
 
-The request carries an access token whose `authorization_details` identifies the care provider and practitioner acting as the data user. The NVI is the acting party (the OAuth client). See [Security](#security).
+The request identifies the care provider and practitioner acting as the data user, and the `purpose_of_use` of the search. The NVI is the acting party (the OAuth client). See [Security](#security).
 
 Example:
 
@@ -290,8 +290,8 @@ Authorization: [access token]
 - support `HEAD` requests on the relevant FHIR search interactions for each data category;
 - accept multiple requests for the same patient within one search, one for each resource type of the requested data categories;
 - identify the patient by the custodian-assigned identifier alone, without the BSN or NVI pseudonym;
-- accept an access token that identifies the data user and has the NVI as acting party;
-- evaluate the request using the data user's authorization policy, including consent or access restrictions;
+- accept an access token that identifies the data user and the `purpose_of_use` of the search, and has the NVI as acting party;
+- evaluate the request using the data user's authorization policy, including consent or access restrictions for that `purpose_of_use`;
 - respond with `200 OK` for allow or `204 No Content` for deny;
 - respond within 1 second.
 
@@ -305,7 +305,7 @@ An allow decision does not replace authorization of the actual data request. The
 
 The registration key is the combination of the custodian's ID (`managingOrganization.identifier`), the custodian-assigned identifier (`system|value`) and the registering client (`meta.source`). After unblinding, the NVI also treats the combination of custodian ID, NVI pseudonym and registering client as unique.
 
-A custodian MAY use more than one Localization Registration Client, for example an EHR and a PACS, or an old and a new system during a migration. Each client then maintains only its own registrations, so one client never deletes a registration that another client made. A custodian with one client needs nothing extra. The registering client is never returned to data users and does not affect search results.
+A custodian MAY use more than one Localization Registration Client, for example an EHR and a PACS, or an old and a new system during a migration. Each client then maintains only its own registrations, so one client never deletes a registration that another client made. A service provider that registers from more than one system publishes a Client ID Metadata Document for each system, so that each system has its own `client_id` ([GF Authentication](./authentication.html#client-id-metadata-document)). A custodian with one client needs nothing extra. The registering client is never returned to data users and does not affect search results.
 
 **Register.** The Localization Registration Client SHALL register a patient ([GF-LOC-1](#gf-loc-1-register-patient)) when both conditions hold:
 - the custodian holds data for the patient in a data category it exposes;
@@ -364,7 +364,7 @@ The NVI SHOULD return an `OperationOutcome` that describes the error for every `
 |---|---|---|
 | `400 Bad Request` | The request is malformed, for example a search without `identifier` or with an unsupported parameter. | Correct the request. Do not retry unchanged. |
 | `401 Unauthorized` | The access token is missing, expired, or invalid. | Obtain a new token and retry. |
-| `403 Forbidden` | The client is not authorized for this request, for example to maintain another client's registrations. | Do not retry. |
+| `403 Forbidden` | The client is not authorized for this request, for example to register a patient for another custodian or to maintain another client's registrations. | Do not retry. |
 | `422 Unprocessable Entity` | The Patient does not conform to the profile, or the NVI cannot decrypt or unblind the NVI pseudonym. | Correct the registration or obtain a new pseudonym. |
 | `5xx` | The NVI cannot process the request. | Retry later. A retry of [GF-LOC-1](#gf-loc-1-register-patient) is safe because of the conditional create. |
 
@@ -402,18 +402,31 @@ FHIR R4 defines these standard search parameters and chained paths. The NVI SHAL
 | Transaction | OAuth client | Access token identifies | Never sent |
 |---|---|---|---|
 | PRS evaluation | Localization Registration Client or Localization Search Client | See [GF Pseudonymization](./pseudonymisation.html#security) | The BSN or the derived pseudonym, to the PRS |
-| [GF-LOC-1](#gf-loc-1-register-patient) to [GF-LOC-3](#gf-loc-3-retrieve-registrations) | Localization Registration Client | The registering client (`client_id`, stored in `meta.source`) | The BSN, to the NVI |
-| [GF-LOC-4](#gf-loc-4-search-localization) | Localization Search Client | The data user: care provider and practitioner, in `authorization_details` | The BSN, to the NVI; the custodian-assigned identifier and `meta.source`, to the data user |
-| [GF-LOC-5](#gf-loc-5-authorization-decision) | NVI (acting party) | The data user: care provider and practitioner, in `authorization_details` | The BSN, the NVI pseudonym, and the broader search context, to the custodian |
+| [GF-LOC-1](#gf-loc-1-register-patient) to [GF-LOC-3](#gf-loc-3-retrieve-registrations) | Localization Registration Client | The custodian (`sub`), the `purpose_of_use`, and the registering client (`client_id`, stored in `meta.source`) | The BSN, to the NVI |
+| [GF-LOC-4](#gf-loc-4-search-localization) | Localization Search Client | The data user: care provider (`sub`) and practitioner (`authorization_details`), and the `purpose_of_use` | The BSN, to the NVI; the custodian-assigned identifier and `meta.source`, to the data user |
+| [GF-LOC-5](#gf-loc-5-authorization-decision) | NVI (acting party) | The data user: care provider and practitioner, and the `purpose_of_use` of the search | The BSN, the NVI pseudonym, and the broader search context, to the custodian |
 
 #### Authentication and Authorization
 
 See [GF Pseudonymization](./pseudonymisation.html#security) for PRS authentication requirements.
 
-The Localization Search Client's access token SHALL include care provider and practitioner details in the `authorization_details` object (as required for EU-cross-border exchange by [EHDS Implementing Act 2026/2099, Annex 1](https://eur-lex.europa.eu/eli/reg_impl/2026/2099/oj/eng#anx_1)).
+The Localization Registration Client and the Localization Search Client authenticate to the NVI as specified in [GF Authentication](./authentication.html): over mTLS, with an access token that the client requests with the JWT bearer grant ([GF-AUTN-4](./authentication.html#gf-autn-4-request-access-token)). The assertion contains the mandate of the care provider on whose behalf the client acts (`sub`), and the `purpose_of_use` of the request. The NVI accepts these purposes, each with the matching [mandate code](./authentication.html#mandate-codes) in the mandate:
 
-For an Authorization Decision, the care provider and practitioner details are, again, in the `authorization_details` object, but now the NVI is the acting party (the OAuth client).
-For other authentication, transport-layer and access-token details, see GF Authentication.
+| Transaction | The client acts for | `purpose_of_use` | Mandate code |
+|---|---|---|---|
+| [GF-LOC-1](#gf-loc-1-register-patient) to [GF-LOC-3](#gf-loc-3-retrieve-registrations) | The custodian | `TREAT`, `PATRQT` or `HRESCH` | `TREAT-custodian`, `PATRQT-custodian` or `HRESCH-custodian` |
+| [GF-LOC-4](#gf-loc-4-search-localization) | The data user | `TREAT`, `ETREAT`, `PATRQT` or `HRESCH` | `TREAT-user`, `ETREAT-user`, `PATRQT-user` or `HRESCH-user` |
+
+The mandate code SHALL be for the same purpose as `purpose_of_use`: a mandate for one purpose does not cover another. A client with only `TREAT-user`, for example, cannot search with `ETREAT`. The NVI rejects a token request with another purpose or without the matching code (`invalid_grant`, see [Error handling](./authentication.html#error-handling)).
+
+In addition, the NVI SHALL:
+- for [GF-LOC-1](#gf-loc-1-register-patient), reject a registration whose `managingOrganization.identifier` is not the URA of the care provider in `sub`, with `403`;
+- for [GF-LOC-2](#gf-loc-2-delete-patient) and [GF-LOC-3](#gf-loc-3-retrieve-registrations), only give a client access to registrations that it made (`meta.source` contains its `client_id`) for the care provider in `sub`;
+- for [GF-LOC-4](#gf-loc-4-search-localization), take the data user from the access token and pass it, with the `purpose_of_use` of the search, on to each custodian in [GF-LOC-5](#gf-loc-5-authorization-decision).
+
+For [GF-LOC-4](#gf-loc-4-search-localization), the `authorization_details` in the assertion SHALL also contain the practitioner on whose behalf the data user searches (as required for EU-cross-border exchange by [EHDS Implementing Act 2026/2099, Annex 1](https://eur-lex.europa.eu/eli/reg_impl/2026/2099/oj/eng#anx_1)).
+
+For an Authorization Decision ([GF-LOC-5](#gf-loc-5-authorization-decision)), the NVI is the acting party (the OAuth client), on behalf of the data user. The custodian evaluates the request for the data user's care provider and practitioner, and for the `purpose_of_use` of the search, for example against the patient's consent for that purpose. How the NVI obtains an access token for this is an [open issue](#open-issues): the NVI holds no mandate of the data user.
 
 #### Privacy considerations
 
@@ -478,7 +491,7 @@ sequenceDiagram
 #### Use case: Retrieving registrations by Localization Registration Client
 
 ```
-GET [base]/Patient?_source=urn:generiekefuncties:nvi:client-id:ehr-client-org2
+GET [base]/Patient?_source=urn:generiekefuncties:nvi:client-id:https://zorgsoftware-midden.example/oauth/client
 ```
 
 The NVI returns a `searchset` Bundle of matching Patient resources to the authorized Localization Registration Client for record maintenance ([GF-LOC-3](#gf-loc-3-retrieve-registrations)). This maintenance interaction is separate from data-user search responses, which SHALL NOT include the custodian-assigned identifier.
@@ -486,7 +499,9 @@ The NVI returns a `searchset` Bundle of matching Patient resources to the author
 ### Roadmap for GF Localization
 
 #### Open issues
-- Token profile for the NVI acting on behalf of the data user, aligned with GF Authentication and GF Authorization.
+- Token profile for the NVI acting on behalf of the data user in an Authorization Decision ([GF-LOC-5](#gf-loc-5-authorization-decision)), aligned with GF Authentication and GF Authorization: the NVI holds no mandate of the data user.
+- Profile of [GF Authentication](./authentication.html) for the NVI: how a client finds the authorization server of the NVI, and which values it uses for `locations_organization_id` and `locations` in the assertion. The NVI is not a care provider and has no mandate, so [Verification of the source](./authentication.html#verification-of-the-source) does not apply.
+- The fields in `authorization_details` that identify the practitioner of the data user.
 - Minimum specificity of a search context.
 - A CapabilityStatement for the Custodian Server, specifying `HEAD` support and Authorization Decision responses.
 - Specifying Authorization Decision mechanisms for non-FHIR APIs or data categories (e.g. DICOM).
