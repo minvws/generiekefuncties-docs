@@ -111,14 +111,14 @@ The Localization Registration Client registers that a custodian holds data for a
 
 ```
 POST [base]/Patient
-If-None-Exist: identifier=[custodian-assigned identifier]&_source=urn:generiekefuncties:nvi:client-id:{client_id}
+If-None-Exist: identifier=[custodian-assigned identifier]&_source={client_id}
 ```
 
 Each registered Patient SHALL contain:
 - the NVI pseudonym in `identifier` with system `http://generiekefuncties.nl/nvi/identifier`;
 - the custodian-assigned Patient identifier, with the custodian as its `Identifier.assigner`;
 - the custodian's ID in `managingOrganization.identifier`;
-- the registering OAuth `client_id` represented as a URI in `meta.source`, using the form `urn:generiekefuncties:nvi:client-id:{client_id}`. In [GF Authentication](./authentication.html#client-id-metadata-document), the `client_id` is the URL of the client's Client ID Metadata Document, for example `urn:generiekefuncties:nvi:client-id:https://zorgsoftware-midden.example/oauth/client`.
+- the registering OAuth `client_id` in `meta.source`: as in [GF Authentication](./authentication.html#client-id-metadata-document), this is the URL of the client's Client ID Metadata Document, for example `https://zorgsoftware-midden.example/oauth/client`.
 
 The custodian-assigned identifier SHALL be accepted as the `patient` search value at the custodian's FHIR Endpoint.
 
@@ -173,7 +173,7 @@ The Localization Registration Client retrieves the registrations it made, for re
 **Request.**
 
 ```
-GET [base]/Patient?_source=urn:generiekefuncties:nvi:client-id:{client_id}
+GET [base]/Patient?_source={client_id}
 ```
 
 **Response.** `200 OK` with a `searchset` Bundle of the complete Patient resources registered by this client, including the custodian-assigned identifier. The client SHALL follow every `next` link until there is none.
@@ -291,7 +291,7 @@ Authorization: [access token]
 - accept multiple requests for the same patient within one search, one for each resource type of the requested data categories;
 - identify the patient by the custodian-assigned identifier alone, without the BSN or NVI pseudonym;
 - accept an access token that identifies the data user and the `purpose_of_use` of the search, and has the NVI as acting party;
-- evaluate the request using the data user's authorization policy, including consent or access restrictions for that `purpose_of_use`;
+- evaluate the request using the data user's authorization policy, including consent or access restrictions for that `purpose_of_use` (see [GF Consent](./consent.html#evaluating-a-consent));
 - respond with `200 OK` for allow or `204 No Content` for deny;
 - respond within 1 second.
 
@@ -339,7 +339,7 @@ sequenceDiagram
     participant prs as Pseudonym Registration Service
     participant nvi as NVI
 
-    client->>nvi: GF-LOC-3: GET /Patient?_source=[client URI]
+    client->>nvi: GF-LOC-3: GET /Patient?_source=[client_id]
     nvi-->>client: searchset Bundle (follow next links)
     client->>client: Build list N (id, registration key)
     client->>records: Select patients that meet both registration conditions
@@ -379,7 +379,7 @@ An unreachable custodian is not an NVI failure. The NVI treats it as deny, does 
 The [NL GF Data Localization Patient profile](./StructureDefinition-nl-gf-localization-patient.html) uses one Patient resource per patient, custodian and registering client:
 - `Patient.identifier` contains the NVI pseudonym and a custodian-assigned patient identifier;
 - `Patient.managingOrganization` identifies the custodian by URA (OID 2.16.528.1.1007.3.3);
-- `Patient.meta.source` identifies the registering OAuth client.
+- `Patient.meta.source` identifies the registering OAuth client by its `client_id`: the URL of its Client ID Metadata Document.
 
 The custodian-assigned identifier SHALL be unique within the custodian's identifier namespace and accepted by its FHIR Endpoint as the patient search value. It SHALL NOT be the BSN and SHALL NOT be derivable from the BSN. The NVI stores it to request Authorization Decisions from that custodian. It SHALL NOT return it in data-user search responses, but MAY return it to the authorized Localization Registration Client for record maintenance. The combination of the NVI pseudonym, the custodian URA and the OAuth client id SHALL be unique.
 
@@ -491,7 +491,7 @@ sequenceDiagram
 #### Use case: Retrieving registrations by Localization Registration Client
 
 ```
-GET [base]/Patient?_source=urn:generiekefuncties:nvi:client-id:https://zorgsoftware-midden.example/oauth/client
+GET [base]/Patient?_source=https://zorgsoftware-midden.example/oauth/client
 ```
 
 The NVI returns a `searchset` Bundle of matching Patient resources to the authorized Localization Registration Client for record maintenance ([GF-LOC-3](#gf-loc-3-retrieve-registrations)). This maintenance interaction is separate from data-user search responses, which SHALL NOT include the custodian-assigned identifier.
@@ -505,3 +505,4 @@ The NVI returns a `searchset` Bundle of matching Patient resources to the author
 - Minimum specificity of a search context.
 - A CapabilityStatement for the Custodian Server, specifying `HEAD` support and Authorization Decision responses.
 - Specifying Authorization Decision mechanisms for non-FHIR APIs or data categories (e.g. DICOM).
+- Availability: a data user stores the result of its last search for a patient, so that it can use that result when the NVI cannot be reached, as a custodian does with a Consent in GF Consent ([GF-CNS-ADR-11](./consent-adrs.html#gf-cns-adr-11-wat-als-het-register-niet-bereikbaar-is)). To be specified: how long a stored result may be used. The custodians still authorize every data request.

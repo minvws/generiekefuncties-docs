@@ -52,17 +52,9 @@ pages:
   index.md:
     title: Home
 
-  csd.md:
-    title: Care Service Directory
 
-  csd-handbook.md:
-    title: Handboek Adressering voor zorgaanbieders
 
-  lrza-managed-elements.md:
-    title: LRZa-managed elements
 
-  signing.md:
-    title: Resource signing
 
   identification.md:
     title: Identification
@@ -73,20 +65,23 @@ pages:
   identification-su.md:
     title: Identificatie voor Secundair Gebruik
 
-  deidentification.md:
-    title: De-identification for secondary use
+  pseudonymisation.md:
+    title: Pseudonymisation
 
-  bulk-export.md:
-    title: Bulk Export
+  # deidentification.md:
+  #   title: De-identification for secondary use
+
+  # bulk-export.md:
+  #   title: Bulk Export
 
   authentication.md:
     title: Authentication (V&O)
 
-  authentication-mandate.md:
-    title: "Authentication: obtaining a mandate"
-
   authentication-bgz-eoverdracht.md:
     title: Authentication for BgZ and eOverdracht
+
+  signing.md:
+    title: Resource signing
 
   authenticatie-en-autorisatie-eOverdracht-BgZ-vMT-DICIO-20260818.md:
     title: Harmonisatie van authenticatie en autorisatie voor BgZ en eOverdracht
@@ -96,14 +91,32 @@ pages:
   authorization.md:
     title: Authorization
 
+  authentication-mandate.md:
+    title: "Authentication: obtaining a mandate"
+
   authorization-su.md:
     title: Authorization for secondary use
+
+  csd-handbook.md:
+    title: Handboek Adressering voor zorgaanbieders
+
+  csd.md:
+    title: Care Service Directory
+
+  lrza-managed-elements.md:
+    title: LRZa-managed elements
+
 
   localization.md:
     title: Data Localization
 
-  pseudonymisation.md:
-    title: Pseudonymisation
+  consent.md:
+    title: Consent (Zeggenschap)
+
+  consent-adrs.md:
+    title: "GF Zeggenschap: ontwerpbeslissingen"
+
+
 
   release-notes.md:
     title: Release Notes
@@ -147,11 +160,12 @@ menu:
 
   Authentication:
     Authentication: authentication.html
-    Service provider mandate: authentication-mandate.html
     BgZ-eOverdracht: authentication-bgz-eoverdracht.html
+    Resource signing: signing.html
 
-  Authorization: authorization.html
-    # Authorization: authorization.html
+  Authorization:
+    Authorization: authorization.html
+    Service provider mandate: authentication-mandate.html
     # Secondary use: authorization-su.html
 
   Addressing:
@@ -161,7 +175,7 @@ menu:
 
   Localization: localization.html
 
-  # Consent: consent.html
+  Consent: consent.html
 
   # Logging: logging.html
 

@@ -130,7 +130,7 @@ Adressering kent vier hoofdbegrippen: de organisatie, de locatie, de zorgdienst 
 | Endpoint (digitaal adres) | Endpoint | Het adres (URL) waarop een systeem berichten ontvangt of waar gegevens kunnen worden opgevraagd. | Registreren: de IT-dienstverlener die het systeem beheert. Koppelen aan organisatie en zorgdiensten: de zorgaanbieder. |
 {: .grid}
 
-Daarnaast kent het datamodel samenwerkingsverbanden tussen organisaties (OrganizationAffiliation), bijvoorbeeld met wie u in de regio samenwerkt. Deze kunt u in de pilot buiten beschouwing laten. Een samenwerkingsverband geeft geen rechten. Het machtigen van uw IT-dienstverleners staat hier los van (zie [stap 1](#stap-1-machtig-uw-it-dienstverleners-voor-hun-rol)).
+Daarnaast kent het datamodel samenwerkingsverbanden tussen organisaties (OrganizationAffiliation), bijvoorbeeld met wie u in de regio samenwerkt. Deze kunt u in de pilot buiten beschouwing laten. Een samenwerkingsverband geeft geen rechten. Het machtigen van uw IT-dienstverleners staat hier los van (zie [stap 1](#stap-1-machtig-uw-it-dienstverleners-voor-hun-rol)). Ook het digitaal ondertekenen van wijzigingen in het LRZa (zie [Resource signing](signing.html)) valt buiten de pilot.
 
 ```mermaid
 flowchart LR
@@ -346,6 +346,8 @@ Afhankelijk van uw situatie registreert u ook:
 - **organisatieonderdelen**, bijvoorbeeld een business unit om zorgdiensten te clusteren;
 - **sub-locaties**, bijvoorbeeld een afdeling of kamer binnen een vestiging, of een locatie die niet als KvK-vestiging is ingeschreven. Ook openingstijden van locaties kunt u toevoegen;
 - **samenwerkingsverbanden** met andere zorgaanbieders. Deze zijn in de pilot nog niet nodig.
+
+Het digitaal ondertekenen van wijzigingen (zie [Resource signing](signing.html)) is optioneel en valt, net als samenwerkingsverbanden, buiten de pilot.
 
 #### Stap 5: Controleer en onderhoud uw adresgegevens
 

@@ -76,6 +76,7 @@
     .chip button { min-height: 24px; padding: 0; border: 0; background: transparent; color: inherit; font-weight: 700; }
     .hint { margin: 8px 0 0; }
     .question + .question { margin-top: 28px; }
+    .question.sub { margin-left: 24px; padding-left: 16px; border-left: 3px solid var(--line); }
     .question > p { margin: 0; }
     .question > .hint { margin-top: 4px; }
     .question .choices { margin: 12px 0 0; }
@@ -111,7 +112,7 @@
   </style>
 </head>
 <body>
-  <div class="topbar"><div class="wrap">Burgerinterface voor GF Zeggenschap · Prototype: geen echte dienst  · variant Gelaagdheid C + Opslag Centraal + Toestemming na algemene beperking · labels zoals <code>TREAT</code> zijn het <i>purpose of use</i> (HL7 v3 ActReason) waarvoor een keuze geldt</div></div>
+  <div class="topbar"><div class="wrap">Burgerinterface voor GF Zeggenschap · Prototype: geen echte dienst  · variant Gelaagdheid C + Opslag Centraal + Toestemming na algemene beperking · labels zoals <code>TREAT</code> zijn het <i>purpose of use</i> (HL7 v3 ActReason) waarvoor een keuze geldt; <code>Specimen</code>, <code>Immunization</code> en <code>MolecularSequence</code> geven de soort gegevens aan</div></div>
   <header>
     <div class="wrap header-inner">
       <h1 class="brand">Uw keuzes over uw gezondheidsgegevens</h1>
@@ -160,7 +161,18 @@
         </section>
 
         <section class="card" aria-labelledby="research-heading">
-        <h2 id="research-heading">Gegevens delen voor onderzoek en kwaliteit</h2>
+        <h2 id="research-heading">Gegevens delen voor kwaliteit en onderzoek</h2>
+        <div class="question">
+          <p id="quality-question">Mogen kwaliteitsregistraties uw gezondheidsgegevens gebruiken om de zorg te verbeteren? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HQUALIMP" title="Purpose of use: health quality improvement" target="_blank" rel="noopener">HQUALIMP</a></span></p>
+          <p class="hint" id="quality-note">Een kwaliteitsregistratie houdt bij hoe een behandeling afloopt bij veel patiënten. Bijvoorbeeld: hoe vaak een nieuwe heup opnieuw moet worden geopereerd. Zo zien ziekenhuizen wat goed gaat en wat beter kan, en leren ze van elkaar. Daardoor wordt de zorg beter en veiliger, ook voor u. Uw zorgaanbieder geeft daarvoor gegevens door, zonder uw naam. Vanaf 1 januari 2027 kunt u daar bezwaar tegen maken (Wkkgz). Kiest u ‘Nee’, dan geeft uw zorgaanbieder uw gegevens niet door.</p>
+          <fieldset aria-describedby="quality-question quality-note" data-purpose-of-use="HQUALIMP">
+            <legend class="sr-only">Gebruik van gezondheidsgegevens in kwaliteitsregistraties</legend>
+            <div class="choices">
+              <label class="option"><input type="radio" name="quality" value="yes" checked="checked" />Ja</label>
+              <label class="option"><input type="radio" name="quality" value="no" />Nee</label>
+            </div>
+          </fieldset>
+        </div>
         <div class="question">
           <p id="research-question">Mogen onderzoekers uw gezondheidsgegevens gebruiken voor onderzoek? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HRESCH" title="Purpose of use: healthcare research" target="_blank" rel="noopener">HRESCH</a></span></p>
           <p class="hint" id="research-note">Gezondheidsgegevens zijn bijvoorbeeld gegevens over medicatie, ziekten en uitslagen. Onderzoekers zien uw naam en adres niet. Een ‘Ja’ is geen toestemming voor een specifiek onderzoek. Vaak moet een bevoegde instantie of onafhankelijke commissie het onderzoek eerst goedkeuren.</p>
@@ -171,26 +183,38 @@
               <label class="option"><input type="radio" name="research" value="no" />Nee</label>
             </div>
           </fieldset>
+          <p class="hint" id="research-no-note" role="status" hidden="hidden">Met ‘Nee’ gebruiken onderzoekers ook uw lichaamsmateriaal, vaccinatiegegevens en DNA-gegevens niet.</p>
         </div>
-        <div class="question">
-          <p id="specimen-question">Mogen onderzoekers uw lichaamsmateriaal gebruiken voor onderzoek of betere zorg? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HRESCH" title="Purpose of use: healthcare research" target="_blank" rel="noopener">HRESCH</a><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HQUALIMP" title="Purpose of use: health quality improvement" target="_blank" rel="noopener">HQUALIMP</a></span></p>
+        <div class="question sub research-sub" id="specimen-block">
+          <p id="specimen-question">Mogen onderzoekers ook uw lichaamsmateriaal gebruiken voor onderzoek? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HRESCH" title="Purpose of use: healthcare research" target="_blank" rel="noopener">HRESCH</a><a href="https://hl7.org/fhir/R4/specimen.html" title="Consent.provision.class: Specimen (lichaamsmateriaal)" target="_blank" rel="noopener">Specimen</a></span></p>
           <p class="hint" id="specimen-note">Lichaamsmateriaal is bijvoorbeeld bloed of een stukje weefsel dat overblijft na een onderzoek of behandeling. Deze keuze gaat niet over het afnemen van nieuw materiaal. Ook hier is vaak eerst goedkeuring van het onderzoek nodig.</p>
-          <fieldset aria-describedby="specimen-question specimen-note" data-purpose-of-use="HRESCH HQUALIMP">
-            <legend class="sr-only">Gebruik van lichaamsmateriaal voor onderzoek of betere zorg</legend>
+          <fieldset aria-describedby="specimen-question specimen-note" data-purpose-of-use="HRESCH" data-class="Specimen">
+            <legend class="sr-only">Gebruik van lichaamsmateriaal voor onderzoek</legend>
             <div class="choices">
               <label class="option"><input type="radio" name="specimen" value="yes" checked="checked" />Ja</label>
               <label class="option"><input type="radio" name="specimen" value="no" />Nee</label>
             </div>
           </fieldset>
         </div>
-        <div class="question">
-          <p id="quality-question">Mogen kwaliteitsregistraties uw gezondheidsgegevens gebruiken om de zorg te verbeteren? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HQUALIMP" title="Purpose of use: health quality improvement" target="_blank" rel="noopener">HQUALIMP</a></span></p>
-          <p class="hint" id="quality-note">Kwaliteitsregistraties meten en verbeteren de zorg voor een groep patiënten, bijvoorbeeld na een operatie. Soms verplicht de wet (Wkkgz) zorgaanbieders om gegevens aan te leveren. Uw ‘Nee’ geldt alleen als de wet u een keuze geeft.</p>
-          <fieldset aria-describedby="quality-question quality-note" data-purpose-of-use="HQUALIMP">
-            <legend class="sr-only">Gebruik van gezondheidsgegevens in kwaliteitsregistraties</legend>
+        <div class="question sub research-sub" id="vaccination-block">
+          <p id="vaccination-question">Mogen onderzoekers ook uw vaccinatiegegevens gebruiken voor onderzoek? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HRESCH" title="Purpose of use: healthcare research" target="_blank" rel="noopener">HRESCH</a><a href="https://hl7.org/fhir/R4/immunization.html" title="Consent.provision.class: Immunization (vaccinaties)" target="_blank" rel="noopener">Immunization</a></span></p>
+          <p class="hint" id="vaccination-note">Vaccinatiegegevens laten zien welke vaccinaties u kreeg en wanneer. Onderzoek ermee laat bijvoorbeeld zien hoe goed en hoe veilig vaccins werken. Uw vaccinatiegegevens in uw dossier blijven hetzelfde.</p>
+          <fieldset aria-describedby="vaccination-question vaccination-note" data-purpose-of-use="HRESCH" data-class="Immunization">
+            <legend class="sr-only">Gebruik van vaccinatiegegevens voor onderzoek</legend>
             <div class="choices">
-              <label class="option"><input type="radio" name="quality" value="yes" checked="checked" />Ja</label>
-              <label class="option"><input type="radio" name="quality" value="no" />Nee</label>
+              <label class="option"><input type="radio" name="vaccination" value="yes" checked="checked" />Ja</label>
+              <label class="option"><input type="radio" name="vaccination" value="no" />Nee</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="question sub research-sub" id="genetic-block">
+          <p id="genetic-question">Mogen onderzoekers ook uw DNA-gegevens gebruiken voor onderzoek? <span class="pou"><a href="https://terminology.hl7.org/CodeSystem-v3-ActReason.html#v3-ActReason-HRESCH" title="Purpose of use: healthcare research" target="_blank" rel="noopener">HRESCH</a><a href="https://hl7.org/fhir/R4/molecularsequence.html" title="Consent.provision.class: MolecularSequence (DNA-gegevens)" target="_blank" rel="noopener">MolecularSequence</a></span></p>
+          <p class="hint" id="genetic-note">Het gaat om de gegevens uit DNA-onderzoek: de volgorde van uw DNA. Die zeggen veel over u, en soms ook over uw familie. Daarom gebruiken onderzoekers ze alleen als u ‘Ja’ kiest. De uitslag van een DNA-test hoort bij uw gewone gezondheidsgegevens.</p>
+          <fieldset aria-describedby="genetic-question genetic-note" data-purpose-of-use="HRESCH" data-class="MolecularSequence">
+            <legend class="sr-only">Gebruik van DNA-gegevens voor onderzoek</legend>
+            <div class="choices">
+              <label class="option"><input type="radio" name="genetic" value="yes" />Ja</label>
+              <label class="option"><input type="radio" name="genetic" value="no" checked="checked" />Nee</label>
             </div>
           </fieldset>
         </div>
@@ -418,21 +442,27 @@
           : selectedCareProviders.length
             ? `Alleen zorgverleners van deze zorginstellingen mogen uw gezondheidsgegevens bekijken bij andere instellingen: ${selectedCareProviders.join(", ")}.`
             : `Uw zorgverleners mogen geen gezondheidsgegevens bekijken bij andere instellingen.`;
-        const researchText = form.querySelector('input[name="research"]:checked').value === "yes"
+        const researchAllowed = form.querySelector('input[name="research"]:checked').value === "yes";
+        const researchText = researchAllowed
           ? "Uw gezondheidsgegevens mogen voor onderzoek worden gebruikt."
-          : "U staat via deze keuze het gebruik van uw gezondheidsgegevens voor onderzoek niet toe.";
-        const specimenText = form.querySelector('input[name="specimen"]:checked').value === "yes"
-          ? "Uw lichaamsmateriaal mag voor onderzoek of betere zorg worden gebruikt."
-          : "U staat via deze keuze het gebruik van uw lichaamsmateriaal voor onderzoek of betere zorg niet toe.";
+          : "U staat via deze keuze het gebruik van uw gezondheidsgegevens, lichaamsmateriaal, vaccinatiegegevens en DNA-gegevens voor onderzoek niet toe.";
+        const subText = (name, what, verb) => !researchAllowed
+          ? null
+          : form.querySelector(`input[name="${name}"]:checked`).value === "yes"
+            ? `Uw ${what} ${verb} ook voor onderzoek worden gebruikt.`
+            : `U staat via deze keuze het gebruik van uw ${what} voor onderzoek niet toe.`;
+        const specimenText = subText("specimen", "lichaamsmateriaal", "mag");
+        const vaccinationText = subText("vaccination", "vaccinatiegegevens", "mogen");
+        const geneticText = subText("genetic", "DNA-gegevens", "mogen");
         const qualityText = form.querySelector('input[name="quality"]:checked').value === "yes"
           ? "Uw gezondheidsgegevens mogen in kwaliteitsregistraties worden gebruikt."
-          : "U staat via deze keuze het gebruik van uw gezondheidsgegevens in kwaliteitsregistraties niet toe.";
+          : "U maakt bezwaar tegen het gebruik van uw gezondheidsgegevens in kwaliteitsregistraties.";
         const findingsText = form.querySelector('input[name="findings"]:checked').value === "yes"
           ? "U wilt het weten als onderzoek een aandoening vindt die te behandelen is."
           : "Als onderzoek een aandoening vindt die te behandelen is, wilt u dit niet horen.";
         const summary = document.querySelector("#answer-summary");
         summary.replaceChildren();
-        [careText, researchText, specimenText, qualityText, findingsText].forEach(text => {
+        [careText, qualityText, researchText, specimenText, vaccinationText, geneticText, findingsText].filter(Boolean).forEach(text => {
           const item = document.createElement("li");
           item.textContent = text;
           summary.append(item);
@@ -446,7 +476,7 @@
       const isDomestic = country.code === "NLD";
       const category = careCategory.value;
       const number = !isDomestic && country.pattern.test(rawQuery) ? rawQuery.toLocaleUpperCase("nl") : "";
-      const showResults = query.length > 0 || (isDomestic && category !== "all");
+      const showResults = query.length > 0;
       careProviders.hidden = !showResults;
       careSearch.setAttribute("aria-expanded", String(showResults));
       careCategory.setAttribute("aria-expanded", String(showResults));
@@ -489,9 +519,14 @@
       label.append(checkbox, details);
       careProviders.insertBefore(label, document.querySelector("#care-no-matches"));
       renderSelectedProviders();
-      filterCareProviders();
-      checkbox.focus();
+      clearCareSearch();
     });
+
+    function clearCareSearch() {
+      careSearch.value = "";
+      filterCareProviders();
+      careSearch.focus();
+    }
 
     careSearch.addEventListener("keydown", event => {
       if (event.key === "Enter" && !addCareNumber.hidden) {
@@ -501,8 +536,18 @@
     });
 
     careProviders.addEventListener("change", event => {
-      if (event.target.matches('input[type="checkbox"]')) renderSelectedProviders();
+      if (!event.target.matches('input[type="checkbox"]')) return;
+      renderSelectedProviders();
+      if (event.target.checked) clearCareSearch();
     });
+
+    const researchRadios = Array.from(form.querySelectorAll('input[name="research"]'));
+    function updateResearchChoice() {
+      const researchAllowed = form.querySelector('input[name="research"]:checked').value === "yes";
+      document.querySelectorAll(".research-sub").forEach(block => { block.hidden = !researchAllowed; });
+      document.querySelector("#research-no-note").hidden = researchAllowed;
+    }
+    researchRadios.forEach(radio => radio.addEventListener("change", updateResearchChoice));
 
     document.querySelector("#save-button").addEventListener("click", () => {
       updateAnswerSummary();
@@ -521,6 +566,7 @@
     });
 
     updateCareChoice();
+    updateResearchChoice();
     renderSelectedProviders();
   </script>
 </body>

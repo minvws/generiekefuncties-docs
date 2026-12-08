@@ -14,4 +14,4 @@ Description: "Example localization Patient record for one custodian, containing 
 * identifier[custodian].assigner.identifier.type.coding.code = #custodian
 * managingOrganization.identifier.system = "http://fhir.nl/fhir/NamingSystem/ura"
 * managingOrganization.identifier.value = "22222222"
-* meta.source = "urn:generiekefuncties:nvi:client-id:https://zorgsoftware-midden.example/oauth/client"
+* meta.source = "https://zorgsoftware-midden.example/oauth/client"

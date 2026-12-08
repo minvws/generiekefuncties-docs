@@ -308,7 +308,7 @@ A `Provenance` resource records the origin and (optionally) a digital signature 
 | signature.type | 1..* | The signature purpose, from [`urn:iso-astm:E1762-95:2013`](https://hl7.org/fhir/R4/valueset-signature-type.html) (e.g. `1.2.840.10065.1.12.1.1` "Author's Signature"). |
 | signature.when | 1..1 | The instant the signature was created. |
 | signature.who → Organization | 1..1 | The signer: the mandated Data Source (PKIoverheid), or the care provider when it signs a mutation itself (PKIoverheid, or provisionally UZI). |
-| signature.targetFormat | 0..1 | The mime type of the signed content: `application/fhir+json;canonicalization=http://hl7.org/fhir/canonicalization/json#static`. |
+| signature.targetFormat | 0..1 | The mime type of the signed content: `application/fhir+json`. The canonicalization (`http://hl7.org/fhir/canonicalization/json#static`) is in the `canon` header of the JWS (see [Resource signing](signing.html)). |
 | signature.sigFormat | 0..1 | The mime type of the signature itself: `application/jose` (a detached JWS). |
 | signature.data | 0..1 | The base64-encoded detached JWS signature. SHALL be present in a signed Provenance. |
 

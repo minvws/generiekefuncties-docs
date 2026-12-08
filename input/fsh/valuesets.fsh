@@ -59,7 +59,41 @@ Description: "The purposes of use supported by GF Authentication: the allowed va
 * $v3-ActReason#ETREAT "Emergency Treatment"
 * $v3-ActReason#PATRQT "patient requested"
 * $v3-ActReason#HRESCH "healthcare research"
+* $v3-ActReason#HQUALIMP "health quality improvement"
 * $v3-ActReason#HSYSADMIN "health system administration"
+
+ValueSet: NlGfConsentPolicyRuleVS
+Id: nl-gf-consent-policy-rule-vs
+Title: "NL GF Consent Policy Rule ValueSet"
+Description: "The base policy of a GF Consent: opt-out (use is allowed unless an exception denies it) or opt-in (use is not allowed unless an exception permits it). A consent for primary use has either policy; a consent for secondary use always has opt-out."
+* ^status = #active
+* $v3-ActCode#OPTOUT
+* $v3-ActCode#OPTIN
+
+ValueSet: NlGfSecondaryUseConsentPurposeVS
+Id: nl-gf-secondary-use-consent-purpose-vs
+Title: "NL GF Secondary Use Consent Purposes ValueSet"
+Description: "The HL7 v3 ActReason purposes of use that a GF Consent for secondary use covers."
+* ^status = #active
+* $v3-ActReason#HRESCH "healthcare research"
+* $v3-ActReason#HQUALIMP "health quality improvement"
+
+ValueSet: NlGfSecondaryUsePurposeVS
+Id: nl-gf-secondary-use-purpose-vs
+Title: "NL GF Secondary Use Objections ValueSet"
+Description: "The purposes to which a citizen can object in a GF Consent for secondary use: the sub-purposes of the NL GF Secondary Use Purpose CodeSystem, and `HRESCH` for an objection to research with one kind of data only (body material, vaccination data or genetic data)."
+* ^status = #active
+* include codes from system NlGfSecondaryUsePurposeCS
+* $v3-ActReason#HRESCH "healthcare research"
+
+ValueSet: NlGfSecondaryUseDataClassVS
+Id: nl-gf-secondary-use-data-class-vs
+Title: "NL GF Secondary Use Data Classes ValueSet"
+Description: "The FHIR resource types for which a citizen can object to research in a GF Consent for secondary use: body material (`Specimen`), vaccination data (`Immunization`) and raw genetic data (`MolecularSequence`)."
+* ^status = #active
+* $resource-types#Specimen "Specimen"
+* $resource-types#Immunization "Immunization"
+* $resource-types#MolecularSequence "MolecularSequence"
 
 ValueSet: NlGfServiceTypeVS
 Id: nl-gf-service-types-vs

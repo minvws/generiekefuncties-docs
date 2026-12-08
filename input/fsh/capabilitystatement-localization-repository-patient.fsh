@@ -23,7 +23,7 @@ Usage: #definition
     * interaction[+]
       * insert Expectation(SHALL)
       * code = #create
-      * documentation = """SHALL support conditional create with `If-None-Exist: identifier=[custodian-assigned identifier]&_source=[client URI]`, so a registering client cannot create duplicate registrations."""
+      * documentation = """SHALL support conditional create with `If-None-Exist: identifier=[custodian-assigned identifier]&_source=[client_id]`, so a registering client cannot create duplicate registrations."""
     * interaction[+]
       * insert Expectation(SHALL)
       * code = #delete
@@ -48,4 +48,4 @@ Usage: #definition
       * name = "_source"
       * definition = "http://hl7.org/fhir/SearchParameter/Resource-source"
       * type = #uri
-      * documentation = "Search by the registering OAuth client URI in meta.source for record maintenance."
+      * documentation = "Search by the `client_id` of the registering OAuth client (the URL of its Client ID Metadata Document) in meta.source, for record maintenance."
