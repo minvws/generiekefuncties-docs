@@ -1,7 +1,7 @@
 GF Consent (Generieke Functie Zeggenschap) lets citizens record, in one place, their choices about the use of their health data: whether care providers at other institutions may access it for their care, and whether it may be used for quality improvement and research. The choices are stored centrally in the Consent Register (zeggenschapsregister), which knows a citizen only by a pseudo-BSN. Custodians retrieve the choices of a patient before they make data available.
 {: .ig-lead}
 
-> **Note:** This page is a draft, based on the [prototype of the citizen interface](./GFZeggenschap-burgerinterface-optieC-TnB-Centraal.html) (in Dutch, not a real service). The functional requirements, assumptions and design decisions are in [GF Zeggenschap: ontwerpbeslissingen](./consent-adrs.html) (in Dutch). The data model follows the EHDS Advance Directive Consent and IHE Privacy Consent on FHIR where possible (see [Alignment with other specifications](#alignment-with-other-specifications)).
+> **Note:** This page is a draft, based on a prototype of the citizen interface (in Dutch, not a real service). Screenshots of it are shown with the examples. The functional requirements, assumptions and design decisions are in [GF Zeggenschap: ontwerpbeslissingen](./consent-adrs.html) (in Dutch). The data model follows the EHDS Advance Directive Consent and IHE Privacy Consent on FHIR where possible (see [Alignment with other specifications](#alignment-with-other-specifications)).
 
 ### Scope
 
@@ -228,6 +228,14 @@ Examples:
 - ['Ja', except two care providers](./Consent-nl-gf-consent-primary-use-optout-exceptions-example.html), one of which is a German hospital;
 - ['Nee', except two care providers](./Consent-nl-gf-consent-primary-use-optin-example.html).
 
+The answers of these examples in the citizen interface (in the same order; click to enlarge):
+
+<div>
+<a href="consent-ui-primary-use-optout.png"><img src="consent-ui-primary-use-optout.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Ja', without exceptions."/></a>
+<a href="consent-ui-primary-use-optout-exceptions.png"><img src="consent-ui-primary-use-optout-exceptions.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Ja', except Zorgcentrum De Horizon and a German hospital."/></a>
+<a href="consent-ui-primary-use-optin.png"><img src="consent-ui-primary-use-optin.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Nee', except Huisartsenpraktijk De Linde and Duinzicht Ziekenhuis."/></a>
+</div>
+
 #### Consent for secondary use
 
 The [NL GF Consent for Secondary Use](./StructureDefinition-nl-gf-consent-secondary-use.html) records to which secondary use the citizen objects. Its policy rule is always `OPTOUT`: health data is available for secondary use unless the citizen objects (EHDS, art. 71). Each 'Nee' to a question is a nested `deny` with a sub-purpose. Each 'Nee' to a sub-question about research is a nested `deny` for `HRESCH` with the class of that kind of data.
@@ -264,9 +272,17 @@ Examples:
 - [objection to quality registries, and to research with body material and vaccination data](./Consent-nl-gf-consent-secondary-use-partial-example.html);
 - ['Nee' to all questions](./Consent-nl-gf-consent-secondary-use-optout-example.html).
 
+The answers of these examples in the citizen interface (in the same order; click to enlarge):
+
+<div>
+<a href="consent-ui-secondary-use-default.png"><img src="consent-ui-secondary-use-default.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: the defaults; 'Nee' only for DNA data."/></a>
+<a href="consent-ui-secondary-use-partial.png"><img src="consent-ui-secondary-use-partial.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Nee' to quality registries, body material and vaccination data."/></a>
+<a href="consent-ui-secondary-use-optout.png"><img src="consent-ui-secondary-use-optout.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Nee' to all questions."/></a>
+</div>
+
 #### Mapping from the citizen interface
 
-The Consent Management Client records the answers in the [prototype](./GFZeggenschap-burgerinterface-optieC-TnB-Centraal.html) as follows. An answer 'Ja' to a question about secondary use adds nothing.
+The Consent Management Client records the answers in the citizen interface as follows. An answer 'Ja' to a question about secondary use adds nothing.
 
 | Question or field | Answer | Consent |
 |---|---|---|
@@ -279,6 +295,10 @@ The Consent Management Client records the answers in the [prototype](./GFZeggens
 | Mogen onderzoekers ook uw vaccinatiegegevens gebruiken voor onderzoek? | Nee | Secondary use: `deny` for `HRESCH` with the class `Immunization` |
 | Mogen onderzoekers ook uw DNA-gegevens gebruiken voor onderzoek? (default 'Nee') | Nee | Secondary use: `deny` for `HRESCH` with the class `MolecularSequence` |
 | Wilt u het weten als onderzoek een aandoening vindt die te behandelen is? | Nee, ik wil dit niet weten | Secondary use: `deny` for `incidental-findings` |
+
+Before the answers are recorded, the citizen interface shows them in a check screen. With a restriction for primary use, it warns about the consequences for the citizen's care (EHDS, art. 8); with 'Ja' without exceptions, it shows no warning.
+
+<a href="consent-ui-check-warning.png"><img src="consent-ui-check-warning.png" width="40%" style="float: none" alt="Check screen of the citizen interface with a warning about the consequences of a restriction for care."/></a>
 
 ### Evaluating a consent
 

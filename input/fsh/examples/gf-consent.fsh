@@ -1,5 +1,5 @@
-// Examples of GF Consent, based on the answers in the citizen interface prototype
-// (GFZeggenschap-burgerinterface-optieC-TnB-Centraal.html). The patient identifier carries the
+// Examples of GF Consent, based on the answers in the citizen interface prototype; the
+// screenshots input/images/consent-ui-*.png show each example. The patient identifier carries the
 // PRS object as submitted by the Consent Management Client; the Consent Register stores the de-blinded pseudonym.
 
 // ----------------------------------------------------------------

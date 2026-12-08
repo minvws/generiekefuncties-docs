@@ -107,7 +107,7 @@ Juridische en beleidsmatige keuzes zijn geen architecturele ontwerpbeslissingen.
 
 1. **Een upgrade van het zeggenschapsregister.** Of de upgrade een nieuwe versie van Mitz wordt of een nieuwe voorziening, is een beleidskeuze. Dit document gaat daar niet over; de beslissingen gelden voor beide.
 2. **Beperking in plaats van toestemming.** Delen is het uitgangspunt: zorgverleners hebben toegang tot de relevante gegevens van wie zij behandelen (EHDS, artikel 11, lid 1), en de burger kan die toegang beperken (artikel 8). Zonder vastgelegde keuze is delen toegestaan. De burger kan ook alle zorgaanbieders uitsluiten (een algemene beperking), en dan zorgaanbieders noemen die wel toegang hebben. Zo houdt hij uitwisseling met de zorgaanbieders waar hij onder behandeling is. De burgerinterface wijst op de gevolgen van een beperking voor zijn zorg (artikel 8).
-3. **Spoed valt buiten zeggenschap.** Uitwisselingen bij spoed (`ETREAT`) vallen buiten de consent. Het register en de consent hebben daarbij geen rol, en de burgerinterface stelt geen vraag over spoed. De EHDS staat toegang ondanks een beperking of opt-out toe als dat nodig is voor een vitaal belang (artikel 10, lid 2, en artikel 11, lid 5); die toegang wordt gelogd en is voor de burger zichtbaar (artikel 9).
+3. **Spoed valt buiten zeggenschap.** Uitwisselingen bij spoed (purpose-of-use: `ETREAT`) vallen buiten de consent. Het register en de consent hebben daarbij geen rol, en de burgerinterface stelt geen vraag over spoed. De EHDS staat toegang ondanks een beperking of opt-out toe als dat nodig is voor een vitaal belang (artikel 10, lid 2, en artikel 11, lid 5); die toegang wordt gelogd en is voor de burger zichtbaar (artikel 9).
 4. **Alleen de burger legt keuzes vast.** Een zorgverlener legt geen keuzes vast namens de burger, zoals nu met de dossierhoudersknop en de raadplegersknop van Mitz. Een beperking is niet zichtbaar voor zorgverleners (artikel 8), en een wilsuiting via een zorgverlener is achteraf moeilijk aan te tonen. Vertegenwoordiging, bijvoorbeeld van minderjarigen of door een wettelijk vertegenwoordiger, en ondersteuning van minder digitaal vaardige burgers zijn aparte functies, met een eigen wettelijk kader.
 5. **Bestaande toestemmingen worden niet hergebruikt.** De toestemmingen die nu in Mitz of bij zorgaanbieders staan, steunen op het beroepsgeheim (BW, artikel 7:457) en artikel 15a van de Wabvpz, en in Mitz op zorgaanbiedertypes. Hun betekenis verschilt van die van een beperking onder de EHDS; ze worden niet omgezet. Na de overgang gelden de standaardkeuzes. Burgers krijgen uitleg, en leggen een beperking zo nodig opnieuw vast. Dat geldt ook voor wie eerder niets koos, in de veronderstelling dat dit delen voorkomt.
 6. **Genetische gegevens alleen na een 'Ja'.** De EHDS stelt genetische, epigenomische en genomische gegevens beschikbaar voor secundair gebruik (artikel 51, lid 1, onder f), maar laat een lidstaat voor die gegevens strengere maatregelen en extra waarborgen invoeren (artikel 51, lid 4). Dit ontwerp neemt aan dat Nederland dat doet voor de ruwe genetische gegevens, de volgorde van het DNA: onderzoek daarmee mag alleen als de burger 'Ja' kiest. Uitslagen die daaruit zijn afgeleid, zoals een gevonden variant, vallen onder de andere gezondheidsgegevens. Nederland meldt zo'n maatregel aan de Europese Commissie.
@@ -159,7 +159,7 @@ Hieronder staan elf ontwerpbeslissingen (*architecture decision records*). Elke 
 
 **Waarom.**
 - *Het type bestaat juridisch niet.* De Wkkgz kent alleen de zorgaanbieder. Een ziekenhuis met een poliklinische apotheek kan één organisatie zijn. Binnen één zorgaanbieder delen betrokken zorgverleners gegevens zonder aparte toestemming (BW, artikel 7:457, lid 2). Een keuze als "apotheken mogen mijn gegevens niet zien" werkt dan maar half.
-- *Onterechte weigeringen.* Bronhouders die gegevens niet per type (kunnen) scheiden, controleren op alle types (dit is de huidige praktijk). Een apotheekhoudende huisarts weigert dan huisartsgegevens aan een ziekenhuis, omdat toestemming voor apotheekgegevens ontbreekt.
+- *Onterechte weigeringen.* Bronhouders die gegevens niet per type (kunnen) scheiden, controleren op alle types; dit is de huidige praktijk. Een apotheekhoudende huisarts weigert dan huisartsgegevens aan een ziekenhuis, als toestemming voor apotheekgegevens ontbreekt.
 - *Geen uitgever en geen controle.* Niemand stelt het type vast; de raadpleger verklaart het zelf, en de bron gelooft dat. De wens om zorgaanbieders per type apart te identificeren leidt tot de 'URA-problematiek' bij het CIBG.
 - *Werkt niet in Europa.* De EHDS en de uitvoeringshandeling 2026/2099 kennen geen types. Een beperking op 'ziekenhuizen' geldt dan niet voor ziekenhuizen in het buitenland, terwijl de burger dat wel denkt.
 - *Minder techniek.* Geen type in elke uitwisseling, en geen dienst om het type toe te wijzen of te controleren.
@@ -174,7 +174,7 @@ Hieronder staan elf ontwerpbeslissingen (*architecture decision records*). Elke 
 **Vraag.** Hoe beperkt een burger de toegang van zorgaanbieders buiten Nederland?
 
 **Opties.**
-- *Een aparte Europese keuze,* naast de keuzes voor Nederlandse zorgaanbieders, eventueel per lidstaat. Bij optie A en B is die nodig, omdat een buitenlandse raadpleger geen type heeft. Het nationale contactpunt moet ook voorkomen dat een raadpleging uit Nederland via de Europese route een Nederlandse beperking omzeilt.
+- *Een aparte Europese keuze,* naast de keuzes voor Nederlandse zorgaanbieders, eventueel per lidstaat. Bij de keuze voor zorgaanbiedertypes (optie A en B in [ADR-1](#gf-cns-adr-1-keuzes-per-zorgaanbiedertype-of-per-zorgaanbieder)) is die nodig, omdat een buitenlandse raadpleger geen type heeft. Het nationale contactpunt moet ook voorkomen dat een raadpleging uit Nederland via de Europese route een Nederlandse beperking omzeilt.
 - *Hetzelfde model als in Nederland.* 'Ja' en 'Nee' gelden voor alle zorgaanbieders in de EU. Een uitzondering noemt een buitenlandse zorgaanbieder bij zijn identificatie in het nationale register van zijn lidstaat.
 
 **Besluit.** Hetzelfde model. Het prototype laat de burger een land kiezen en het nummer van de zorgaanbieder invoeren, zoals het KBO-nummer in België of het IK-nummer in Duitsland.
@@ -206,12 +206,13 @@ Hieronder staan elf ontwerpbeslissingen (*architecture decision records*). Elke 
 - *Standaard boven maatwerk.* FHIR R4 Consent en de HL7-codelijsten zijn internationaal; het HL7-voorbeeld past op de vraag "deze zorgaanbieder niet".
 - *Hetzelfde doel als bij de uitwisseling.* De consent gebruikt dezelfde codelijst als `purpose_of_use` in [GF Authentication](./authentication.html). Een bronhouder vergelijkt het doel van een verzoek dus direct met de consent.
 - *Het model van Mitz past niet.* Het steunt op het zorgaanbiedertype ([ADR-1](#gf-cns-adr-1-keuzes-per-zorgaanbiedertype-of-per-zorgaanbieder)) en op toestemming in plaats van beperking ([aanname 2](#aannames)).
-- *Aansluiten op IHE PCF, niet afleiden.* De PCF-profielen vragen een `performer`, een `organization` en een ondertekend brondocument, en verbieden `provision.class`. Een landelijk register met gestructureerde keuzes, die voor alle bronhouders gelden, past daar niet in. GF Consent volgt wel de actoren en de transactie Access Consent [ITI-108] van PCF, gebruikt `policy.uri` en de `actor.role` `IRCP`, en laat `provision.action` weg, zoals PCF.
+
 
 **Gevolgen.**
-- De profielen kunnen niet van `consent-eu-eps` of van de PZP-profielen afleiden, omdat die de `scope` vastleggen op `adr` (wilsverklaring) of `treatment` (behandelaanwijzing). GF Consent gebruikt `patient-privacy`, en verder dezelfde elementen ([Alignment with the EHDS Advance Directive Consent](./consent.html#alignment-with-the-ehds-advance-directive-consent)).
-- Of de keuzes ook in de EPS of in PZP worden uitgewisseld, is niet uitgewerkt.
-- De transacties wijken af van ITI-108: zoeken gaat met `POST` en het PRS-object, en er is geen `read` en `delete`. Een standaard PCF Consent Registry moet daarvoor worden aangepast.
+- *Bronhouders en hun leveranciers,* zoals EPD-leveranciers en serviceproviders die namens bronhouders uitwisselen, lezen een FHIR R4 Consent en passen de regels toe uit [Evaluating a consent](./consent.html#evaluating-a-consent), in plaats van de gesloten autorisatievraag van Mitz. Software die al Advance Directives uit de EPS of wilsverklaringen uit PZP verwerkt, kan de verwerking van de elementen hergebruiken.
+- *Leveranciers van een burgerinterface,* zoals MGO- en PGO-apps, leggen per burger ten hoogste twee consents vast ([ADR-4](#gf-cns-adr-4-een-of-twee-soorten-consent)). Ze kunnen een consent vooraf toetsen met een standaard FHIR-validator; de invarianten in de profielen houden ongeldige combinaties tegen.
+- *De beheerder van het register* kan een standaard FHIR-server gebruiken, maar moet die aanpassen: zoeken met `POST` en het PRS-object, geen `read` en `delete`, aanmaken alleen voorwaardelijk en wijzigen met `If-Match`, en de vrager wegfilteren ([ADR-10](#gf-cns-adr-10-geeft-het-register-de-keuze-of-een-beslissing-terug)). Een standaard PCF Consent Registry volstaat daarom niet.
+- De profielen leiden niet af van `consent-eu-eps` of van de PZP-profielen, omdat die de `scope` vastleggen op `adr` (wilsverklaring) of `treatment` (behandelaanwijzing). Implementaties valideren dus tegen de GF-profielen ([Alignment with other specifications](./consent.html#alignment-with-other-specifications)). Of de keuzes ook in de EPS of in PZP worden uitgewisseld, is niet uitgewerkt.
 
 ## GF-CNS-ADR-4: Een of twee soorten consent?
 
@@ -239,7 +240,7 @@ Hieronder staan elf ontwerpbeslissingen (*architecture decision records*). Elke 
 
 **Opties.**
 - *Eén opt-out voor al het secundair gebruik,* alleen aan of uit.
-- *Per vraag een ActReason-code.* ActReason kent geen aparte codes voor kwaliteitsregistraties, nevenbevindingen of soorten gegevens. Voor lichaamsmateriaal komt `CLINTRCHNPC` (*clinical trial research without patient care*) het dichtst in de buurt, maar die code dekt alleen klinische trials.
+- *Per vraag een HL7-ActReason-code.* (een standaard waardenlijst) ActReason kent geen aparte codes voor kwaliteitsregistraties, nevenbevindingen of soorten gegevens. Voor lichaamsmateriaal komt `CLINTRCHNPC` (*clinical trial research without patient care*) het dichtst in de buurt, maar die code dekt alleen klinische trials.
 - *Per vraag een eigen sub-doel,* dat een ActReason-code specialiseert, zoals `research-body-material` voor lichaamsmateriaal.
 - *Een eigen sub-doel per vraag, en de soort gegevens bij onderzoek als beperking van `HRESCH`:* een `deny` voor `HRESCH` met een `class`: het FHIR-resourcetype van die gegevens.
 
@@ -257,11 +258,10 @@ Lichaamsmateriaal, vaccinatiegegevens en ruwe genetische gegevens zijn vervolgvr
 |---|---|---|
 | Lichaamsmateriaal | Ja | `class` `Specimen` |
 | Vaccinatiegegevens | Ja | `class` `Immunization` |
-| Ruwe genetische gegevens | Nee ([aanname 6](#aannames)) | `class` `MolecularSequence` |
+| Genetische gegevens | Nee ([aanname 6](#aannames)) | `class` `MolecularSequence` |
 
 Een 'Nee' op onderzoek dekt alle soorten gegevens; de vervolgvragen vervallen dan.
 
-`HQUALIMP` is toegevoegd aan de [NL GF Purpose of Use ValueSet](./ValueSet-nl-gf-purpose-of-use-vs.html), zodat een bronhouder die levert aan een kwaliteitsregistratie de consent kan ophalen met [GF Authentication](./authentication.html#mandate-codes).
 
 **Waarom.**
 - *Een soort gegevens is geen doel.* Het doel blijft onderzoek (`HRESCH`); een vervolgvraag gaat over wát onderzoekers gebruiken. FHIR Consent legt dat vast in `class`, met standaardcodes in plaats van eigen codes. `CLINTRCHNPC` past niet: onderzoek met lichaamsmateriaal is meestal geen klinische trial, en een trial zonder zorgverlening gebruikt niet altijd lichaamsmateriaal.
@@ -439,7 +439,7 @@ De tabel geeft wat nog open is: aannames die nog moeten worden bevestigd, en uit
 # Bijlage A: Bronnen
 
 **Prototype**
-- [Prototype van de burgerinterface](./GFZeggenschap-burgerinterface-optieC-TnB-Centraal.html) (geen echte dienst).
+- Prototype van de burgerinterface (geen echte dienst; niet gepubliceerd). Schermafbeeldingen staan bij de voorbeelden in [GF Consent](./consent.html#consent-for-primary-use).
 
 **Wetgeving**
 - Verordening (EU) 2025/327 betreffende de European Health Data Space: [eur-lex.europa.eu/eli/reg/2025/327/oj](https://eur-lex.europa.eu/eli/reg/2025/327/oj)
