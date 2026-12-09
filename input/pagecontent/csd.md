@@ -324,7 +324,7 @@ A Data Source actor SHALL use mTLS for transport layer security. Qualified certi
 
 #### Authentication and authorization
 
-Data Sources and Update Clients authenticate to the LRZa Directory as specified in [GF Authentication](authentication.html): over mTLS, with an access token that the service provider requests with the JWT bearer grant ([GF-AUTN-4](authentication.html#gf-autn-4-request-access-token)). The assertion contains the mandate of the care provider on whose behalf the service provider acts (`sub`), and `purpose_of_use` `HSYSADMIN`. A care provider mandates a service provider through its trusted service provider ([Obtaining a mandate](authentication-mandate.html)); it does not register mandates in the LRZa Directory.
+Data Sources and Update Clients authenticate to the LRZa Directory as specified in [GF Authentication](authentication.html): over mTLS, with an access token that the service provider requests with the JWT bearer grant ([GF-AUTN-4](authentication.html#gf-autn-4-request-access-token)). The assertion contains the mandate of the care provider on whose behalf the service provider acts (`sub`), and `purpose_of_use` `HSYSADMIN`. In `authorization_details`, `locations_organization_id` contains the [service provider identifier](authentication.html#service-provider-identifier) of the organization that operates the LRZa Directory, and `locations` the base URL of the LRZa Directory. A care provider mandates a service provider through its trusted service provider ([Obtaining a mandate](authentication-mandate.html)); it does not register mandates in the LRZa Directory.
 
 The LRZa Directory authorizes each request on the care provider (`sub`) and the `HSYSADMIN` codes in the mandate ([Mandate codes](authentication.html#mandate-codes)):
 
@@ -578,7 +578,7 @@ sequenceDiagram
 ### Roadmap for Care Service Directory
 
 - Security specifications must be aligned with LDN 'veilig netwerk' specifications
-- Profile of [GF Authentication](authentication.html) for the LRZa Directory: how a client finds the authorization server of the LRZa Directory, and which values it uses for `locations_organization_id` and `locations` in the assertion. The LRZa Directory is not a care provider and has no mandate, so [Verification of the source](authentication.html#verification-of-the-source) does not apply.
+- Profile of [GF Authentication](authentication.html) for the LRZa Directory: how a client finds the authorization server of the LRZa Directory. The LRZa Directory is not a care provider and has no mandate, so [Verification of the source](authentication.html#verification-of-the-source) does not apply.
 - Access for parties that replicate the LRZa Directory without acting on behalf of a care provider, such as the NVI.
 - Digital signing of mutations (FHIR `Provenance`) is currently optional; making it mandatory will hardening security and trustworthiness of the data 
 - Versioning of information standards / implementation guides per Endpoint (e.g. which zib release or IG package) is to be elaborated in alignment with the national choice of standards ([epic standaardenkeuze](https://github.com/minvws/generiekefuncties-architectuur/issues/876)); the NDH [fhir-ig extension](https://hl7.org/fhir/us/ndh/StructureDefinition-base-ext-fhir-ig.html) is a candidate mechanism.

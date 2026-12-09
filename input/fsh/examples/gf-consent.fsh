@@ -5,11 +5,11 @@
 // ----------------------------------------------------------------
 // Primary use (treatment)
 
-Instance: nl-gf-consent-primary-use-optout-example
+Instance: nl-gf-consent-primary-use-permit-example
 InstanceOf: NlGfConsentPrimaryUse
 Usage: #example
 Title: "Consent for primary use: 'Yes', without exceptions"
-Description: "Example: the citizen answered 'Ja' to the question whether care providers at other institutions may access his or her health data for treatment, and excluded no care providers. The policy is opt-out and the root provision permits."
+Description: "Example: the citizen answered 'Ja' to the question whether care providers at other institutions may access his or her health data for treatment, and excluded no care providers. The root provision permits."
 * status = #active
 * scope = $consentscope#patient-privacy
 * category = $loinc#59284-0
@@ -17,15 +17,14 @@ Description: "Example: the citizen answered 'Ja' to the question whether care pr
 * patient.identifier.value = "eyJldmFsdWF0ZWRfb3V0cHV0IjoiLi4uIiwiYmxpbmRfZmFjdG9yIjoiLi4uIn0"
 * dateTime = "2026-12-07T09:30:00+01:00"
 * policy.uri = "https://eur-lex.europa.eu/eli/reg/2025/327/oj"
-* policyRule = $v3-ActCode#OPTOUT
 * provision.type = #permit
 * provision.purpose = $v3-ActReason#TREAT "treatment"
 
-Instance: nl-gf-consent-primary-use-optout-exceptions-example
+Instance: nl-gf-consent-primary-use-permit-exceptions-example
 InstanceOf: NlGfConsentPrimaryUse
 Usage: #example
 Title: "Consent for primary use: 'Yes', except two care providers"
-Description: "Example: the citizen answered 'Ja', but care providers of Zorgcentrum De Horizon and of a German hospital may not access his or her health data at other institutions. The policy is opt-out; the nested provision denies access to these care providers."
+Description: "Example: the citizen answered 'Ja', but care providers of Zorgcentrum De Horizon and of a German hospital may not access his or her health data at other institutions. The root provision permits; the nested provision denies access to these care providers."
 * status = #active
 * scope = $consentscope#patient-privacy
 * category = $loinc#59284-0
@@ -33,7 +32,6 @@ Description: "Example: the citizen answered 'Ja', but care providers of Zorgcent
 * patient.identifier.value = "eyJldmFsdWF0ZWRfb3V0cHV0IjoiLi4uIiwiYmxpbmRfZmFjdG9yIjoiLi4uIn0"
 * dateTime = "2026-12-07T09:45:00+01:00"
 * policy.uri = "https://eur-lex.europa.eu/eli/reg/2025/327/oj"
-* policyRule = $v3-ActCode#OPTOUT
 * provision.type = #permit
 * provision.purpose = $v3-ActReason#TREAT "treatment"
 * provision.provision.type = #deny
@@ -46,11 +44,11 @@ Description: "Example: the citizen answered 'Ja', but care providers of Zorgcent
 * provision.provision.actor[=].reference.identifier.value = "260999991"
 * provision.provision.actor[=].reference.display = "Klinikum Beispielstadt"
 
-Instance: nl-gf-consent-primary-use-optin-example
+Instance: nl-gf-consent-primary-use-deny-exceptions-example
 InstanceOf: NlGfConsentPrimaryUse
 Usage: #example
 Title: "Consent for primary use: 'No', except two care providers"
-Description: "Example: the citizen answered 'Nee' to the question whether care providers at other institutions may access his or her health data for treatment, but chose that care providers of Huisartsenpraktijk De Linde and Duinzicht Ziekenhuis may. The policy is opt-in; the root provision denies and the nested provision permits access to these care providers."
+Description: "Example: the citizen answered 'Nee' to the question whether care providers at other institutions may access his or her health data for treatment, but chose that care providers of Huisartsenpraktijk De Linde and Duinzicht Ziekenhuis may. The root provision denies; the nested provision permits access to these care providers."
 * status = #active
 * scope = $consentscope#patient-privacy
 * category = $loinc#59284-0
@@ -58,7 +56,6 @@ Description: "Example: the citizen answered 'Nee' to the question whether care p
 * patient.identifier.value = "eyJldmFsdWF0ZWRfb3V0cHV0IjoiLi4uIiwiYmxpbmRfZmFjdG9yIjoiLi4uIn0"
 * dateTime = "2026-12-07T10:00:00+01:00"
 * policy.uri = "https://eur-lex.europa.eu/eli/reg/2025/327/oj"
-* policyRule = $v3-ActCode#OPTIN
 * provision.type = #deny
 * provision.purpose = $v3-ActReason#TREAT "treatment"
 * provision.provision.type = #permit
@@ -86,7 +83,6 @@ Description: "Example: the citizen kept the defaults in the citizen interface: '
 * patient.identifier.value = "eyJldmFsdWF0ZWRfb3V0cHV0IjoiLi4uIiwiYmxpbmRfZmFjdG9yIjoiLi4uIn0"
 * dateTime = "2026-12-07T09:30:00+01:00"
 * policy.uri = "https://eur-lex.europa.eu/eli/reg/2025/327/oj"
-* policyRule = $v3-ActCode#OPTOUT
 * provision.type = #permit
 * provision.purpose[+] = $v3-ActReason#HRESCH "healthcare research"
 * provision.purpose[+] = $v3-ActReason#HQUALIMP "health quality improvement"
@@ -106,7 +102,6 @@ Description: "Example: the citizen objects to quality registries, allows researc
 * patient.identifier.value = "eyJldmFsdWF0ZWRfb3V0cHV0IjoiLi4uIiwiYmxpbmRfZmFjdG9yIjoiLi4uIn0"
 * dateTime = "2026-12-07T09:45:00+01:00"
 * policy.uri = "https://eur-lex.europa.eu/eli/reg/2025/327/oj"
-* policyRule = $v3-ActCode#OPTOUT
 * provision.type = #permit
 * provision.purpose[+] = $v3-ActReason#HRESCH "healthcare research"
 * provision.purpose[+] = $v3-ActReason#HQUALIMP "health quality improvement"
@@ -131,7 +126,6 @@ Description: "Example: the citizen objects to all secondary use about which he o
 * patient.identifier.value = "eyJldmFsdWF0ZWRfb3V0cHV0IjoiLi4uIiwiYmxpbmRfZmFjdG9yIjoiLi4uIn0"
 * dateTime = "2026-12-07T10:00:00+01:00"
 * policy.uri = "https://eur-lex.europa.eu/eli/reg/2025/327/oj"
-* policyRule = $v3-ActCode#OPTOUT
 * provision.type = #permit
 * provision.purpose[+] = $v3-ActReason#HRESCH "healthcare research"
 * provision.purpose[+] = $v3-ActReason#HQUALIMP "health quality improvement"

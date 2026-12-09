@@ -4,7 +4,6 @@ Alias: $sct = http://snomed.info/sct
 Alias: $task-code = http://hl7.org/fhir/CodeSystem/task-code
 Alias: $v3-RoleCode = http://terminology.hl7.org/CodeSystem/v3-RoleCode
 Alias: $v3-ActReason = http://terminology.hl7.org/CodeSystem/v3-ActReason
-Alias: $v3-ActCode = http://terminology.hl7.org/CodeSystem/v3-ActCode
 Alias: $v3-ParticipationType = http://terminology.hl7.org/CodeSystem/v3-ParticipationType
 Alias: $consentscope = http://terminology.hl7.org/CodeSystem/consentscope
 Alias: $resource-types = http://hl7.org/fhir/resource-types

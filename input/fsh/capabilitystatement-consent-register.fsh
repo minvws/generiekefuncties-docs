@@ -5,7 +5,7 @@ Usage: #definition
 * title = "Consent Register (Zeggenschapsregister)"
 * status = #active
 * date = "2026-12-07"
-* description = """Dutch requirements for the Consent Register (zeggenschapsregister) of GF Consent, which stores the choices of citizens as Consent resources under a pseudo-BSN. The Consent Register corresponds to the Consent Registry of [IHE Privacy Consent on FHIR](https://profiles.ihe.net/ITI/PCF/), with the deviations from Access Consent [ITI-108] described in [Alignment with IHE Privacy Consent on FHIR](consent.html#alignment-with-ihe-privacy-consent-on-fhir). See [GF Consent](consent.html)."""
+* description = """Dutch requirements for the Consent Register (zeggenschapsregister) of GF Consent, which stores the choices of citizens as Consent resources under a pseudo-BSN. See [GF Consent](consent.html)."""
 * kind = #requirements
 * fhirVersion = #4.0.1
 * format[+] = #application/fhir+json

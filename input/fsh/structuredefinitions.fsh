@@ -195,7 +195,7 @@ RuleSet: NlGfConsentCommon
 * policy.authority ..0
 * policy.uri 1..1
 * policy.uri = "https://eur-lex.europa.eu/eli/reg/2025/327/oj"
-* policyRule 1..1
+* policyRule ..0
 * verification ..0
 * provision 1..1
 * provision.type 1..1
@@ -212,7 +212,7 @@ Profile: NlGfConsentPrimaryUse
 Parent: Consent
 Id: nl-gf-consent-primary-use
 Title: "NL Generic Functions Consent for Primary Use"
-Description: """A citizen's choice about access to his or her health data by care providers at other institutions for treatment (purpose of use `TREAT`), recorded in the Consent Register. The policy rule is the answer to the question whether care providers at other institutions may access the data: `OPTOUT` (yes: the root provision permits) or `OPTIN` (no: the root provision denies). An optional nested provision lists the care providers that are an exception: with `OPTOUT` the care providers that may not access the data, with `OPTIN` the care providers that may."""
+Description: """A citizen's choice about access to his or her health data by care providers at other institutions for treatment (purpose of use `TREAT`), recorded in the Consent Register. The type of the root provision is the answer to the question whether care providers at other institutions may access the data: `permit` (yes) or `deny` (no). An optional nested provision lists the care providers that are an exception: with `permit` the care providers that may not access the data, with `deny` the care providers that may. As in IHE Privacy Consent on FHIR, the consent has no `policyRule`: the root provision records the decision."""
 * provision.provision 0..1
 * provision.provision.type 1..1
 * provision.provision.period ..0
@@ -230,16 +230,15 @@ Description: """A citizen's choice about access to his or her health data by car
 * provision.provision.data ..0
 * provision.provision.provision ..0
 * insert NlGfConsentCommon
-* policyRule from NlGfConsentPolicyRuleVS (required)
 * provision.purpose 1..1
 * provision.purpose = $v3-ActReason#TREAT
-* obeys nl-gf-consent-pu-1 and nl-gf-consent-pu-2 and nl-gf-consent-pu-3
+* obeys nl-gf-consent-pu-1 and nl-gf-consent-pu-2
 
 Profile: NlGfConsentSecondaryUse
 Parent: Consent
 Id: nl-gf-consent-secondary-use
 Title: "NL Generic Functions Consent for Secondary Use"
-Description: """A citizen's choices about the secondary use of his or her health data and body material, recorded in the Consent Register. The policy rule is always `OPTOUT`: use for quality improvement (`HQUALIMP`) and research (`HRESCH`) is allowed unless the citizen objects. Each objection is a nested `deny` provision for one sub-purpose from the NL GF Secondary Use Purpose CodeSystem. An objection to research with one kind of data only is a nested `deny` provision for `HRESCH` with the class `Specimen` (body material), `Immunization` (vaccination data) or `MolecularSequence` (raw genetic data). Such an objection applies only while research is allowed, because a deny of `research` covers all research. Without a nested provision for a sub-purpose, the citizen has not objected to it."""
+Description: """A citizen's choices about the secondary use of his or her health data and body material, recorded in the Consent Register. The root provision always permits use for quality improvement (`HQUALIMP`) and research (`HRESCH`): use is allowed unless the citizen objects. Each objection is a nested `deny` provision for one sub-purpose from the NL GF Secondary Use Purpose CodeSystem. An objection to research with one kind of data only is a nested `deny` provision for `HRESCH` with the class `Specimen` (body material), `Immunization` (vaccination data) or `MolecularSequence` (raw genetic data). Such an objection applies only while research is allowed, because a deny of `research` covers all research. Without a nested provision for a sub-purpose, the citizen has not objected to it."""
 * provision.provision 0..5
 * provision.provision.type 1..1
 * provision.provision.type = #deny
@@ -256,7 +255,6 @@ Description: """A citizen's choices about the secondary use of his or her health
 * provision.provision.data ..0
 * provision.provision.provision ..0
 * insert NlGfConsentCommon
-* policyRule = $v3-ActCode#OPTOUT
 * provision.type = #permit
 * provision.purpose 2..2
 * provision.purpose from NlGfSecondaryUseConsentPurposeVS (required)
@@ -304,16 +302,11 @@ Expression:  "coding.where(system = 'http://hl7.org/fhir/organization-role').exi
 Severity:    #error
 
 Invariant: nl-gf-consent-pu-1
-Description: "With policyRule OPTOUT the root provision permits; with OPTIN it denies."
-Expression:  "(policyRule.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v3-ActCode' and code = 'OPTOUT').exists() and provision.type = 'permit') or (policyRule.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v3-ActCode' and code = 'OPTIN').exists() and provision.type = 'deny')"
-Severity:    #error
-
-Invariant: nl-gf-consent-pu-2
 Description: "The nested provision is an exception: its type is the opposite of the type of the root provision."
 Expression:  "provision.provision.where(type = %resource.provision.type).empty()"
 Severity:    #error
 
-Invariant: nl-gf-consent-pu-3
+Invariant: nl-gf-consent-pu-2
 Description: "Each care provider is listed at most once as an exception."
 Expression:  "provision.provision.actor.reference.identifier.select(system & '|' & value).isDistinct()"
 Severity:    #error

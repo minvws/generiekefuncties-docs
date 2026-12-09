@@ -1,7 +1,7 @@
 GF Consent (Generieke Functie Zeggenschap) lets citizens record, in one place, their choices about the use of their health data: whether care providers at other institutions may access it for their care, and whether it may be used for quality improvement and research. The choices are stored centrally in the Consent Register (zeggenschapsregister), which knows a citizen only by a pseudo-BSN. Custodians retrieve the choices of a patient before they make data available.
 {: .ig-lead}
 
-> **Note:** This page is a draft, based on a prototype of the citizen interface (in Dutch, not a real service). Screenshots of it are shown with the examples. The functional requirements, assumptions and design decisions are in [GF Zeggenschap: ontwerpbeslissingen](./consent-adrs.html) (in Dutch). The data model follows the EHDS Advance Directive Consent and IHE Privacy Consent on FHIR where possible (see [Alignment with other specifications](#alignment-with-other-specifications)).
+> **Note:** This page is a draft. Screenshots of a prototype of the citizen interface are shown with the examples. The functional requirements, assumptions and design decisions are in [GF Zeggenschap: ontwerpbeslissingen](./consent-adrs.html) (in Dutch).
 
 ### Scope
 
@@ -82,7 +82,7 @@ The Consent Query Client acts for a custodian. It SHALL support [GF-CNS-3](#gf-c
 
 #### Pseudonym Registration Service
 
-The Pseudonym Registration Service (PRS) derives the register pseudonym as for the NVI in [GF Localization](./localization.html#gf-loc-1-register-patient), with the Consent Register as recipient: `recipientOrganization` is the OIN of the organization that operates the Consent Register, and `recipientScope` is `zeggenschapsregister`. A custodian that holds only a pseudo-BSN has the pseudonymisation service perform these steps ([SG-ID-4](./identification-su.html#sg-id-4-zeggenschapscheck)).
+The Pseudonym Registration Service (PRS) derives the register pseudonym as for the NVI in [GF Localization](./localization.html#gf-loc-1-register-patient), with the Consent Register as recipient: `recipientOrganization` is the [service provider identifier](./authentication.html#service-provider-identifier) of the organization that operates the Consent Register, and `recipientScope` is `zeggenschapsregister`. A custodian that holds only a pseudo-BSN has the pseudonymisation service perform these steps ([SG-ID-4](./identification-su.html#sg-id-4-zeggenschapscheck)).
 
 ### Transactions
 
@@ -92,7 +92,7 @@ The Pseudonym Registration Service (PRS) derives the register pseudonym as for t
 | GF-CNS-2 | [Record Consent](#gf-cns-2-record-consent) | Consent Management Client | Consent Register | Access Consent [ITI-108]: create and update |
 | GF-CNS-3 | [Search Consent](#gf-cns-3-search-consent) | Consent Query Client | Consent Register | Access Consent [ITI-108]: search |
 
-The transactions are based on Access Consent [ITI-108] of [IHE PCF](https://profiles.ihe.net/ITI/PCF/), with the deviations in [Alignment with IHE Privacy Consent on FHIR](#alignment-with-ihe-privacy-consent-on-fhir).
+The transactions are, as close as possible, based on Access Consent [ITI-108] of [IHE PCF](https://profiles.ihe.net/ITI/PCF/).
 
 Each request identifies the citizen by a register patient identifier: the base64url-encoded PRS object with the JWE (`evaluated_output`) and the `blind_factor`, as for the NVI in [GF-LOC-1](./localization.html#gf-loc-1-register-patient). The client obtains a new PRS object for each transaction. The Consent Register decrypts and de-blinds it to find the register pseudonym. In the examples below, `{register-patient-identifier}` stands for this value.
 
@@ -188,14 +188,13 @@ The custodian SHALL:
 
 ### Data models
 
-GF Consent has two types of Consent. Both are FHIR R4 Consent resources with `scope` `patient-privacy`, `category` LOINC `59284-0`, `policy.uri` `https://eur-lex.europa.eu/eli/reg/2025/327/oj` (the EHDS, the law on which the choices are based), and a `patient` identified by the [Consent Register Identifier](#consent-register-identifier). They differ in their purpose of use, their policy rule and their exceptions:
+GF Consent has two types of Consent. Both are FHIR R4 Consent resources with `scope` `patient-privacy`, `category` LOINC `59284-0`, `policy.uri` `https://eur-lex.europa.eu/eli/reg/2025/327/oj` (the EHDS, the law on which the choices are based), and a `patient` identified by the [Consent Register Identifier](#consent-register-identifier). The type of the root provision records the decision, as in IHE Privacy Consent on FHIR. Neither has a `policyRule`: in HL7 v3, `OPTIN` is the assent and `OPTOUT` the dissent of the patient, which the root provision already records. The two types differ in their purpose of use, their root provision and their exceptions:
 
 | | [Consent for primary use](#consent-for-primary-use) | [Consent for secondary use](#consent-for-secondary-use) |
 |---|---|---|
 | Profile | [NL GF Consent for Primary Use](./StructureDefinition-nl-gf-consent-primary-use.html) | [NL GF Consent for Secondary Use](./StructureDefinition-nl-gf-consent-secondary-use.html) |
 | Purpose of use (root provision) | `TREAT` | `HRESCH` and `HQUALIMP` |
-| Policy rule | `OPTOUT` ('Ja') or `OPTIN` ('Nee') | Always `OPTOUT` |
-| Root provision | `permit` with `OPTOUT`, `deny` with `OPTIN` | `permit` |
+| Root provision | `permit` ('Ja') or `deny` ('Nee') | Always `permit` |
 | Exceptions | At most one nested provision of the opposite type, with the care providers that are an exception | One nested `deny` per sub-purpose or kind of data to which the citizen objects |
 | Without a Consent | Access is allowed | All sub-purposes are allowed, except research with raw genetic data |
 
@@ -215,35 +214,33 @@ The [NL GF Consent for Primary Use](./StructureDefinition-nl-gf-consent-primary-
 | scope, category, policy.uri | 1..1 | `patient-privacy`; LOINC `59284-0`; `https://eur-lex.europa.eu/eli/reg/2025/327/oj` |
 | patient.identifier | 1..1 | The [Consent Register Identifier](#consent-register-identifier). |
 | dateTime | 1..1 | When the citizen recorded the choice. |
-| policyRule | 1..1 | `OPTOUT` if the citizen answered 'Ja', `OPTIN` if 'Nee' ([NL GF Consent Policy Rule](./ValueSet-nl-gf-consent-policy-rule-vs.html)). |
-| provision.type | 1..1 | `permit` with `OPTOUT`, `deny` with `OPTIN` (`nl-gf-consent-pu-1`). |
+| provision.type | 1..1 | `permit` if the citizen answered 'Ja', `deny` if 'Nee'. |
 | provision.purpose | 1..1 | `TREAT` |
-| provision.provision | 0..1 | The exception: the care providers for which the opposite applies. Its `type` is the opposite of the root provision (`nl-gf-consent-pu-2`). |
-| provision.provision.actor | 1..* | One per care provider, with `role` `IRCP` (information recipient), and in `reference.identifier` its URA (`http://fhir.nl/fhir/NamingSystem/ura`), or for a care provider in another EU Member State its identifier in the national register, such as the IK number in Germany. Each care provider occurs once (`nl-gf-consent-pu-3`). |
+| provision.provision | 0..1 | The exception: the care providers for which the opposite applies. Its `type` is the opposite of the root provision (`nl-gf-consent-pu-1`). |
+| provision.provision.actor | 1..* | One per care provider, with `role` `IRCP` (information recipient), and in `reference.identifier` its URA (`http://fhir.nl/fhir/NamingSystem/ura`), or for a care provider in another EU Member State its identifier in the national register, such as the IK number in Germany. Each care provider occurs once (`nl-gf-consent-pu-2`). |
 
 With 'Ja', the root provision permits access, and the exception denies it to the care providers that the citizen excludes. With 'Nee', the root provision denies access, and the exception permits it to the care providers that the citizen chooses.
 
 Examples:
-- ['Ja', without exceptions](./Consent-nl-gf-consent-primary-use-optout-example.html);
-- ['Ja', except two care providers](./Consent-nl-gf-consent-primary-use-optout-exceptions-example.html), one of which is a German hospital;
-- ['Nee', except two care providers](./Consent-nl-gf-consent-primary-use-optin-example.html).
+- ['Ja', without exceptions](./Consent-nl-gf-consent-primary-use-permit-example.html);
+- ['Ja', except two care providers](./Consent-nl-gf-consent-primary-use-permit-exceptions-example.html), one of which is a German hospital;
+- ['Nee', except two care providers](./Consent-nl-gf-consent-primary-use-deny-exceptions-example.html).
 
 The answers of these examples in the citizen interface (in the same order; click to enlarge):
 
 <div>
-<a href="consent-ui-primary-use-optout.png"><img src="consent-ui-primary-use-optout.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Ja', without exceptions."/></a>
-<a href="consent-ui-primary-use-optout-exceptions.png"><img src="consent-ui-primary-use-optout-exceptions.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Ja', except Zorgcentrum De Horizon and a German hospital."/></a>
-<a href="consent-ui-primary-use-optin.png"><img src="consent-ui-primary-use-optin.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Nee', except Huisartsenpraktijk De Linde and Duinzicht Ziekenhuis."/></a>
+<a href="consent-ui-primary-use-permit.png"><img src="consent-ui-primary-use-permit.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Ja', without exceptions."/></a>
+<a href="consent-ui-primary-use-permit-exceptions.png"><img src="consent-ui-primary-use-permit-exceptions.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Ja', except Zorgcentrum De Horizon and a German hospital."/></a>
+<a href="consent-ui-primary-use-deny-exceptions.png"><img src="consent-ui-primary-use-deny-exceptions.png" width="32%" style="float: none; vertical-align: top" alt="Citizen interface: 'Nee', except Huisartsenpraktijk De Linde and Duinzicht Ziekenhuis."/></a>
 </div>
 
 #### Consent for secondary use
 
-The [NL GF Consent for Secondary Use](./StructureDefinition-nl-gf-consent-secondary-use.html) records to which secondary use the citizen objects. Its policy rule is always `OPTOUT`: health data is available for secondary use unless the citizen objects (EHDS, art. 71). Each 'Nee' to a question is a nested `deny` with a sub-purpose. Each 'Nee' to a sub-question about research is a nested `deny` for `HRESCH` with the class of that kind of data.
+The [NL GF Consent for Secondary Use](./StructureDefinition-nl-gf-consent-secondary-use.html) records to which secondary use the citizen objects. Its root provision always permits: health data is available for secondary use unless the citizen objects (EHDS, art. 71). Each 'Nee' to a question is a nested `deny` with a sub-purpose. Each 'Nee' to a sub-question about research is a nested `deny` for `HRESCH` with the class of that kind of data.
 
 | Element | Card. | Description |
 |---|---|---|
 | status, scope, category, policy.uri, patient.identifier, dateTime | | As in the [Consent for primary use](#consent-for-primary-use). |
-| policyRule | 1..1 | `OPTOUT` |
 | provision.type | 1..1 | `permit` |
 | provision.purpose | 2..2 | `HRESCH` and `HQUALIMP` (`nl-gf-consent-su-1`) |
 | provision.provision | 0..5 | One per sub-purpose or kind of data to which the citizen objects, each once (`nl-gf-consent-su-2`). |
@@ -286,8 +283,8 @@ The Consent Management Client records the answers in the citizen interface as fo
 
 | Question or field | Answer | Consent |
 |---|---|---|
-| Mogen zorgverleners uw gezondheidsgegevens bij andere instellingen bekijken als dat nodig is voor uw zorg? | Ja | Primary use: `policyRule` `OPTOUT`, `provision.type` `permit` |
-| | Nee | Primary use: `policyRule` `OPTIN`, `provision.type` `deny` |
+| Mogen zorgverleners uw gezondheidsgegevens bij andere instellingen bekijken als dat nodig is voor uw zorg? | Ja | Primary use: `provision.type` `permit` |
+| | Nee | Primary use: `provision.type` `deny` |
 | Zorginstellingen (with Ja: excluded; with Nee: chosen) | One or more care providers | Primary use: `provision.provision` of the opposite type, with an `actor` per care provider |
 | Mogen kwaliteitsregistraties uw gezondheidsgegevens gebruiken om de zorg te verbeteren? | Nee | Secondary use: `deny` for `quality-registry` |
 | Mogen onderzoekers uw gezondheidsgegevens gebruiken voor onderzoek? | Nee | Secondary use: `deny` for `research` |
@@ -309,14 +306,14 @@ A custodian evaluates the Consent together with its own authorization policy. A 
 For a request from a care provider (the data user, identified by its URA in `sub` of the access token) for the purpose `TREAT`, the custodian SHALL:
 1. search the Consent for primary use ([GF-CNS-3](#gf-cns-3-search-consent));
 2. without a Consent: allow;
-3. with `OPTOUT`: allow, unless the care provider is an actor in the exception;
-4. with `OPTIN`: deny, unless the care provider is an actor in the exception.
+3. with a root provision `permit`: allow, unless the care provider is an actor in the exception;
+4. with a root provision `deny`: deny, unless the care provider is an actor in the exception.
 
-In an [Authorization Decision](./localization.html#gf-loc-5-authorization-decision), the outcome determines whether the NVI may return the custodian to the data user. The custodian SHALL NOT reveal to the data user that the patient restricted access (EHDS, art. 8): it answers a deny because of the Consent like any other deny.
+The custodian SHALL NOT reveal to the data user that the patient restricted access (EHDS, art. 8): it answers a deny because of the Consent like any other deny.
 
 #### Secondary use
 
-Before a custodian uses or discloses data or body material for a sub-purpose, for example before a release to the Health Data Access Body ([SG-ID-7](./identification-su.html#sg-id-7-datauitgifte-met-een-pseudo-bsn)) or the re-identification of a patient to inform him or her of a significant finding ([SG-ID-6](./identification-su.html#sg-id-6-re-identificatie-bij-een-nevenbevinding)), it SHALL:
+Before a custodian uses or discloses data or body material for a sub-purpose, for example before a release to a Secure Processing Environment ([SG-ID-7](./identification-su.html#sg-id-7-datauitgifte-met-een-pseudo-bsn)) or the re-identification of a patient to inform him or her of a significant finding ([SG-ID-6](./identification-su.html#sg-id-6-re-identificatie-bij-een-nevenbevinding)), it SHALL:
 1. search the Consent for secondary use ([GF-CNS-3](#gf-cns-3-search-consent));
 2. without a Consent: allow, except research with raw genetic data: deny;
 3. with a `deny` for the sub-purpose: deny, unless the law requires or allows the use regardless of the objection, such as for public bodies with a task in public health (EHDS, art. 71(4));
@@ -344,13 +341,13 @@ If the Consent Register or the PRS cannot be reached in time, or returns a `5xx`
 
 | Transaction | OAuth client | Access token identifies | Never sent |
 |---|---|---|---|
-| PRS evaluation | Consent Management Client or Consent Query Client | See [GF Pseudonymization](./pseudonymisation.html#security) | The BSN or the derived pseudonym, to the PRS |
+| PRS evaluation | Consent Management Client or Consent Query Client | For the Consent Query Client: as for [GF-CNS-3](#gf-cns-3-search-consent), with the scope `prs:oprf-pseudonym` ([GF Pseudonymisation](./pseudonymisation.html#security)). For the Consent Management Client: an [open issue](#open-issues). | The BSN or the derived pseudonym, to the PRS |
 | [GF-CNS-1](#gf-cns-1-retrieve-consents) and [GF-CNS-2](#gf-cns-2-record-consent) | Consent Management Client | The client; the citizen is identified by the register patient identifier | The BSN, to the Consent Register |
 | [GF-CNS-3](#gf-cns-3-search-consent) | Consent Query Client | The custodian (`sub`) and the `purpose_of_use` | The BSN, to the Consent Register; the register pseudonym, to the custodian |
 
 #### Authentication and Authorization
 
-See [GF Pseudonymization](./pseudonymisation.html#security) for PRS authentication requirements.
+The Consent Query Client authenticates to the PRS as specified in [GF Pseudonymisation](./pseudonymisation.html#authentication-and-authorization), with the `purpose_of_use` and mandate code of its search ([GF-CNS-3](#gf-cns-3-search-consent)).
 
 The citizen authenticates to the Consent Management Client with DigiD, at least at level Substantieel. The Consent Management Client takes the BSN from the authentication only to derive the register pseudonym. How the Consent Management Client authenticates to the Consent Register and the PRS is an [open issue](#open-issues).
 
@@ -361,7 +358,7 @@ GET /.well-known/oauth-protected-resource/[path of the base URL] HTTP/1.1
 Host: [host of the Consent Register]
 ```
 
-The metadata contains `resource`, the base URL, and `authorization_servers`. The client checks that `resource` equals the base URL, and requests a token at an authorization server from `authorization_servers`. The Consent Register is not a care provider and has no mandate: its metadata contains no `attestations`, and [Verification of the source](./authentication.html#verification-of-the-source) does not apply. The base URL of the Consent Register is not yet defined (see [Open issues](#open-issues)).
+The metadata contains `resource`, the base URL, and `authorization_servers`. The client checks that `resource` equals the base URL, and requests a token at an authorization server from `authorization_servers`. In `authorization_details` of the assertion, `locations_organization_id` contains the [service provider identifier](./authentication.html#service-provider-identifier) of the organization that operates the Consent Register, and `locations` the base URL. The Consent Register is not a care provider and has no mandate: its metadata contains no `attestations`, and [Verification of the source](./authentication.html#verification-of-the-source) does not apply. The base URL of the Consent Register is not yet defined (see [Open issues](#open-issues)).
 
 The Consent Query Client authenticates as specified in [GF Authentication](./authentication.html): over mTLS, with an access token that the client requests with the JWT bearer grant, with the mandate of the custodian (`sub`) and the `purpose_of_use` for which the custodian makes data available. The Consent Register accepts these purposes, each with the matching [mandate code](./authentication.html#mandate-codes), and SHALL reject a search for another type of Consent than the `purpose_of_use` allows, with `403`:
 
@@ -401,48 +398,17 @@ sequenceDiagram
     citizen->>cmc: Keep 'Ja', exclude Zorgcentrum De Horizon
     cmc->>prs: GF-PSD-1: OPRF exchange
     prs-->>cmc: JWE for the Consent Register
-    cmc->>zr: GF-CNS-2: POST /Consent (If-None-Exist)<br/>OPTOUT, permit TREAT,<br/>deny for URA 33333333
+    cmc->>zr: GF-CNS-2: POST /Consent (If-None-Exist)<br/>permit TREAT,<br/>deny for URA 33333333
     zr->>zr: Decrypt, de-blind, validate,<br/>store under the register pseudonym
     zr-->>cmc: 201 Created
     cmc-->>citizen: Choices saved
 ```
 
-The result is like the example [Consent for primary use: 'Yes', except two care providers](./Consent-nl-gf-consent-primary-use-optout-exceptions-example.html).
+The result is like the example [Consent for primary use: 'Yes', except two care providers](./Consent-nl-gf-consent-primary-use-permit-exceptions-example.html).
 
 #### Use case: A data holder checks the opt-out before a release
 
 Before a data holder releases data to the Secure Processing Environment under a data permit, it checks per participant whether he or she objects to research ([SG-ID-7](./identification-su.html#sg-id-7-datauitgifte-met-een-pseudo-bsn)). It searches the Consent for secondary use with `purpose` `HRESCH`, and does not release the data of participants with a `deny` for `research`.
-
-### Alignment with other specifications
-
-#### Alignment with the EHDS Advance Directive Consent
-
-The [EHDS Advance Directive Consent](https://build.fhir.org/ig/hl7-eu/eps/en/StructureDefinition-consent-eu-eps.html) (`consent-eu-eps`) of the European Patient Summary, and the advance directive and treatment directive of the Dutch information standard [Proactieve Zorgplanning (PZP)](https://api.iknl.nl/docs/pzp/r4/en/), are FHIR R4 Consent resources. The GF Consent profiles use the same base resource and elements, but cannot derive from them, because these fix `scope` to `adr` or `treatment`, whereas a GF Consent concerns privacy (`patient-privacy`). See the comparison in the next section.
-
-#### Alignment with IHE Privacy Consent on FHIR
-
-[IHE Privacy Consent on FHIR (PCF)](https://profiles.ihe.net/ITI/PCF/) 1.1.0 specifies actors, the transaction Access Consent [ITI-108], and three Consent profiles: Basic, Intermediate and Advanced. GF Consent follows its actors and transaction (see [Actors](#actors) and [Transactions](#transactions)), and aligns its profiles where the design allows. The GF Consent profiles cannot derive from the PCF profiles: these require a `performer`, an `organization` and a source document, and do not allow `provision.class`.
-
-The transactions deviate from ITI-108:
-- A search uses `POST [base]/Consent/_search` with `patient:identifier`, because the PRS object must not appear in URLs or access logs. It adds the search parameter `purpose`.
-- There is no `read` and no `delete`. A client finds a Consent with a search, and a citizen changes a Consent with an update.
-- A create is conditional (`If-None-Exist`), and an update requires `If-Match`, so that a citizen has at most one Consent of each type.
-- For a custodian, the Consent Register leaves the custodian out of the exception, and marks the result `SUBSETTED` ([GF-CNS-3](#gf-cns-3-search-consent)).
-
-| Element | EHDS Advance Directive (EPS) | IHE PCF (Advanced) | GF Consent |
-|---|---|---|---|
-| `scope` | `adr` | `patient-privacy` | `patient-privacy` |
-| `category` | Type of living will | LOINC `59284-0` in the examples | LOINC `59284-0` |
-| `patient` | Reference to the patient | Required | Required, identifier only: the register pseudonym |
-| `performer` | Who agrees to the policy | Required | Not used: only the citizen records choices (assumption 4 in [GF Zeggenschap: ontwerpbeslissingen](./consent-adrs.html#aannames)) |
-| `organization` | — | Required: the organization that enforces the policy | Not used: a choice applies to all custodians |
-| `source[x]` | The living will document | Required: the signed consent | Not allowed: the citizen records structured choices after authentication with DigiD |
-| `policy.uri` | — | Required: usually the version-specific privacy policy | Required: the EHDS |
-| `policyRule` | Not constrained | Not used | `OPTOUT` or `OPTIN` |
-| `provision.action` | Not constrained | Not allowed | Not allowed |
-| `provision.actor.role` | Not constrained | `IRCP` | `IRCP` |
-| `provision.class` | Not constrained | Not allowed | In an objection to research: `Specimen`, `Immunization` or `MolecularSequence` |
-| `provision.provision` | Not constrained | One level | One level |
 
 ### Roadmap for GF Consent
 
@@ -452,5 +418,5 @@ The transactions deviate from ITI-108:
 - The transition from existing consent registrations, such as in Mitz. These are not converted (assumption 5 in [GF Zeggenschap: ontwerpbeslissingen](./consent-adrs.html#aannames)); whether they coexist with GF Consent during the transition is open.
 - The full opt-out for primary use (EHDS, art. 10), which the Netherlands provides for, and how far it reaches.
 - Raw genetic data: whether the Netherlands requires a 'Ja' for it (EHDS, art. 51(4)), and which data count as raw genetic data, also outside FHIR.
-- Performance: a search for each decision, including a PRS exchange, adds latency to every Authorization Decision.
+- Performance: a search for each decision, including a PRS exchange, adds latency to many transactions.
 - Identification of care providers in other EU Member States, and the identifier systems to use.

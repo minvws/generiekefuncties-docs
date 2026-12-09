@@ -401,21 +401,21 @@ FHIR R4 defines these standard search parameters and chained paths. The NVI SHAL
 
 | Transaction | OAuth client | Access token identifies | Never sent |
 |---|---|---|---|
-| PRS evaluation | Localization Registration Client or Localization Search Client | See [GF Pseudonymization](./pseudonymisation.html#security) | The BSN or the derived pseudonym, to the PRS |
+| PRS evaluation | Localization Registration Client or Localization Search Client | As for [GF-LOC-1](#gf-loc-1-register-patient) or [GF-LOC-4](#gf-loc-4-search-localization), with the scope `prs:oprf-pseudonym` ([GF Pseudonymisation](./pseudonymisation.html#security)) | The BSN or the derived pseudonym, to the PRS |
 | [GF-LOC-1](#gf-loc-1-register-patient) to [GF-LOC-3](#gf-loc-3-retrieve-registrations) | Localization Registration Client | The custodian (`sub`), the `purpose_of_use`, and the registering client (`client_id`, stored in `meta.source`) | The BSN, to the NVI |
 | [GF-LOC-4](#gf-loc-4-search-localization) | Localization Search Client | The data user: care provider (`sub`) and practitioner (`authorization_details`), and the `purpose_of_use` | The BSN, to the NVI; the custodian-assigned identifier and `meta.source`, to the data user |
 | [GF-LOC-5](#gf-loc-5-authorization-decision) | NVI (acting party) | The data user: care provider and practitioner, and the `purpose_of_use` of the search | The BSN, the NVI pseudonym, and the broader search context, to the custodian |
 
 #### Authentication and Authorization
 
-See [GF Pseudonymization](./pseudonymisation.html#security) for PRS authentication requirements.
+The Localization Registration Client and the Localization Search Client authenticate to the PRS as specified in [GF Pseudonymisation](./pseudonymisation.html#authentication-and-authorization), with the `purpose_of_use` and mandate code of the registration ([GF-LOC-1](#gf-loc-1-register-patient)) or search ([GF-LOC-4](#gf-loc-4-search-localization)) for which they obtain the pseudonym.
 
-The Localization Registration Client and the Localization Search Client authenticate to the NVI as specified in [GF Authentication](./authentication.html): over mTLS, with an access token that the client requests with the JWT bearer grant ([GF-AUTN-4](./authentication.html#gf-autn-4-request-access-token)). The assertion contains the mandate of the care provider on whose behalf the client acts (`sub`), and the `purpose_of_use` of the request. The NVI accepts these purposes, each with the matching [mandate code](./authentication.html#mandate-codes) in the mandate:
+The Localization Registration Client and the Localization Search Client authenticate to the NVI as specified in [GF Authentication](./authentication.html): over mTLS, with an access token that the client requests with the JWT bearer grant ([GF-AUTN-4](./authentication.html#gf-autn-4-request-access-token)). The assertion contains the mandate of the care provider on whose behalf the client acts (`sub`), and the `purpose_of_use` of the request. In `authorization_details`, `locations_organization_id` contains the [service provider identifier](./authentication.html#service-provider-identifier) of the organization that operates the NVI, and `locations` the base URL of the NVI. The NVI accepts these purposes, each with the matching [mandate code](./authentication.html#mandate-codes) in the mandate:
 
 | Transaction | The client acts for | `purpose_of_use` | Mandate code |
 |---|---|---|---|
-| [GF-LOC-1](#gf-loc-1-register-patient) to [GF-LOC-3](#gf-loc-3-retrieve-registrations) | The custodian | `TREAT`, `PATRQT` or `HRESCH` | `TREAT-custodian`, `PATRQT-custodian` or `HRESCH-custodian` |
-| [GF-LOC-4](#gf-loc-4-search-localization) | The data user | `TREAT`, `ETREAT`, `PATRQT` or `HRESCH` | `TREAT-user`, `ETREAT-user`, `PATRQT-user` or `HRESCH-user` |
+| [GF-LOC-1](#gf-loc-1-register-patient) to [GF-LOC-3](#gf-loc-3-retrieve-registrations) | The custodian | `TREAT`, `PATRQT`, `HRESCH` or `HQUALIMP` | `TREAT-custodian`, `PATRQT-custodian`, `HRESCH-custodian` or `HQUALIMP-custodian` |
+| [GF-LOC-4](#gf-loc-4-search-localization) | The data user | `TREAT`, `ETREAT`, `PATRQT`, `HRESCH` or `HQUALIMP` | `TREAT-user`, `ETREAT-user`, `PATRQT-user`, `HRESCH-user` or `HQUALIMP-user` |
 
 The mandate code SHALL be for the same purpose as `purpose_of_use`: a mandate for one purpose does not cover another. A client with only `TREAT-user`, for example, cannot search with `ETREAT`. The NVI rejects a token request with another purpose or without the matching code (`invalid_grant`, see [Error handling](./authentication.html#error-handling)).
 
@@ -500,7 +500,7 @@ The NVI returns a `searchset` Bundle of matching Patient resources to the author
 
 #### Open issues
 - Token profile for the NVI acting on behalf of the data user in an Authorization Decision ([GF-LOC-5](#gf-loc-5-authorization-decision)), aligned with GF Authentication and GF Authorization: the NVI holds no mandate of the data user.
-- Profile of [GF Authentication](./authentication.html) for the NVI: how a client finds the authorization server of the NVI, and which values it uses for `locations_organization_id` and `locations` in the assertion. The NVI is not a care provider and has no mandate, so [Verification of the source](./authentication.html#verification-of-the-source) does not apply.
+- Profile of [GF Authentication](./authentication.html) for the NVI: how a client finds the authorization server of the NVI. The NVI is not a care provider and has no mandate, so [Verification of the source](./authentication.html#verification-of-the-source) does not apply.
 - The fields in `authorization_details` that identify the practitioner of the data user.
 - Minimum specificity of a search context.
 - A CapabilityStatement for the Custodian Server, specifying `HEAD` support and Authorization Decision responses.

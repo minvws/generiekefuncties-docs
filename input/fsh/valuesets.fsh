@@ -62,14 +62,6 @@ Description: "The purposes of use supported by GF Authentication: the allowed va
 * $v3-ActReason#HQUALIMP "health quality improvement"
 * $v3-ActReason#HSYSADMIN "health system administration"
 
-ValueSet: NlGfConsentPolicyRuleVS
-Id: nl-gf-consent-policy-rule-vs
-Title: "NL GF Consent Policy Rule ValueSet"
-Description: "The base policy of a GF Consent: opt-out (use is allowed unless an exception denies it) or opt-in (use is not allowed unless an exception permits it). A consent for primary use has either policy; a consent for secondary use always has opt-out."
-* ^status = #active
-* $v3-ActCode#OPTOUT
-* $v3-ActCode#OPTIN
-
 ValueSet: NlGfSecondaryUseConsentPurposeVS
 Id: nl-gf-secondary-use-consent-purpose-vs
 Title: "NL GF Secondary Use Consent Purposes ValueSet"

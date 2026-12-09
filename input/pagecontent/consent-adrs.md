@@ -199,20 +199,21 @@ Hieronder staan elf ontwerpbeslissingen (*architecture decision records*). Elke 
 - *FHIR R4 Consent, zoals de Advance Directive in de EPS* ([consent-eu-eps](https://build.fhir.org/ig/hl7-eu/eps/en/StructureDefinition-consent-eu-eps.html)) *en de wilsverklaring in PZP* ([ACP-AdvanceDirective](https://api.iknl.nl/docs/pzp/r4/en/StructureDefinition-ACP-AdvanceDirective.html)).
 - *Een eigen model.*
 
-**Besluit.** FHIR R4 Consent, aansluitend bij de EHDS Advance Directive Consent, met eigen profielen ([ADR-4](#gf-cns-adr-4-een-of-twee-soorten-consent)). De keuzes gebruiken HL7-codelijsten: `OPTIN` of `OPTOUT` als `policyRule`, een purpose of use per `provision`, en de zorgaanbieders als `actor`, zoals het HL7-voorbeeld [Withhold consent for disclosure to a specific provider organization](https://hl7.org/fhir/R4/consent-example-notOrg.json.html). Bij primair gebruik wordt 'Ja' `OPTOUT` met een uitzondering `deny`, en 'Nee' (een algemene beperking) `OPTIN` met een uitzondering `permit` ([aanname 2](#aannames)). De actoren, transacties en profielen sluiten aan op IHE PCF ([Alignment with IHE Privacy Consent on FHIR](./consent.html#alignment-with-ihe-privacy-consent-on-fhir)).
+**Besluit.** FHIR R4 Consent, aansluitend bij de EHDS Advance Directive Consent, met eigen profielen ([ADR-4](#gf-cns-adr-4-een-of-twee-soorten-consent)). De keuzes gebruiken HL7-codelijsten: een purpose of use per `provision`, en de zorgaanbieders als `actor`, zoals het HL7-voorbeeld [Withhold consent for disclosure to a specific provider organization](https://hl7.org/fhir/R4/consent-example-notOrg.json.html). Het type van de hoofdregel (`provision.type`) legt de keuze vast, zoals in IHE PCF; er is geen `policyRule`. Bij primair gebruik wordt 'Ja' een `permit` met een uitzondering `deny`, en 'Nee' (een algemene beperking) een `deny` met een uitzondering `permit` ([aanname 2](#aannames)). De actoren, transacties en profielen sluiten zo veel mogelijk aan aan op IHE PCF.
 
 **Waarom.**
 - *Het register gedraagt zich als een bronhouder.* In de EPS, de eerste EHDS-uitwisseling, stellen bronhouders *Advance Directives* al als FHIR Consent beschikbaar. In Nederland doet PZP hetzelfde voor wilsverklaringen en behandelaanwijzingen, op basis van de nl-core-profielen. Dezelfde basis houdt de implementatielast laag.
 - *Standaard boven maatwerk.* FHIR R4 Consent en de HL7-codelijsten zijn internationaal; het HL7-voorbeeld past op de vraag "deze zorgaanbieder niet".
 - *Hetzelfde doel als bij de uitwisseling.* De consent gebruikt dezelfde codelijst als `purpose_of_use` in [GF Authentication](./authentication.html). Een bronhouder vergelijkt het doel van een verzoek dus direct met de consent.
+- *Geen `policyRule`.* In HL7 v3 is `OPTIN` de instemming en `OPTOUT` het bezwaar van de patiënt. Dat is iets anders dan 'opt-out' als stelsel, zoals de EHDS het woord gebruikt: gegevens zijn beschikbaar, tenzij de burger bezwaar maakt. Een burger die instemt, zou in dat stelsel `OPTOUT` krijgen. De hoofdregel legt de keuze eenduidig vast, en IHE PCF gebruikt `policyRule` ook niet.
 - *Het model van Mitz past niet.* Het steunt op het zorgaanbiedertype ([ADR-1](#gf-cns-adr-1-keuzes-per-zorgaanbiedertype-of-per-zorgaanbieder)) en op toestemming in plaats van beperking ([aanname 2](#aannames)).
 
 
 **Gevolgen.**
 - *Bronhouders en hun leveranciers,* zoals EPD-leveranciers en serviceproviders die namens bronhouders uitwisselen, lezen een FHIR R4 Consent en passen de regels toe uit [Evaluating a consent](./consent.html#evaluating-a-consent), in plaats van de gesloten autorisatievraag van Mitz. Software die al Advance Directives uit de EPS of wilsverklaringen uit PZP verwerkt, kan de verwerking van de elementen hergebruiken.
 - *Leveranciers van een burgerinterface,* zoals MGO- en PGO-apps, leggen per burger ten hoogste twee consents vast ([ADR-4](#gf-cns-adr-4-een-of-twee-soorten-consent)). Ze kunnen een consent vooraf toetsen met een standaard FHIR-validator; de invarianten in de profielen houden ongeldige combinaties tegen.
-- *De beheerder van het register* kan een standaard FHIR-server gebruiken, maar moet die aanpassen: zoeken met `POST` en het PRS-object, geen `read` en `delete`, aanmaken alleen voorwaardelijk en wijzigen met `If-Match`, en de vrager wegfilteren ([ADR-10](#gf-cns-adr-10-geeft-het-register-de-keuze-of-een-beslissing-terug)). Een standaard PCF Consent Registry volstaat daarom niet.
-- De profielen leiden niet af van `consent-eu-eps` of van de PZP-profielen, omdat die de `scope` vastleggen op `adr` (wilsverklaring) of `treatment` (behandelaanwijzing). Implementaties valideren dus tegen de GF-profielen ([Alignment with other specifications](./consent.html#alignment-with-other-specifications)). Of de keuzes ook in de EPS of in PZP worden uitgewisseld, is niet uitgewerkt.
+- *De beheerder van het register* kan een standaard FHIR-server gebruiken, maar moet die aanpassen: zoeken met `POST` en het PRS-object, geen `read` en `delete`, aanmaken alleen voorwaardelijk en wijzigen met `If-Match`, en de vrager wegfilteren ([ADR-10](#gf-cns-adr-10-geeft-het-register-de-keuze-of-een-beslissing-terug)). Een standaard IHE PCF Consent Registry volstaat daarom niet.
+
 
 ## GF-CNS-ADR-4: Een of twee soorten consent?
 
@@ -226,7 +227,7 @@ Hieronder staan elf ontwerpbeslissingen (*architecture decision records*). Elke 
 **Besluit.** Twee soorten, elk met een eigen profiel: een consent voor primair gebruik (`TREAT`) en een consent voor secundair gebruik (`HRESCH` en `HQUALIMP`). Een burger heeft van elke soort ten hoogste één.
 
 **Waarom.**
-- *Andere regels.* Bij primair gebruik is de keuze een beperking met uitzonderingen per zorgaanbieder, als `OPTOUT` of `OPTIN` (artikel 8). Bij secundair gebruik is het altijd een opt-out (artikel 71), per sub-doel, zonder zorgaanbieders.
+- *Andere regels.* Bij primair gebruik is de keuze een beperking met uitzonderingen per zorgaanbieder, als `permit` of `deny` (artikel 8). Bij secundair gebruik is het altijd een opt-out (artikel 71), per sub-doel, zonder zorgaanbieders.
 - *Andere vragers.* Een zorgaanbieder vraagt vóór een uitwisseling voor zorg; een bronhouder vóór een levering aan de HDAB of een kwaliteitsregistratie, of vóór re-identificatie bij een nevenbevinding. Elk krijgt alleen de consent voor zijn doel (doelbinding en dataminimalisatie).
 - *Eén consent per vraag splitst wat samenhoort.* De vraag over zorg en de lijst uitzonderingen horen bij elkaar, en vijf resources per burger maken het beheer zwaarder zonder voordeel.
 
@@ -244,7 +245,7 @@ Hieronder staan elf ontwerpbeslissingen (*architecture decision records*). Elke 
 - *Per vraag een eigen sub-doel,* dat een ActReason-code specialiseert, zoals `research-body-material` voor lichaamsmateriaal.
 - *Een eigen sub-doel per vraag, en de soort gegevens bij onderzoek als beperking van `HRESCH`:* een `deny` voor `HRESCH` met een `class`: het FHIR-resourcetype van die gegevens.
 
-**Besluit.** Een opt-out, met per vraag een sub-doel, en de soort gegevens bij onderzoek als beperking van `HRESCH`. De consent voor secundair gebruik heeft altijd `policyRule` `OPTOUT`, en de hoofdregel staat `HQUALIMP` en `HRESCH` toe. Elke 'Nee' is een uitzondering `deny` met een sub-doel uit de [NL GF Secondary Use Purpose CodeSystem](./CodeSystem-nl-gf-secondary-use-purpose-cs.html):
+**Besluit.** Een opt-out, met per vraag een sub-doel, en de soort gegevens bij onderzoek als beperking van `HRESCH`. De hoofdregel van de consent voor secundair gebruik staat `HQUALIMP` en `HRESCH` altijd toe (`permit`). Elke 'Nee' is een uitzondering `deny` met een sub-doel uit de [NL GF Secondary Use Purpose CodeSystem](./CodeSystem-nl-gf-secondary-use-purpose-cs.html):
 
 | Sub-doel | Vraag in het prototype | Specialiseert |
 |---|---|---|
