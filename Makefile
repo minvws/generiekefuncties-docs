@@ -15,7 +15,6 @@ ig:
 		-v ./input:/app/input \
 		-v ./output:/app/output \
 		-v ./ig.ini:/app/ig.ini \
-		-v ./local-template:/app/local-template \
 		-v ./sushi-config.yaml:/app/sushi-config.yaml \
 		-v ./publication-request.json:/app/publication-request.json \
 		ig-builder

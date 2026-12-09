@@ -18,8 +18,7 @@ Run `make builder` to build the image (also after Dockerfile changes), then
 `make ig` to build the guide. `make builder` downloads the latest IG Publisher
 release; run it again to update the Publisher, or pin a version with
 `make builder PUBLISHER_VERSION=3.0.10`. Docker only downloads the Publisher again
-when the version changes. `ig.ini` uses the temporary template in `local-template/`
-(see its README), which `make ig` mounts too. The container runs with your host UID/GID so that
+when the version changes. The container runs with your host UID/GID so that
 generated output remains writable and deletable by your user. The image downloads
 only the Publisher JAR to `/opt/ig-publisher/publisher.jar`, outside the IG working
 directory (`/app`), and invokes Java directly. Publisher wrapper scripts and JARs
