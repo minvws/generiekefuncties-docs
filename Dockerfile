@@ -18,9 +18,16 @@ WORKDIR /app
 # Install the FHIR Shorthand transfiler:
 RUN npm i -g fsh-sushi
 
+# A new version invalidates the cache from here, so `make builder` downloads it.
+ARG PUBLISHER_VERSION=latest
 RUN mkdir -p /opt/ig-publisher \
-    && curl -fL https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar \
-        -o /opt/ig-publisher/publisher.jar
+    && if [ "$PUBLISHER_VERSION" = latest ]; then \
+         url=https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar; \
+       else \
+         url=https://github.com/HL7/fhir-ig-publisher/releases/download/$PUBLISHER_VERSION/publisher.jar; \
+       fi \
+    && curl -fL "$url" -o /opt/ig-publisher/publisher.jar \
+    && echo "$PUBLISHER_VERSION" > /opt/ig-publisher/version.txt
 
 # Allow builds with the host UID/GID rather than root.
 RUN chmod 1777 /app
