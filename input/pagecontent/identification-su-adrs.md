@@ -73,7 +73,7 @@ Deze begrippen gelden voor dit document en voor de [SG-pagina](./identification-
 | Begrip | Betekenis |
 |---|---|
 | BSN | Burgerservicenummer. |
-| Pseudo-BSN | Een omkeerbaar pseudoniem dat de PD van het BSN maakt voor één ontvanger (organisatie en scope). Elke ontvanger krijgt voor dezelfde deelnemer een ander pseudo-BSN. De ontvanger staat tussen haakjes, bijvoorbeeld pseudo-BSN (bronhouder) of pseudo-BSN (SPE). Alleen de PD kan een pseudo-BSN terugzetten naar het BSN. |
+| Pseudo-BSN | Een omkeerbaar pseudoniem dat de PRS van het BSN maakt voor één ontvanger (organisatie en scope). Elke ontvanger krijgt voor dezelfde deelnemer een ander pseudo-BSN. De ontvanger staat tussen haakjes, bijvoorbeeld pseudo-BSN (bronhouder) of pseudo-BSN (SPE). Alleen de PRS kan een pseudo-BSN terugzetten naar het BSN. |
 | Secundair gebruik (SG) | Gebruik van gezondheidsgegevens voor andere doelen dan de zorgverlening aan de deelnemer, zoals wetenschappelijk onderzoek. |
 | Deelnemer | De burger of patiënt van wie gegevens voor SG worden gebruikt. |
 | Bronhouder | Een partij die gegevens van deelnemers beheert. Een BSN-verwerkende bronhouder mag het BSN verwerken, zoals een zorgaanbieder. Een niet-BSN-verwerkende bronhouder mag dat niet, zoals een wellness-app of een onderzoekscohort, en gebruikt bij SG een pseudo-BSN. |
@@ -83,9 +83,9 @@ Deze begrippen gelden voor dit document en voor de [SG-pagina](./identification-
 | Datauitgifte | Het leveren van gegevens door een bronhouder aan de SPE, op verzoek van de HDAB na het verlenen van een gegevensvergunning (EHDS artikel 68, lid 7). |
 | Re-identificatie | Het terugvinden van de deelnemer bij een pseudo-BSN, bijvoorbeeld om de deelnemer te informeren over een nevenbevinding. |
 | Nevenbevinding | Een bevinding over een deelnemer die de gegevensgebruiker bij SG doet en die voor de gezondheid van de deelnemer van belang is. |
-| AD | Een vertrouwde authenticatiedienst. Ondersteunt authenticatie van de burger via DigiD en levert de bronhouder een pseudo-BSN in plaats van het BSN. |
+| VAD | Vertrouwde Authenticatie Dienst. Ondersteunt authenticatie van de burger via DigiD en levert de bronhouder een pseudo-BSN in plaats van het BSN. |
 | BD | Een vertrouwde BSN-dienst. Zoekt bij persoonskenmerken het BSN op of controleert een BSN, en levert de bronhouder een pseudo-BSN in plaats van het BSN. |
-| PD | Een vertrouwde pseudonimisatiedienst. Maakt van een BSN een pseudo-BSN, zet een pseudo-BSN om naar een pseudoniem voor een andere ontvanger, en zet een pseudo-BSN terug naar het BSN. |
+| PRS | Pseudonym Registration Service: de vertrouwde pseudonimisatiedienst. Maakt van een BSN een pseudo-BSN, zet een pseudo-BSN om naar een pseudoniem voor een andere ontvanger, en zet een pseudo-BSN terug naar het BSN. |
 | Vertrouwde derde partij (TTP) | Een partij die pseudonimiseert en de informatie bewaart om de pseudonimisering terug te draaien, los van de partijen die de gegevens leveren of gebruiken. De EHDS noemt haar in artikel 66, lid 3. |
 | Zeggenschapsregister (ZR) | Het register van GF Zeggenschap waarin de burger via de burgerinterface zijn keuzes vastlegt, waaronder de opt-out voor secundair gebruik (EHDS artikel 71) en het verzoek om niet in kennis te worden gesteld van nevenbevindingen (recht op niet-weten, EHDS artikel 58, lid 3). |
 | Zeggenschapscheck | De controle door een bronhouder in het zeggenschapsregister: heeft de deelnemer een opt-out voor secundair gebruik, of heeft hij verzocht om niet in kennis te worden gesteld van nevenbevindingen? |
@@ -139,13 +139,13 @@ Hieronder staan tien ontwerpbeslissingen (*architecture decision records*). Elke
 |---|---|---|---|
 | [GF-ID-ADR-1](#gf-id-adr-1-waarmee-wordt-gekoppeld) | Waarmee wordt gekoppeld? | Een pseudo-BSN, afgeleid van het BSN | Laat de keuze vrij |
 | [GF-ID-ADR-2](#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte) | Vooraf registreren of koppelen bij uitgifte? | Vooraf: elke niet-BSN-verwerkende bronhouder registreert een eigen pseudo-BSN; voor bestaande datasets vraagt hij het pseudo-BSN bij de uitgifte op via de BD | Laat de keuze vrij; de verplichting kan niet alleen op de opt-out steunen (art. 71, lid 8) |
-| [GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn) | Hoe verkrijgt een bronhouder zonder BSN een pseudo-BSN? | Bij voorkeur via DigiD en de AD, zodat de bronhouder weinig of geen persoonskenmerken hoeft vast te leggen; anders via de BD met persoonskenmerken | Regelt dit niet |
+| [GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn) | Hoe verkrijgt een bronhouder zonder BSN een pseudo-BSN? | Bij voorkeur via DigiD en de VAD, zodat de bronhouder weinig of geen persoonskenmerken hoeft vast te leggen; anders via de BD met persoonskenmerken | Regelt dit niet |
 | [GF-ID-ADR-4](#gf-id-adr-4-wie-is-verantwoordelijk-voor-de-pseudonimisatiedienst) | Wie is verantwoordelijk voor de pseudonimisatiedienst? | Eén TTP, los van de HDAB, aangewezen bij nationale wet | Vereist een TTP *"in accordance with national law"* (art. 66, lid 3) |
-| [GF-ID-ADR-5](#gf-id-adr-5-centraal-lokaal-of-blind-pseudonimiseren) | Centraal, lokaal of blind pseudonimiseren? | Centraal; de PD ziet het BSN | Vraagt alleen *state-of-the-art* (overweging 72) |
+| [GF-ID-ADR-5](#gf-id-adr-5-centraal-lokaal-of-blind-pseudonimiseren) | Centraal, lokaal of blind pseudonimiseren? | Centraal; de PRS ziet het BSN | Vraagt alleen *state-of-the-art* (overweging 72) |
 | [GF-ID-ADR-6](#gf-id-adr-6-versleuteling-of-koppeltabel) | Versleuteling of koppeltabel? | Deterministische versleuteling, zonder koppeltabel | Regelt dit niet |
 | [GF-ID-ADR-7](#gf-id-adr-7-omkeerbaar-of-niet-omkeerbaar) | Omkeerbaar of niet-omkeerbaar? | Het pseudo-BSN is omkeerbaar; de Lokalisatiedienst en het zeggenschapsregister krijgen een niet-omkeerbaar pseudoniem | Vereist niet, maar art. 58, lid 3, is zonder weg terug niet uitvoerbaar |
 | [GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem) | Voor wie geldt een pseudoniem? | Per ontvanger en scope; voor de SPE per gegevensvergunning; voor de Lokalisatiedienst en het zeggenschapsregister hetzelfde pseudoniem als in het primair gebruik | Regelt dit niet |
-| [GF-ID-ADR-9](#gf-id-adr-9-wie-re-identificeert-bij-een-nevenbevinding) | Wie re-identificeert bij een nevenbevinding? | De bronhouder, via de PD, met een verklaring van de HDAB; de bronhouder beslist over het informeren | De bronhouder informeert (art. 58, lid 3); wie beslist, is nationaal |
+| [GF-ID-ADR-9](#gf-id-adr-9-wie-re-identificeert-bij-een-nevenbevinding) | Wie re-identificeert bij een nevenbevinding? | De bronhouder, via de PRS, met een verklaring van de HDAB; de bronhouder beslist over het informeren | De bronhouder informeert (art. 58, lid 3); wie beslist, is nationaal |
 | [GF-ID-ADR-10](#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats) | Waar en wanneer vindt de zeggenschapscheck plaats? | Bij de bronhouder, per deelnemer, op het moment van levering; het register legt ook het verzoek vast om niet in kennis te worden gesteld | Strenger dan art. 71, lid 3, dat uitgaat van de datum van de vergunning |
 
 ## GF-ID-ADR-1: Waarmee wordt gekoppeld?
@@ -157,9 +157,9 @@ Hieronder staan tien ontwerpbeslissingen (*architecture decision records*). Elke
 - *Een betekenisloos nummer, zoals een UUID.* Het verschil zit in de reikwijdte van het nummer:
   - *Per bronhouder.* Elke bronhouder geeft de deelnemer een eigen nummer, bijvoorbeeld een UUID dat hij met de gegevens aan een onderzoeker meegeeft. Daarmee vindt de bronhouder zijn eigen record terug, bijvoorbeeld bij een nevenbevinding. Nummers van verschillende bronhouders zijn niet te koppelen. Daarvoor bewaart een tussenpartij de nummers met de persoonskenmerken uit alle bronnen, en matcht zij die. De koppelkwaliteit is dan die van persoonskenmerken, en de tussenpartij houdt een verzameling bij van wie bij welke bron bekend is.
   - *Gedeeld door alle bronhouders.* Eén nummer per persoon, zoals de Origin ID in PEP ([A.5](#a5-pep)) of het RIN-nummer van het CBS ([A.6](#a6-andere-landen)). Een partij moet het nummer uitgeven, en moet de persoon daarbij herkennen. PEP doet dat bij de registratie in één onderzoek; het CBS leidt het RIN af van het BSN en gebruikt het alleen intern.
-- *Een van het BSN afgeleid pseudoniem:* een versleuteld BSN of pseudo-BSN, waarmee deterministisch wordt gekoppeld. Ook het pseudo-BSN (bronhouder) is een nummer per bronhouder. Anders dan een UUID kan de PD het omzetten naar het pseudoniem van een andere ontvanger, omdat het van het BSN is afgeleid; een tussenpartij is dan niet nodig.
+- *Een van het BSN afgeleid pseudoniem:* een versleuteld BSN of pseudo-BSN, waarmee deterministisch wordt gekoppeld. Ook het pseudo-BSN (bronhouder) is een nummer per bronhouder. Anders dan een UUID kan de PRS het omzetten naar het pseudoniem van een andere ontvanger, omdat het van het BSN is afgeleid; een tussenpartij is dan niet nodig.
 
-**Besluit.** Een pseudo-BSN, dat de PD van het BSN afleidt.
+**Besluit.** Een pseudo-BSN, dat de PRS van het BSN afleidt.
 
 **Waarom.**
 - *Uniek en volledig.* Vrijwel iedere ingezetene heeft één BSN. Een naamswijziging of tikfout leidt niet tot een gemiste of foute koppeling, zoals bij persoonskenmerken.
@@ -189,18 +189,18 @@ De tabel vergelijkt A, B en C.
 
 | Aspect | A: vooraf registreren | B: pseudonimiseren bij uitgifte (ZorgTTP) | C: pseudo-BSN opvragen bij uitgifte |
 |---|---|---|---|
-| Wie verwerkt het BSN | De PD; DigiD of de BD, afhankelijk van de route ([GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn)); de BSN-verwerkende bronhouder | Niemand, in de variant met persoonskenmerken. Het BSN kan technisch als invoer dienen, maar is voor SG nu niet toegestaan. | De BD en de PD |
-| Wat de TTP ziet | Het BSN, per verzoek, zonder het op te slaan | Pre-pseudoniemen (PVM) of persoonskenmerken (webservice), per uitlevering | De BD ziet persoonskenmerken en het BSN; de PD het BSN |
-| Persoonskenmerken bij de bronhouder | Via de AD weinig of geen; via de BD alleen bij de registratie nodig | Alle kenmerken waarop wordt gekoppeld, zoals naam, geboortedatum, geslacht en voorletters, bij elke uitlevering | De kenmerken uit de bestaande dataset, één keer nodig voor de BD |
+| Wie verwerkt het BSN | De PRS; DigiD of de BD, afhankelijk van de route ([GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn)); de BSN-verwerkende bronhouder | Niemand, in de variant met persoonskenmerken. Het BSN kan technisch als invoer dienen, maar is voor SG nu niet toegestaan. | De BD en de PRS |
+| Wat de TTP ziet | Het BSN, per verzoek, zonder het op te slaan | Pre-pseudoniemen (PVM) of persoonskenmerken (webservice), per uitlevering | De BD ziet persoonskenmerken en het BSN; de PRS het BSN |
+| Persoonskenmerken bij de bronhouder | Via de VAD weinig of geen; via de BD alleen bij de registratie nodig | Alle kenmerken waarop wordt gekoppeld, zoals naam, geboortedatum, geslacht en voorletters, bij elke uitlevering | De kenmerken uit de bestaande dataset, één keer nodig voor de BD |
 | Wat de bronhouder bewaart | Een eigen pseudo-BSN per deelnemer | De persoonskenmerken waarop wordt gekoppeld | Na de uitgifte een eigen pseudo-BSN per deelnemer |
 | Koppelkwaliteit | Deterministisch, voor geregistreerde deelnemers | Probabilistisch op persoonskenmerken; deterministisch alleen met het BSN | Deterministisch, voor deelnemers die de BD eenduidig vindt |
 | Dekking | Deelnemers die zich na de invoering inschrijven | Elk record met voldoende persoonskenmerken, ook in bestaande datasets | Elk record waarvoor de BD het BSN vindt, ook in bestaande datasets |
 | Zeggenschapscheck vóór levering | Bij de bronhouder, per deelnemer | Niet bij de bronhouder: het zeggenschapsregister kent deelnemers via een pseudoniem van het BSN, niet via persoonskenmerken. Een check kan alleen bij de TTP, op datasetniveau, en probabilistisch. | Bij de bronhouder, per deelnemer |
 | Lokalisatie | Ja | Nee | Ja, met het bewaarde pseudo-BSN |
-| Re-identificatie bij een nevenbevinding | Via de PD, terug naar het pseudo-BSN (bronhouder) of het BSN | Niet bij de onomkeerbare methode. Bij de omkeerbare variant (TRES) ontsleutelt de TTP, op de rechten die de opdrachtgever heeft ingesteld. | Via de PD, zoals bij A |
+| Re-identificatie bij een nevenbevinding | Via de PRS, terug naar het pseudo-BSN (bronhouder) of het BSN | Niet bij de onomkeerbare methode. Bij de omkeerbare variant (TRES) ontsleutelt de TTP, op de rechten die de opdrachtgever heeft ingesteld. | Via de PRS, zoals bij A |
 | Pseudoniem per ontvanger | Ja, per ontvanger en scope | Ja, met een sleutel per afnemer en omzetting tussen domeinen | Ja, per ontvanger en scope |
-| Werk voor de bronhouder | Bij de inschrijving de AD of de BD aanroepen; het pseudo-BSN bewaren | Bij elke uitlevering de PVM draaien of de API aanroepen | Per deelnemer één keer de BD aanroepen; het pseudo-BSN bewaren |
-| Volwassenheid | De AD en de PD zijn ook nodig voor andere diensten: de AD voor de Dienst voor Toegang (DvT) voor burgers, de PD voor de [Lokalisatiedienst](./localization.html). Nieuw zijn de BD, de omzetfuncties van de PD en de grondslag. | In gebruik bij veel bronnen; ZorgTTP is gecertificeerd volgens ISO 27001 en NEN 7510 | Zoals bij A; de BD zoekt per deelnemer op persoonskenmerken |
+| Werk voor de bronhouder | Bij de inschrijving de VAD of de BD aanroepen; het pseudo-BSN bewaren | Bij elke uitlevering de PVM draaien of de API aanroepen | Per deelnemer één keer de BD aanroepen; het pseudo-BSN bewaren |
+| Volwassenheid | De VAD en de PRS zijn ook nodig voor andere diensten: de VAD voor de Dienst voor Toegang (DvT) voor burgers, de PRS voor de [Lokalisatiedienst](./localization.html). Nieuw zijn de BD, de omzetfuncties van de PRS en de grondslag. | In gebruik bij veel bronnen; ZorgTTP is gecertificeerd volgens ISO 27001 en NEN 7510 | Zoals bij A; de BD zoekt per deelnemer op persoonskenmerken |
 | Grondslag | Een wetswijziging voor de verwerking van het BSN ([aanname 2](#aannames)) | Met persoonskenmerken geen BSN-grondslag nodig; wel een AVG-grondslag voor de verstrekking | Een wetswijziging, zoals bij A |
 
 **Besluit.** D: A als hoofdroute, en C voor bestaande datasets. Elke niet-BSN-verwerkende bronhouder registreert bij de inschrijving een eigen pseudo-BSN per deelnemer (A). Voor bestaande datasets, en voor deelnemers die nog geen pseudo-BSN hebben, vraagt de bronhouder het pseudo-BSN bij de uitgifte op via de BD (C). Daarna bewaart hij het, zodat een volgende uitgifte via A loopt.
@@ -209,50 +209,50 @@ De tabel vergelijkt A, B en C.
 - *Eén kenmerk voor alle use-cases.* Het pseudo-BSN (bronhouder) dient de zeggenschapscheck, lokalisatie, re-identificatie en uitgifte. A en C leveren dat kenmerk; B dient alleen de uitgifte.
 - *C en niet B voor bestaande datasets.* Met C krijgt de bronhouder een pseudo-BSN, zodat hij het zeggenschapsregister zelf kan bevragen ([GF-ID-ADR-10](#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats)). Bij B kent het register de deelnemer niet, en kan de bronhouder geen zeggenschapscheck doen. Lokalisatie kan bij B helemaal niet.
 - *Deterministisch koppelen.* Zie [GF-ID-ADR-1](#gf-id-adr-1-waarmee-wordt-gekoppeld).
-- *Dataminimalisatie bij de bronhouder.* Bij A via de AD hoeft een bronhouder weinig of geen andere persoonskenmerken vast te leggen ([GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn)). Bij B moet hij juist de persoonskenmerken bewaren waarop wordt gekoppeld. Bij C gebruikt hij kenmerken die al in zijn bestaande dataset staan.
-- *Minder identificerende gegevens in omloop.* Bij A verlaten persoonskenmerken de bronhouder hooguit één keer, bij de registratie via de BD, en via de AD helemaal niet. Bij C gaan ze één keer per deelnemer naar de BD. Bij B gaan ze bij elke uitgifte naar de TTP.
+- *Dataminimalisatie bij de bronhouder.* Bij A via de VAD hoeft een bronhouder weinig of geen andere persoonskenmerken vast te leggen ([GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn)). Bij B moet hij juist de persoonskenmerken bewaren waarop wordt gekoppeld. Bij C gebruikt hij kenmerken die al in zijn bestaande dataset staan.
+- *Minder identificerende gegevens in omloop.* Bij A verlaten persoonskenmerken de bronhouder hooguit één keer, bij de registratie via de BD, en via de VAD helemaal niet. Bij C gaan ze één keer per deelnemer naar de BD. Bij B gaan ze bij elke uitgifte naar de TTP.
 - *Haalbaar binnen de levertermijn.* Na een vergunning heeft de bronhouder drie maanden om te leveren (artikel 60, lid 2). De route via DigiD vraagt een handeling van de burger, en werkt alleen vooraf. C vraagt geen handeling van de burger, en kan bij de uitgifte.
 
 **Toets aan de EHDS.**
 - De EHDS verplicht niet tot vooraf registreren, en verbiedt het niet. Overweging 72 vraagt pseudonimiseren *"as early as possible in the process of making data available"*. Dat gaat over het uitgifteproces, en dwingt registratie vóór een aanvraag niet af. C past daar ook bij.
 - *De verplichting kan niet alleen op de opt-out steunen.* Een bronhouder die de persoon voor zijn eigen doelen niet hoeft te identificeren, hoeft volgens artikel 71, lid 8, geen extra gegevens te verkrijgen *alleen* om de opt-out toe te passen. Een plicht om een pseudo-BSN te registreren of op te vragen moet daarom in nationale wetgeving worden geregeld en ook steunen op koppelen en op nevenbevindingen (artikel 58, lid 3).
-- *Bronhouders zonder BSN vallen onder de EHDS.* Ontwikkelaars van wellness-apps en partijen die onderzoek doen, zijn bronhouders (artikel 2, lid 2, onder t). Zij hebben het BSN niet, en verkrijgen een pseudo-BSN via de AD of de BD ([GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn)).
+- *Bronhouders zonder BSN vallen onder de EHDS.* Ontwikkelaars van wellness-apps en partijen die onderzoek doen, zijn bronhouders (artikel 2, lid 2, onder t). Zij hebben het BSN niet, en verkrijgen een pseudo-BSN via de VAD of de BD ([GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn)).
 - *De bronhouder moet de persoon kunnen terugvinden.* Artikel 58, lid 3, laat de bronhouder de persoon informeren over een nevenbevinding. Bij A en C gebeurt dat via het pseudo-BSN (bronhouder); bij B moet de bronhouder een eigen koppeling bijhouden.
 - *Dataminimalisatie bij de bronhouder volgt uit de AVG* (artikel 5, lid 1, onder c), niet uit de EHDS. De dataminimalisatie in artikel 66, lid 1, gaat over wat de HDAB beschikbaar stelt.
 
 **Gevolgen.**
 - De koppelkwaliteit hangt af van de dekking: van de registratie bij nieuwe deelnemers (A), en van de treffers van de BD bij bestaande datasets (C).
-- Niet-BSN-verwerkende bronhouders moeten de AD of de BD aansluiten en het pseudo-BSN bewaren.
+- Niet-BSN-verwerkende bronhouders moeten de VAD of de BD aansluiten en het pseudo-BSN bewaren.
 - De BD moet per deelnemer kunnen opzoeken op persoonskenmerken. Voor een record zonder eenduidige treffer krijgt de bronhouder geen pseudo-BSN, en kan hij geen zeggenschapscheck doen. Of zo'n record zonder pseudo-BSN mag worden geleverd, is een open punt ([roadmap](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
-- De vergelijking gaat over het model, niet over de leverancier. ZorgTTP kan de rol van de PD invullen ([GF-ID-ADR-4](#gf-id-adr-4-wie-is-verantwoordelijk-voor-de-pseudonimisatiedienst)). Haar omkeerbare dienst TRES lijkt technisch op de PD: deterministische versleuteling per afnemer, met een functie om om te zetten naar een andere sleutel.
+- De vergelijking gaat over het model, niet over de leverancier. ZorgTTP kan de rol van de PRS invullen ([GF-ID-ADR-4](#gf-id-adr-4-wie-is-verantwoordelijk-voor-de-pseudonimisatiedienst)). Haar omkeerbare dienst TRES lijkt technisch op de PRS: deterministische versleuteling per afnemer, met een functie om om te zetten naar een andere sleutel.
 
 ## GF-ID-ADR-3: Hoe verkrijgt een bronhouder zonder BSN een pseudo-BSN?
 
 **Vraag.** Via welke route verkrijgt een bronhouder die het BSN niet mag verwerken een eigen pseudo-BSN?
 
 **Opties.**
-- *Via DigiD en een authenticatiedienst.* De burger logt via de AD in bij DigiD. DigiD levert het BSN zo dat alleen de PD het kan lezen; de AD stuurt het door. Daarvoor zijn twee technische varianten:
-  - *DigiD-SAML met een sleutel van de PD.* De AD sluit met een eigen aansluiting aan op DigiD. De sleutel waarmee DigiD de SAML-assertie versleutelt, is een sleutel van de PD, die de PD in haar HSM maakt en bewaart. De AD kan de assertie niet ontsleutelen, de PD wel.
-  - *BSNk.* DigiD levert via BSNk een versleutelde identiteit voor een dienstverlener op de Autorisatielijst BSN ([A.4](#a4-bsnk-polymorfe-pseudonimisering)). De PD moet dan die dienstverlener zijn, met eigen BSNk-sleutels; de AD stuurt de versleutelde identiteit alleen door.
-- *Via een BSN-dienst met persoonskenmerken.* De BD zoekt het BSN op en laat de PD het pseudo-BSN maken.
-- *Direct via BSNk, zonder PD.* DigiD levert de bronhouder via BSNk een versleuteld pseudoniem dat alleen voor die bronhouder geldt ([A.4](#a4-bsnk-polymorfe-pseudonimisering)). Dit is een ander gebruik van BSNk dan in de eerste optie: hier is de bronhouder zelf de dienstverlener, en krijgt hij een pseudoniem in plaats van een identiteit. BSNk ziet het BSN niet. In de gepubliceerde use-cases van BSNk staat geen omzetting naar een pseudoniem voor een andere ontvanger, of terug naar het BSN. Zo'n pseudoniem kan daarom de use-cases niet bedienen.
+- *Via DigiD en een authenticatiedienst.* De burger logt via de VAD in bij DigiD. DigiD levert het BSN zo dat alleen de PRS het kan lezen; de VAD stuurt het door. Daarvoor zijn twee technische varianten:
+  - *DigiD-SAML met een sleutel van de PRS.* De VAD sluit met een eigen aansluiting aan op DigiD. De sleutel waarmee DigiD de SAML-assertie versleutelt, is een sleutel van de PRS, die de PRS in haar HSM maakt en bewaart. De VAD kan de assertie niet ontsleutelen, de PRS wel.
+  - *BSNk.* DigiD levert via BSNk een versleutelde identiteit voor een dienstverlener op de Autorisatielijst BSN ([A.4](#a4-bsnk-polymorfe-pseudonimisering)). De PRS moet dan die dienstverlener zijn, met eigen BSNk-sleutels; de VAD stuurt de versleutelde identiteit alleen door.
+- *Via een BSN-dienst met persoonskenmerken.* De BD zoekt het BSN op en laat de PRS het pseudo-BSN maken.
+- *Direct via BSNk, zonder PRS.* DigiD levert de bronhouder via BSNk een versleuteld pseudoniem dat alleen voor die bronhouder geldt ([A.4](#a4-bsnk-polymorfe-pseudonimisering)). Dit is een ander gebruik van BSNk dan in de eerste optie: hier is de bronhouder zelf de dienstverlener, en krijgt hij een pseudoniem in plaats van een identiteit. BSNk ziet het BSN niet. In de gepubliceerde use-cases van BSNk staat geen omzetting naar een pseudoniem voor een andere ontvanger, of terug naar het BSN. Zo'n pseudoniem kan daarom de use-cases niet bedienen.
 - *De burger brengt het pseudo-BSN zelf mee,* bijvoorbeeld als attestatie in een EUDI-wallet. Dit is een mogelijke route op termijn.
 - *Geen pseudo-BSN:* koppelen op persoonskenmerken bij uitgifte ([GF-ID-ADR-2](#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte), optie B).
 
-**Besluit.** Beide routes: via DigiD en de AD, en via de BD met persoonskenmerken. De route via de AD heeft de voorkeur als de burger zelf inlogt; de route via de BD is er voor bronhouders die alleen persoonskenmerken hebben, zoals bij bestaande datasets ([GF-ID-ADR-2](#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte)). Voor de route via de AD wordt de variant met DigiD-SAML en een sleutel van de PD uitgewerkt; BSNk is een alternatief.
+**Besluit.** Beide routes: via DigiD en de VAD, en via de BD met persoonskenmerken. De route via de VAD heeft de voorkeur als de burger zelf inlogt; de route via de BD is er voor bronhouders die alleen persoonskenmerken hebben, zoals bij bestaande datasets ([GF-ID-ADR-2](#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte)). Voor de route via de VAD wordt de variant met DigiD-SAML en een sleutel van de PRS uitgewerkt; BSNk is een alternatief.
 
 **Waarom.**
 - *Twee soorten bronhouders.* Een app of portaal heeft een burger die inlogt. Een cohort of register heeft alleen persoonskenmerken, ook van deelnemers uit het verleden.
-- *Geen BSN bij de bronhouder.* Bij beide routes krijgt de bronhouder alleen het pseudo-BSN. Bij de route via de AD ziet ook de AD zelf het BSN niet.
-- *Dataminimalisatie bij de bronhouder.* Via de AD krijgt de bronhouder het pseudo-BSN zonder dat hij persoonskenmerken nodig heeft. Een app hoeft dan naast het account alleen het pseudo-BSN te bewaren, en geen naam, geboortedatum of adres. Via de BD heeft de bronhouder geboortedatum, geboortenaam en geslacht nodig.
-- *Hergebruik.* De AD is ook nodig voor de Dienst voor Toegang (DvT) voor burgers, en de PD ook voor de [Lokalisatiedienst](./localization.html). Alleen de BD is een dienst die er specifiek voor SG bij komt.
-- *DigiD-SAML boven BSNk.* De variant met DigiD-SAML gebruikt een gewone DigiD-aansluiting van de AD, met een sleutel in de HSM van de PD. Zo is zij ook uitgewerkt in de voorbeeldimplementatie van de PD, nu nog als mock. Bij BSNk heeft de PD een eigen BSNk-aansluiting en eigen sleutels nodig, en moet DigiD een versleutelde identiteit leveren voor een andere organisatie dan de partij die op DigiD is aangesloten.
+- *Geen BSN bij de bronhouder.* Bij beide routes krijgt de bronhouder alleen het pseudo-BSN. Bij de route via de VAD ziet ook de VAD zelf het BSN niet.
+- *Dataminimalisatie bij de bronhouder.* Via de VAD krijgt de bronhouder het pseudo-BSN zonder dat hij persoonskenmerken nodig heeft. Een app hoeft dan naast het account alleen het pseudo-BSN te bewaren, en geen naam, geboortedatum of adres. Via de BD heeft de bronhouder geboortedatum, geboortenaam en geslacht nodig.
+- *Hergebruik.* De VAD is ook nodig voor de Dienst voor Toegang (DvT) voor burgers, en de PRS ook voor de [Lokalisatiedienst](./localization.html). Alleen de BD is een dienst die er specifiek voor SG bij komt.
+- *DigiD-SAML boven BSNk.* De variant met DigiD-SAML gebruikt een gewone DigiD-aansluiting van de VAD, met een sleutel in de HSM van de PRS. Zo is zij ook uitgewerkt in de voorbeeldimplementatie van de PRS, nu nog als mock. Bij BSNk heeft de PRS een eigen BSNk-aansluiting en eigen sleutels nodig, en moet DigiD een versleutelde identiteit leveren voor een andere organisatie dan de partij die op DigiD is aangesloten.
 
 **Toets aan de EHDS.** De EHDS regelt niet hoe een bronhouder een persoon identificeert of authenticeert. De routes volgen uit nationale wetgeving over het BSN en DigiD. Health-RI noemt de wetgeving over het BSN *"op dit moment nog een obstakel voor het gebruik van DigiD als inlogmiddel voor burgers en patiënten"* ([A.2](#a2-health-ri)). Dat is een nationaal obstakel, geen EHDS-eis.
 
 **Gevolgen.**
-- Bij de variant met DigiD-SAML is de AD de partij die op DigiD is aangesloten en het versleutelde BSN ontvangt, al kan zij het niet lezen. Logius moet bevestigen dat de AD zo kan aansluiten, met een sleutel van de PD. Of het doorsturen van het versleutelde BSN als verwerking door de AD geldt, is een open punt ([roadmap](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
-- Bij de variant met BSNk staat de PD op de Autorisatielijst BSN en heeft zij eigen BSNk-sleutels. Of DigiD via BSNk een versleutelde identiteit kan leveren voor een andere organisatie dan de partij die op DigiD is aangesloten, moet met Logius worden afgestemd.
+- Bij de variant met DigiD-SAML is de VAD de partij die op DigiD is aangesloten en het versleutelde BSN ontvangt, al kan zij het niet lezen. Logius moet bevestigen dat de VAD zo kan aansluiten, met een sleutel van de PRS. Of het doorsturen van het versleutelde BSN als verwerking door de VAD geldt, is een open punt ([roadmap](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
+- Bij de variant met BSNk staat de PRS op de Autorisatielijst BSN en heeft zij eigen BSNk-sleutels. Of DigiD via BSNk een versleutelde identiteit kan leveren voor een andere organisatie dan de partij die op DigiD is aangesloten, moet met Logius worden afgestemd.
 - De route via de BD vraagt een BD die op persoonskenmerken kan zoeken, en een werkwijze voor geen of meerdere treffers. De BD verwerkt het BSN.
 - Heeft de bronhouder het pseudo-BSN via de BD verkregen, dan hoeft hij de persoonskenmerken daarna alleen te bewaren als hij ze voor zijn eigen doel nodig heeft.
 
@@ -268,67 +268,67 @@ De tabel vergelijkt A, B en C.
 - *Een TTP per bronhouder of samenwerkingsverband.* Dit is de huidige praktijk: bronhouders en registers contracteren ZorgTTP ([A.1](#a1-zorgttp)).
 - *Geen enkele TTP, maar gespreid vertrouwen:* met *secure multi-party computation* (TEHDAS2 D7.2), of met meerdere servers zoals in PEP ([A.5](#a5-pep)).
 
-**Besluit.** Eén PD voor alle bronhouders, als TTP los van de HDAB, aangewezen bij nationale wet. Voor de taken voor secundair gebruik werkt de PD onder toezicht van de HDAB.
+**Besluit.** Eén PRS voor alle bronhouders, als TTP los van de HDAB, aangewezen bij nationale wet. Voor de taken voor secundair gebruik werkt de PRS onder toezicht van de HDAB.
 
 **Waarom.**
 - *De EHDS vraagt een grondslag in nationale wet.* Alleen de HDAB of een TTP *"in accordance with national law"* mag de informatie hebben om terug te draaien (artikel 66, lid 3). Het BSN verwerken vraagt ook een wettelijke grondslag ([aanname 2](#aannames)).
-- *Eén PD voor consistente pseudoniemen.* Alleen als alle bronhouders dezelfde PD en sleutels gebruiken, krijgen hun gegevens over dezelfde deelnemer hetzelfde pseudo-BSN (SPE). TTP's per bronhouder of samenwerkingsverband koppelen niet over bronnen heen.
+- *Eén PRS voor consistente pseudoniemen.* Alleen als alle bronhouders dezelfde PRS en sleutels gebruiken, krijgen hun gegevens over dezelfde deelnemer hetzelfde pseudo-BSN (SPE). TTP's per bronhouder of samenwerkingsverband koppelen niet over bronnen heen.
 - *Functiescheiding.* De HDAB ziet het BSN niet. Dat is dezelfde reden waarom ZorgTTP in 2007 als aparte stichting is opgericht ([A.1](#a1-zorgttp)).
 
 **Toets aan de EHDS.**
 - Artikel 66, lid 3, eist een TTP *"in accordance with national law"*. Een contract met de HDAB alleen is daarom niet genoeg: de nationale wet moet de rol regelen. "Contracted by the HDAB" in TEHDAS2 D7.2 is een uitwerking die de EHDS niet eist, maar wel toestaat.
-- Overweging 72 staat pseudonimisering door de HDAB en door bronhouders toe, en laat beide dat uitbesteden aan verwerkers. Een PD die de bronhouder aanroept, past daarbij.
-- Volgens overweging 79 is de bronhouder verwerkingsverantwoordelijke voor de verstrekking aan de HDAB, en de HDAB voor de voorbereiding. De PD werkt in beide fasen. In welke rol, als verwerker van de bronhouder of van de HDAB, of als zelfstandige TTP, moet de nationale wet bepalen.
+- Overweging 72 staat pseudonimisering door de HDAB en door bronhouders toe, en laat beide dat uitbesteden aan verwerkers. Een PRS die de bronhouder aanroept, past daarbij.
+- Volgens overweging 79 is de bronhouder verwerkingsverantwoordelijke voor de verstrekking aan de HDAB, en de HDAB voor de voorbereiding. De PRS werkt in beide fasen. In welke rol, als verwerker van de bronhouder of van de HDAB, of als zelfstandige TTP, moet de nationale wet bepalen.
 
 **Gevolgen.**
-- De nationale wet moet de PD aanwijzen als TTP. Dat staat als open punt in de [roadmap](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg).
-- De PD heeft ook taken buiten secundair gebruik, zoals de OPRF-evaluatie voor [GF Localization](./localization.html) in het primair gebruik. Daarvoor geldt een andere grondslag. Voor de Lokalisatiedienst en het zeggenschapsregister gebruikt de PD in beide gevallen dezelfde sleutel, zodat het pseudoniem gelijk is ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem)).
-- Een bestaande partij, zoals ZorgTTP, kan na aanbesteding de rol van de PD invullen. De keuze tussen de modellen in [GF-ID-ADR-2](#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte) staat los van de leverancier.
+- De nationale wet moet de PRS aanwijzen als TTP. Dat staat als open punt in de [roadmap](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg).
+- De PRS heeft ook taken buiten secundair gebruik, zoals de OPRF-evaluatie voor [GF Localization](./localization.html) in het primair gebruik. Daarvoor geldt een andere grondslag. Voor de Lokalisatiedienst en het zeggenschapsregister gebruikt de PRS in beide gevallen dezelfde sleutel, zodat het pseudoniem gelijk is ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem)).
+- Een bestaande partij, zoals ZorgTTP, kan na aanbesteding de rol van de PRS invullen. De keuze tussen de modellen in [GF-ID-ADR-2](#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte) staat los van de leverancier.
 
 ## GF-ID-ADR-5: Centraal, lokaal of blind pseudonimiseren?
 
-**Vraag.** Waar vindt de cryptografische bewerking plaats, en ziet de PD het BSN?
+**Vraag.** Waar vindt de cryptografische bewerking plaats, en ziet de PRS het BSN?
 
 **Opties.**
 - *Lokaal, met een gedeelde sleutel.* Elke bronhouder pseudonimiseert zelf, met dezelfde sleutel. Dat is koppelbaar, maar een gelekte sleutel bij één bronhouder raakt alle bronhouders.
 - *Lokaal en centraal, in twee stappen* (ZorgTTP, [A.1](#a1-zorgttp)). De bronhouder hasht de gegevens zonder geheime sleutel, omdat de eerste stap bij alle bronhouders gelijk moet zijn. De TTP versleutelt daarna met een sleutel per afnemer. De openbare methodebeschrijving zegt zelf dat de eerste stap *"slechts een beperkte beveiliging biedt"*.
-- *Centraal, de PD ziet het BSN.* De bronhouder stuurt het BSN of zijn pseudo-BSN; de PD bewerkt het in een HSM.
+- *Centraal, de PRS ziet het BSN.* De bronhouder stuurt het BSN of zijn pseudo-BSN; de PRS bewerkt het in een HSM.
 - *Blind of polymorf: de centrale dienst ziet het BSN niet.* Voorbeelden zijn de OPRF-evaluatie van [GF Pseudonymisation](./pseudonymisation.html) (niet omkeerbaar), BSNk ([A.4](#a4-bsnk-polymorfe-pseudonimisering); in de gepubliceerde use-cases geen omzetting tussen ontvangers), de *blinded pseudonymisation* van het Belgische eHealth-platform ([A.6](#a6-andere-landen)), en PEP en n-PEP ([A.5](#a5-pep); n-PEP zet omkeerbaar om tussen domeinen, maar is nog onderzoek).
 
-**Besluit.** Centraal. De PD ziet het BSN, niet geblindeerd.
+**Besluit.** Centraal. De PRS ziet het BSN, niet geblindeerd.
 
 **Waarom.**
-- *Omzetten en terugzetten.* Omzetten naar een andere ontvanger ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem)) en terugzetten naar het BSN ([GF-ID-ADR-9](#gf-id-adr-9-wie-re-identificeert-bij-een-nevenbevinding)) vragen dat de PD het BSN, of iets gelijkwaardigs, kan terughalen. De blinde technieken die in Nederland in gebruik zijn, OPRF en BSNk, bieden dat niet.
+- *Omzetten en terugzetten.* Omzetten naar een andere ontvanger ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem)) en terugzetten naar het BSN ([GF-ID-ADR-9](#gf-id-adr-9-wie-re-identificeert-bij-een-nevenbevinding)) vragen dat de PRS het BSN, of iets gelijkwaardigs, kan terughalen. De blinde technieken die in Nederland in gebruik zijn, OPRF en BSNk, bieden dat niet.
 - *Geen software en sleutels bij de bronhouder.* De bronhouder roept alleen een API aan. Bij de twee-stapsmethode moet elke bronhouder de PVM installeren.
-- *Geen zwakke eerste stap.* Volgens TEHDAS2 D7.2 telt het hashen van directe identificatoren zonder geheime sleutel niet als pseudonimisering. In de keten van ZorgTTP maakt de tweede stap dat goed; bij een centrale PD is er geen tussenresultaat met die zwakte.
+- *Geen zwakke eerste stap.* Volgens TEHDAS2 D7.2 telt het hashen van directe identificatoren zonder geheime sleutel niet als pseudonimisering. In de keten van ZorgTTP maakt de tweede stap dat goed; bij een centrale PRS is er geen tussenresultaat met die zwakte.
 
 **Toets aan de EHDS.** De EHDS vraagt alleen *"state-of-the-art pseudonymisation"* en zegt dat die technieken *"should be further developed"* (overweging 72). Zij schrijft geen techniek voor. De opmerking over hashen zonder sleutel komt uit TEHDAS2, niet uit de EHDS.
 
 **Gevolgen.**
-- De PD is een plek waar veel BSN's langskomen. De maatregelen zijn: sleutels in een HSM, geen opslag van het BSN, en logging zonder BSN of pseudoniem.
+- De PRS is een plek waar veel BSN's langskomen. De maatregelen zijn: sleutels in een HSM, geen opslag van het BSN, en logging zonder BSN of pseudoniem.
 - Wordt n-PEP of een vergelijkbare blinde techniek met omzetting en terugzetting volwassen, dan kan deze beslissing worden herzien.
-- GF Localization gebruikt wel blinde OPRF-evaluatie: de client blindeert het BSN, zodat de PD het niet ziet. Voor een bronhouder met alleen een pseudo-BSN voert de PD die stappen zelf uit, met hetzelfde resultaat ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem)).
+- GF Localization gebruikt wel blinde OPRF-evaluatie: de client blindeert het BSN, zodat de PRS het niet ziet. Voor een bronhouder met alleen een pseudo-BSN voert de PRS die stappen zelf uit, met hetzelfde resultaat ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem)).
 
 ## GF-ID-ADR-6: Versleuteling of koppeltabel?
 
-**Vraag.** Maakt en herleidt de PD een pseudoniem met een sleutel, zonder iets op te slaan, of met een opgeslagen koppeltabel?
+**Vraag.** Maakt en herleidt de PRS een pseudoniem met een sleutel, zonder iets op te slaan, of met een opgeslagen koppeltabel?
 
 **Opties.**
-- *Deterministische versleuteling,* zoals in de [pseudoniemendienst](https://github.com/minvws/gfmodules-pseudoniemendienst). Het pseudoniem is een versleuteling van BSN, ontvanger en scope, met sleutels per ontvanger en sleutelversie in een HSM. De PD slaat niets op.
-- *Een koppeltabel.* De PD bewaart per ontvanger de koppeling tussen BSN en pseudoniem, bijvoorbeeld met willekeurige nummers. TEHDAS2 D7.2 noemt opzoektabellen als een van de technieken.
+- *Deterministische versleuteling,* zoals in de [pseudoniemendienst](https://github.com/minvws/gfmodules-pseudoniemendienst). Het pseudoniem is een versleuteling van BSN, ontvanger en scope, met sleutels per ontvanger en sleutelversie in een HSM. De PRS slaat niets op.
+- *Een koppeltabel.* De PRS bewaart per ontvanger de koppeling tussen BSN en pseudoniem, bijvoorbeeld met willekeurige nummers. TEHDAS2 D7.2 noemt opzoektabellen als een van de technieken.
 - *Versleuteling met een koppeltabel ernaast.* TEHDAS2 D7.2 raadt aan ook de koppelingen te bewaren, zodat correcties in de invoer kunnen worden verwerkt.
 
 **Besluit.** Deterministische versleuteling, zonder koppeltabel.
 
 **Waarom.**
-- *Geen centrale lijst van wie waar bekend is.* Een koppeltabel bij de PD laat zien bij welke bronhouders en registers een deelnemer bekend is. Zo'n verzameling is een doelwit.
-- *Eenvoudig.* Zonder opslag hoeft de PD geen tabel te beheren, te synchroniseren of te herstellen, en kan zij eenvoudig opschalen.
+- *Geen centrale lijst van wie waar bekend is.* Een koppeltabel bij de PRS laat zien bij welke bronhouders en registers een deelnemer bekend is. Zo'n verzameling is een doelwit.
+- *Eenvoudig.* Zonder opslag hoeft de PRS geen tabel te beheren, te synchroniseren of te herstellen, en kan zij eenvoudig opschalen.
 
 **Toets aan de EHDS.** De EHDS schrijft geen techniek voor (overweging 72). Het advies om koppelingen te bewaren komt uit TEHDAS2.
 
 **Gevolgen.**
-- *Sleutelrotatie.* Na een nieuwe sleutelversie maakt de PD van hetzelfde BSN een ander pseudoniem. Na het vernietigen van een sleutelversie kan de PD een oud pseudoniem niet meer omzetten. Pseudo-BSN's die bronhouders lang bewaren, moeten daarom tijdig worden omgezet naar de nieuwe versie. Voor het niet-omkeerbare pseudoniem in het zeggenschapsregister kan dat niet ([GF-ID-ADR-7](#gf-id-adr-7-omkeerbaar-of-niet-omkeerbaar)) (roadmappunt [*Sleutelrotatie*](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
-- *Correcties.* Wordt een BSN gecorrigeerd, bijvoorbeeld bij een persoon die twee BSN's heeft gekregen ([GF-ID-ADR-1](#gf-id-adr-1-waarmee-wordt-gekoppeld)), dan kan de PD de oude en de nieuwe pseudoniemen niet aan elkaar koppelen.
+- *Sleutelrotatie.* Na een nieuwe sleutelversie maakt de PRS van hetzelfde BSN een ander pseudoniem. Na het vernietigen van een sleutelversie kan de PRS een oud pseudoniem niet meer omzetten. Pseudo-BSN's die bronhouders lang bewaren, moeten daarom tijdig worden omgezet naar de nieuwe versie. Voor het niet-omkeerbare pseudoniem in het zeggenschapsregister kan dat niet ([GF-ID-ADR-7](#gf-id-adr-7-omkeerbaar-of-niet-omkeerbaar)) (roadmappunt [*Sleutelrotatie*](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
+- *Correcties.* Wordt een BSN gecorrigeerd, bijvoorbeeld bij een persoon die twee BSN's heeft gekregen ([GF-ID-ADR-1](#gf-id-adr-1-waarmee-wordt-gekoppeld)), dan kan de PRS de oude en de nieuwe pseudoniemen niet aan elkaar koppelen.
 - *Post-quantum.* De versleuteling is symmetrisch (AES-256). TEHDAS2 D7.2 vraagt bij de keuze van technieken rekening te houden met post-quantumveiligheid.
 
 ## GF-ID-ADR-7: Omkeerbaar of niet-omkeerbaar?
@@ -337,26 +337,26 @@ De tabel vergelijkt A, B en C.
 
 **Opties.**
 - *Niet omkeerbaar.* Dit is de standaardmethode van ZorgTTP, waarbij de weg terug *"by design"* is uitgesloten ([A.1](#a1-zorgttp)), en de OPRF-evaluatie van [GF Pseudonymisation](./pseudonymisation.html).
-- *Omkeerbaar.* Dit zijn de dienst TRES van ZorgTTP en de voorbeeldimplementatie van de PD.
+- *Omkeerbaar.* Dit zijn de dienst TRES van ZorgTTP en de voorbeeldimplementatie van de PRS.
 - *Per use-case verschillend.*
 
 **Besluit.** Het pseudo-BSN is omkeerbaar. De Lokalisatiedienst en het zeggenschapsregister krijgen een niet-omkeerbaar pseudoniem.
 
 **Waarom.**
 - *Nevenbevindingen.* Een niet-BSN-verwerkende bronhouder moet een nevenbevinding bij het pseudo-BSN (SPE) kunnen terugvinden in zijn eigen gegevens ([GF-ID-ADR-9](#gf-id-adr-9-wie-re-identificeert-bij-een-nevenbevinding)).
-- *Omzetten.* De PD zet het pseudo-BSN (bronhouder) om naar het pseudoniem voor een andere ontvanger. Dat kan alleen als zij het eerst kan terugzetten.
-- *De Lokalisatiedienst en het zeggenschapsregister hoeven niet terug.* Zij vergelijken alleen pseudoniemen. Elke omzetting gaat één kant op, van het BSN naar hun pseudoniem: voor een bronhouder vanuit zijn pseudo-BSN, en voor een burger die een keuze vastlegt via DigiD en de AD.
-- *Minder schade bij een lek.* Ook de PD kan een niet-omkeerbaar pseudoniem niet terugzetten naar het BSN. Zij kan alleen bij een bekend BSN het pseudoniem berekenen. Wie een gelekt register wil herleiden, heeft daarvoor de sleutel van de PD nodig, en moet dan nog elk mogelijk BSN proberen.
+- *Omzetten.* De PRS zet het pseudo-BSN (bronhouder) om naar het pseudoniem voor een andere ontvanger. Dat kan alleen als zij het eerst kan terugzetten.
+- *De Lokalisatiedienst en het zeggenschapsregister hoeven niet terug.* Zij vergelijken alleen pseudoniemen. Elke omzetting gaat één kant op, van het BSN naar hun pseudoniem: voor een bronhouder vanuit zijn pseudo-BSN, en voor een burger die een keuze vastlegt via DigiD en de VAD.
+- *Minder schade bij een lek.* Ook de PRS kan een niet-omkeerbaar pseudoniem niet terugzetten naar het BSN. Zij kan alleen bij een bekend BSN het pseudoniem berekenen. Wie een gelekt register wil herleiden, heeft daarvoor de sleutel van de PRS nodig, en moet dan nog elk mogelijk BSN proberen.
 
 **Toets aan de EHDS.**
 - Artikel 66, lid 3, gaat ervan uit dat er informatie is om de pseudonimisering terug te draaien, en beperkt wie die heeft. Artikel 58, lid 3, laat de bronhouder de persoon informeren over een nevenbevinding. Zonder weg terug van het pseudoniem in de SPE naar de bronhouder kan dat niet.
 - De EHDS verbiedt niet-omkeerbare pseudoniemen niet. Dat TEHDAS2 D7.2 ze *"discouraged"* noemt, behalve voor bestaande gegevens, is een aanbeveling.
 
 **Gevolgen.**
-- De sleutels van de PD moeten worden beschermd, en terugzetten mag alleen onder voorwaarden ([GF-ID-ADR-9](#gf-id-adr-9-wie-re-identificeert-bij-een-nevenbevinding)).
+- De sleutels van de PRS moeten worden beschermd, en terugzetten mag alleen onder voorwaarden ([GF-ID-ADR-9](#gf-id-adr-9-wie-re-identificeert-bij-een-nevenbevinding)).
 - De niet-omkeerbare pseudoniemen zijn de OPRF-evaluatie uit [GF-PSD-1](./pseudonymisation.html#gf-psd-1-evaluate-blinded-input), zoals in het primair gebruik ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem)).
-- Het zeggenschapsregister kan niet zelf een opt-out aan de bronhouders melden, omdat de PD zijn pseudoniem niet kan omzetten naar het pseudo-BSN van een bronhouder. Die optie is in [GF-ID-ADR-10](#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats) niet gekozen.
-- *Sleutelrotatie in het zeggenschapsregister.* Een keuze blijft jaren geldig, maar het register kan een opgeslagen pseudoniem niet zelf omzetten naar een nieuwe sleutelversie. Tijdens een overgangsperiode bevat de JWE ook de evaluatie onder de oude sleutel, zodat het register een record bij een raadpleging kan omzetten. Een record dat in die periode niet wordt geraadpleegd, raakt onvindbaar als de oude sleutel wordt vernietigd. De PD moet een oude sleutelversie voor het register daarom actief houden zolang er keuzes onder staan.
+- Het zeggenschapsregister kan niet zelf een opt-out aan de bronhouders melden, omdat de PRS zijn pseudoniem niet kan omzetten naar het pseudo-BSN van een bronhouder. Die optie is in [GF-ID-ADR-10](#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats) niet gekozen.
+- *Sleutelrotatie in het zeggenschapsregister.* Een keuze blijft jaren geldig, maar het register kan een opgeslagen pseudoniem niet zelf omzetten naar een nieuwe sleutelversie. Tijdens een overgangsperiode bevat de JWE ook de evaluatie onder de oude sleutel, zodat het register een record bij een raadpleging kan omzetten. Een record dat in die periode niet wordt geraadpleegd, raakt onvindbaar als de oude sleutel wordt vernietigd. De PRS moet een oude sleutelversie voor het register daarom actief houden zolang er keuzes onder staan.
 
 ## GF-ID-ADR-8: Voor wie geldt een pseudoniem?
 
@@ -369,22 +369,22 @@ De tabel vergelijkt A, B en C.
 - *Voor de SPE:* per SPE, per gegevensvergunning, of per uitlevering.
 - *Voor de Lokalisatiedienst en het zeggenschapsregister:* een eigen pseudoniem voor secundair gebruik, of hetzelfde pseudoniem als in het primair gebruik ([GF Localization](./localization.html)).
 
-**Besluit.** Per ontvanger en scope. Voor de SPE per gegevensvergunning: het pseudo-BSN (SPE) wordt uitgegeven aan de HDAB, met de gegevensvergunning als scope. Bij het omzetten stuurt de bronhouder het verzoek van de HDAB mee (artikel 68, lid 7); daarmee controleert de PD dat de bronhouder voor die vergunning mag leveren. De Lokalisatiedienst en het zeggenschapsregister krijgen voor primair en secundair gebruik elk hetzelfde pseudoniem: de OPRF-evaluatie uit [GF-PSD-1](./pseudonymisation.html#gf-psd-1-evaluate-blinded-input). Voor een bronhouder met alleen een pseudo-BSN zet de PD het pseudo-BSN terug naar het BSN, en voert zij zelf de stappen van de client uit GF-PSD-1 uit.
+**Besluit.** Per ontvanger en scope. Voor de SPE per gegevensvergunning: het pseudo-BSN (SPE) wordt uitgegeven aan de HDAB, met de gegevensvergunning als scope. Bij het omzetten stuurt de bronhouder het verzoek van de HDAB mee (artikel 68, lid 7); daarmee controleert de PRS dat de bronhouder voor die vergunning mag leveren. De Lokalisatiedienst en het zeggenschapsregister krijgen voor primair en secundair gebruik elk hetzelfde pseudoniem: de OPRF-evaluatie uit [GF-PSD-1](./pseudonymisation.html#gf-psd-1-evaluate-blinded-input). Voor een bronhouder met alleen een pseudo-BSN zet de PRS het pseudo-BSN terug naar het BSN, en voert zij zelf de stappen van de client uit GF-PSD-1 uit.
 
 **Waarom.**
-- *Geen koppeling buiten de PD om.* Twee ontvangers kunnen hun pseudoniemen alleen via de PD aan elkaar koppelen, en de PD controleert of dat mag.
+- *Geen koppeling buiten de PRS om.* Twee ontvangers kunnen hun pseudoniemen alleen via de PRS aan elkaar koppelen, en de PRS controleert of dat mag.
 - *Koppelen binnen een vergunning.* Binnen één vergunning moeten alle bronhouders hetzelfde pseudo-BSN (SPE) leveren, anders kan de gegevensgebruiker niet koppelen.
 - *Niet koppelen tussen vergunningen.* Een gegevensgebruiker met twee vergunningen kan de datasets niet zelf combineren.
 - *Eén lokalisatie voor primair en secundair gebruik.* Een zoekvraag bij secundair gebruik vindt ook de lokalisatierecords die zorgaanbieders voor primair gebruik hebben geregistreerd, en een bronhouder hoeft zich niet twee keer te registreren. Met een eigen pseudoniem voor secundair gebruik zou de Lokalisatiedienst twee gescheiden indexen bevatten.
-- *Eén zeggenschapsregister voor primair en secundair gebruik.* De burger legt al zijn keuzes op één plek vast, en het register kent hem onder één pseudoniem. Dat past bij de voorkeur van GF Zeggenschap voor pseudoniemen via de PD, zoals bij de Lokalisatiedienst.
+- *Eén zeggenschapsregister voor primair en secundair gebruik.* De burger legt al zijn keuzes op één plek vast, en het register kent hem onder één pseudoniem. Dat past bij de voorkeur van GF Zeggenschap voor pseudoniemen via de PRS, zoals bij de Lokalisatiedienst.
 - *Eén werkwijze.* De bronhouder levert hetzelfde aan als elke client van GF-PSD-1: een JWE voor de Lokalisatiedienst of het register, en de `blind_factor`.
 
 **Toets aan de EHDS.** De EHDS regelt de reikwijdte van een pseudoniem niet. De gegevensgebruiker mag niet re-identificeren (artikel 61, lid 3), en de vergunning beperkt de gegevens tot het doel (artikel 66, lid 1, en artikel 68, lid 10). *"Pseudonyms MUST NOT be reused across different data permits"* komt uit TEHDAS2 D7.2. Het is geen EHDS-eis, maar volgt wel uit het beginsel van dataminimalisatie. Lokalisatie regelt de EHDS niet.
 
 **Gevolgen.**
-- De voorbeeldimplementatie van de PD controleert nog geen verzoek van de HDAB (roadmappunt [*Verzoek en verklaring van de HDAB*](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
+- De voorbeeldimplementatie van de PRS controleert nog geen verzoek van de HDAB (roadmappunt [*Verzoek en verklaring van de HDAB*](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
 - Onderzoek over meerdere vergunningen heen vraagt een gewijzigde vergunning (artikel 68, lid 13), of een omzetting onder verantwoordelijkheid van de HDAB.
-- Bij het maken van het pseudoniem (Lokalisatiedienst) of het pseudoniem (ZR) uit een pseudo-BSN ziet de PD het BSN, en kan zij het pseudoniem berekenen. Bij de blinde evaluatie van GF-PSD-1 ziet zij geen van beide. De PD bewaart en logt geen van beide ([GF-ID-ADR-5](#gf-id-adr-5-centraal-lokaal-of-blind-pseudonimiseren)).
+- Bij het maken van het pseudoniem (Lokalisatiedienst) of het pseudoniem (ZR) uit een pseudo-BSN ziet de PRS het BSN, en kan zij het pseudoniem berekenen. Bij de blinde evaluatie van GF-PSD-1 ziet zij geen van beide. De PRS bewaart en logt geen van beide ([GF-ID-ADR-5](#gf-id-adr-5-centraal-lokaal-of-blind-pseudonimiseren)).
 - De voorbeeldimplementatie heeft deze functie nog niet. Haar niet-omkeerbare pseudoniem (`/exchange/irreversible-pseudonym`) gebruikt andere sleutels dan de OPRF-evaluatie, en komt daarom niet overeen met deze pseudoniemen.
 - Lokalisatierecords die voor primair gebruik zijn geregistreerd, worden zo ook bij secundair gebruik gevonden. Het doel van zo'n zoekvraag is het doel van de gegevensvergunning (EHDS artikel 68, lid 10, onder b), en verdere verwerking voor wetenschappelijk onderzoek geldt volgens de AVG niet als onverenigbaar met het oorspronkelijke doel (artikel 5, lid 1, onder b, met de waarborgen van artikel 89, lid 1). Een zoekvraag voor secundair gebruik moet daarom bij een gegevensvergunning horen, en de bronhouder stuurt het verzoek van de HDAB mee, zoals bij de datauitgifte. De bronhouders toetsen de zoekvraag dan aan de gegevensvergunning ([GF-LOC-5](./localization.html#gf-loc-5-authorization-decision)). GF Localization toetst nu de toegang van een zorgverlener, en moet daarvoor worden uitgebreid. Een zoekvraag vóór de vergunning, bijvoorbeeld om de bronnen voor een aanvraag te vinden, kan niet op een vergunning steunen.
 
@@ -394,17 +394,17 @@ De tabel vergelijkt A, B en C.
 
 **Opties.**
 - *De HDAB re-identificeert zelf.* De EHDS staat toe dat de HDAB de informatie heeft om terug te draaien (artikel 66, lid 3). De HDAB verwerkt dan het BSN.
-- *De HDAB laat de PD terugzetten en stuurt het BSN versleuteld door naar de bronhouder.*
-- *De bronhouder laat de PD terugzetten, met een verklaring van de HDAB.* De HDAB stuurt de nevenbevinding met het pseudo-BSN (SPE) en een verklaring naar de bronhouder. De bronhouder vraagt de PD om terug te zetten, en de PD controleert de verklaring.
+- *De HDAB laat de PRS terugzetten en stuurt het BSN versleuteld door naar de bronhouder.*
+- *De bronhouder laat de PRS terugzetten, met een verklaring van de HDAB.* De HDAB stuurt de nevenbevinding met het pseudo-BSN (SPE) en een verklaring naar de bronhouder. De bronhouder vraagt de PRS om terug te zetten, en de PRS controleert de verklaring.
 - *De bronhouder zoekt zelf terug, in een eigen koppeltabel.* De bronhouder bewaart bij elke uitlevering welk pseudoniem bij welk record hoort. TEHDAS2 D8.2 beschrijft dit voor het geval dat de bronhouder zelf heeft gepseudonimiseerd.
 - *Geen re-identificatie,* bij niet-omkeerbare pseudoniemen.
 
-**Besluit.** De bronhouder laat de PD het pseudo-BSN (SPE) terugzetten, naar het BSN of naar het pseudo-BSN (bronhouder). De HDAB levert de melding met een verklaring, en de PD zet alleen terug als die verklaring er is. De bronhouder beslist of en hoe hij de deelnemer informeert.
+**Besluit.** De bronhouder laat de PRS het pseudo-BSN (SPE) terugzetten, naar het BSN of naar het pseudo-BSN (bronhouder). De HDAB levert de melding met een verklaring, en de PRS zet alleen terug als die verklaring er is. De bronhouder beslist of en hoe hij de deelnemer informeert.
 
 **Waarom.**
 - *De bronhouder informeert.* De EHDS laat de bronhouder de persoon informeren (artikel 58, lid 3). Hij moet de deelnemer dus zelf kunnen terugvinden.
 - *De HDAB ziet het BSN niet,* ook niet versleuteld.
-- *Een controleerbare opdracht.* De PD zet alleen terug op een verzoek van de bronhouder, met de verklaring van de HDAB. Zo kan een bronhouder een pseudo-BSN (SPE) niet buiten een melding om laten terugzetten.
+- *Een controleerbare opdracht.* De PRS zet alleen terug op een verzoek van de bronhouder, met de verklaring van de HDAB. Zo kan een bronhouder een pseudo-BSN (SPE) niet buiten een melding om laten terugzetten.
 
 **Toets aan de EHDS.**
 - De gegevensgebruiker meldt de nevenbevinding aan de HDAB (artikel 61, lid 5). De HDAB informeert de bronhouder, en de bronhouder informeert de persoon *"under the conditions laid down by national law"* (artikel 58, lid 3). De persoon heeft het recht te verzoeken om niet in kennis te worden gesteld (recht op niet-weten).
@@ -413,7 +413,7 @@ De tabel vergelijkt A, B en C.
 
 **Gevolgen.**
 - Vóór het informeren controleert de bronhouder in het zeggenschapsregister of de deelnemer heeft verzocht om niet in kennis te worden gesteld. Dat is iets anders dan de opt-out ([GF-ID-ADR-10](#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats)).
-- De voorbeeldimplementatie van de PD zet een pseudoniem alleen terug voor de organisatie waaraan het is uitgegeven. Het pseudo-BSN (SPE) is uitgegeven aan de HDAB, dus de controle van de verklaring moet worden gebouwd (roadmappunt [*Verzoek en verklaring van de HDAB*](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
+- De voorbeeldimplementatie van de PRS zet een pseudoniem alleen terug voor de organisatie waaraan het is uitgegeven. Het pseudo-BSN (SPE) is uitgegeven aan de HDAB, dus de controle van de verklaring moet worden gebouwd (roadmappunt [*Verzoek en verklaring van de HDAB*](./identification-su.html#roadmap-voor-gf-identificatie-voor-sg)).
 
 
 ## GF-ID-ADR-10: Waar en wanneer vindt de zeggenschapscheck plaats?
@@ -422,9 +422,9 @@ De tabel vergelijkt A, B en C.
 
 **Opties voor de plaats.**
 - *Bij de bronhouder, per deelnemer, vóór levering.* De bronhouder laat zijn pseudo-BSN omzetten naar het pseudoniem (ZR) en vraagt het zeggenschapsregister naar de keuze van de deelnemer.
-- *Het register zet om.* De bronhouder vraagt met zijn eigen pseudo-BSN, en het register laat de PD omzetten. Zo beschrijft de notitie over het zeggenschapsregister van GF Zeggenschap het, voor het geval dat het register het BSN gebruikt.
-- *Het zeggenschapsregister meldt opt-outs aan de bronhouders.* De PD zet een nieuwe opt-out om naar het pseudo-BSN van elke bronhouder. Met een niet-omkeerbaar pseudoniem in het register ([GF-ID-ADR-7](#gf-id-adr-7-omkeerbaar-of-niet-omkeerbaar)) kan dat niet. TEHDAS2 D8.1 beschrijft dat bronhouders *"must be notified immediately"*.
-- *Bij de PD, op datasetniveau.* De PD geeft geen pseudo-BSN (SPE) voor een deelnemer met een opt-out. TEHDAS2 D8.1 noemt een controle op datasetniveau een *"secondary line of defence"*.
+- *Het register zet om.* De bronhouder vraagt met zijn eigen pseudo-BSN, en het register laat de PRS omzetten. Zo beschrijft de notitie over het zeggenschapsregister van GF Zeggenschap het, voor het geval dat het register het BSN gebruikt.
+- *Het zeggenschapsregister meldt opt-outs aan de bronhouders.* De PRS zet een nieuwe opt-out om naar het pseudo-BSN van elke bronhouder. Met een niet-omkeerbaar pseudoniem in het register ([GF-ID-ADR-7](#gf-id-adr-7-omkeerbaar-of-niet-omkeerbaar)) kan dat niet. TEHDAS2 D8.1 beschrijft dat bronhouders *"must be notified immediately"*.
+- *Bij de PRS, op datasetniveau.* De PRS geeft geen pseudo-BSN (SPE) voor een deelnemer met een opt-out. TEHDAS2 D8.1 noemt een controle op datasetniveau een *"secondary line of defence"*.
 - *Bij de HDAB, na ontvangst.* TEHDAS2 D8.1 raadt af dat de HDAB identificerende gegevens ontvangt alleen om de opt-out af te dwingen.
 
 **Opties voor het peilmoment.**
@@ -446,12 +446,12 @@ De tabel vergelijkt A, B en C.
 **Toets aan de EHDS.**
 - *Peilmoment.* Na een opt-out worden de gegevens niet beschikbaar gesteld onder vergunningen die *ná* de opt-out zijn verleend; eerder verleende vergunningen blijven gelden (artikel 71, lid 3). Toetsen bij levering is strenger dan de EHDS vraagt. Gegevens van wie na de vergunning een opt-out vastlegt, worden dan niet geleverd, terwijl de vergunning ze dekt en de bronhouder gegevens levert overeenkomstig de vergunning (artikel 60, lid 1). Deze keuze vraagt daarom een grondslag in nationale wetgeving; dat moet juridisch worden bevestigd.
 - *Alleen bij identificeerbare gegevens.* De opt-out geldt *"where personal electronic health data … can be identified in a dataset"* (artikel 71, lid 3). Een bronhouder die niet hoeft te identificeren, hoeft geen extra gegevens te verkrijgen alleen voor de opt-out (artikel 71, lid 8).
-- *Het mechanisme is nationaal* (artikel 71, lid 2). Waar en hoe gecontroleerd wordt, regelt de EHDS niet. TEHDAS2 D8.1 waarschuwt voor *"designs that require linkage between registry identifiers and pseudonymised or encrypted data sources"*. Dat is een aanbeveling, geen EHDS-eis. Dit ontwerp koppelt via de PD. Dat is te verantwoorden, omdat de bronhouder zijn deelnemer al kent en het register alleen het pseudoniem (ZR) ziet.
+- *Het mechanisme is nationaal* (artikel 71, lid 2). Waar en hoe gecontroleerd wordt, regelt de EHDS niet. TEHDAS2 D8.1 waarschuwt voor *"designs that require linkage between registry identifiers and pseudonymised or encrypted data sources"*. Dat is een aanbeveling, geen EHDS-eis. Dit ontwerp koppelt via de PRS. Dat is te verantwoorden, omdat de bronhouder zijn deelnemer al kent en het register alleen het pseudoniem (ZR) ziet.
 - *Het recht op niet-weten is een apart recht* (artikel 58, lid 3). Lidstaten mogen voorwaarden stellen aan de uitoefening ervan (overweging 67); het verzoek is dus niet per se absoluut. Het vastleggen in het zeggenschapsregister is zo'n nationale regeling.
 
 **Gevolgen.**
-- Het zeggenschapsregister ziet welke bronhouder naar welk pseudoniem (ZR) vraagt. Een register dat opt-outs meldt, vermijdt dat, maar de PD moet dan elke opt-out voor alle bronhouders omzetten.
-- Een controle bij de PD op datasetniveau kan als tweede verdedigingslinie worden toegevoegd.
+- Het zeggenschapsregister ziet welke bronhouder naar welk pseudoniem (ZR) vraagt. Een register dat opt-outs meldt, vermijdt dat, maar de PRS moet dan elke opt-out voor alle bronhouders omzetten.
+- Een controle bij de PRS op datasetniveau kan als tweede verdedigingslinie worden toegevoegd.
 - Tussen vergunning en levering kan een dataset kleiner worden. De HDAB en de gegevensgebruiker moeten daarmee rekening houden.
 - Het zeggenschapsregister moet het verzoek om niet in kennis te worden gesteld kunnen vastleggen; de burger legt het vast en wijzigt het via de burgerinterface.
 - GF Zeggenschap kiest nog tussen centrale en decentrale opslag van zeggenschapsrecords, en tussen BSN en pseudoniem in de koppelvlakken. Dit ontwerp gaat uit van een centraal register met alleen pseudoniemen ([aanname 3](#aannames)): het OPRF-pseudoniem, zoals bij de Lokalisatiedienst ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem)).
@@ -514,7 +514,7 @@ BSNk (het BSN-koppelregister van Logius) levert dienstverleners een identiteit o
 - In de gepubliceerde use-cases van BSNk staat geen omzetting van het pseudoniem van de ene dienstverlener naar dat van een andere, of terug naar het BSN.
 - Met het *Direct Encrypted Pseudonym* kan een geregistreerde partij met het BSN direct een pseudoniem voor een dienstverlener opvragen, voor bijzondere toepassingen.
 
-Voor dit ontwerp kan BSNk op twee manieren worden gebruikt ([GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn)): als variant van de route via de AD, met een versleutelde identiteit voor de PD, of direct, met een versleuteld pseudoniem voor de bronhouder. De tweede manier is afgewezen, omdat de omzetting naar andere ontvangers ontbreekt. Om dezelfde reden kan BSNk de PD niet vervangen ([GF-ID-ADR-5](#gf-id-adr-5-centraal-lokaal-of-blind-pseudonimiseren)).
+Voor dit ontwerp kan BSNk op twee manieren worden gebruikt ([GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn)): als variant van de route via de VAD, met een versleutelde identiteit voor de PRS, of direct, met een versleuteld pseudoniem voor de bronhouder. De tweede manier is afgewezen, omdat de omzetting naar andere ontvangers ontbreekt. Om dezelfde reden kan BSNk de PRS niet vervangen ([GF-ID-ADR-5](#gf-id-adr-5-centraal-lokaal-of-blind-pseudonimiseren)).
 
 ## A.5 PEP
 
@@ -593,9 +593,9 @@ Dit document gebruikt werktermen. De tabel geeft de overeenkomende term in de ve
 | Recht op niet-weten | Het recht te verzoeken om niet van significante bevindingen in kennis te worden gesteld (artikel 58, derde lid, van de verordening) |
 | Opt-out voor secundair gebruik | Opt-outrecht (artikel 71 van de verordening) |
 | Zeggenschapsregister (ZR) | Opt-out-mechanisme (artikel 71, tweede lid, van de verordening), dat ook het verzoek vastlegt om niet in kennis te worden gesteld |
-| Pseudonimisatiedienst (PD) | Betrouwbare derde: *"een instantie die als betrouwbare derde overeenkomstig het nationale recht optreedt"* (artikel 66, derde lid, van de verordening) |
+| Pseudonimisatiedienst (PRS) | Betrouwbare derde: *"een instantie die als betrouwbare derde overeenkomstig het nationale recht optreedt"* (artikel 66, derde lid, van de verordening) |
 | Pseudo-BSN | Geen begrip in de verordening of de Wet GIS. Een gepseudonimiseerd gegeven (artikel 4, onder 5, AVG), en daarmee een persoonsgegeven (overweging 26 AVG) |
-| Authenticatiedienst (AD) | Geen begrip in de verordening of de Wet GIS. Let op: in artikel 1 van de Wet digitale overheid (Wdo) is een *authenticatiedienst* een partij die op basis van een identificatiemiddel een authenticatieverklaring afgeeft. De AD in dit ontwerp is dat niet; een regeling kiest dus beter een andere naam |
+| Vertrouwde Authenticatie Dienst (VAD) | Geen begrip in de verordening of de Wet GIS. Let op: in artikel 1 van de Wet digitale overheid (Wdo) is een *authenticatiedienst* een partij die op basis van een identificatiemiddel een authenticatieverklaring afgeeft. De VAD in dit ontwerp is dat niet; een regeling kiest dus beter een andere naam |
 | BSN-dienst (BD) | Geen begrip in de verordening of de Wet GIS |
 | Dienst voor Toegang (DvT) | Dienst voor toegang tot elektronische gezondheidsgegevens (artikel 4 van de verordening; hoofdstuk 3, § 2, Wet GIS) |
 

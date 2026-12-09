@@ -317,15 +317,15 @@ Een 'Nee' op onderzoek dekt alle soorten gegevens; de vervolgvragen vervallen da
 
 **Waarom.**
 - *Privacy en beveiliging.* Een landelijke database met BSN, naam, adres en keuzes is een aantrekkelijk doelwit. Een register met alleen een pseudoniem per ontvanger zegt bij een inbraak weinig.
-- *Bronhouders zonder BSN.* Bij secundair gebruik mogen niet alle bronhouders het BSN verwerken; het register mag het BSN dus niet als voorwaarde stellen. Zij laten de pseudonimisatiedienst voor secundair gebruik (PD) het pseudoniem maken ([SG-ID-4](./identification-su.html#sg-id-4-zeggenschapscheck)).
+- *Bronhouders zonder BSN.* Bij secundair gebruik mogen niet alle bronhouders het BSN verwerken; het register mag het BSN dus niet als voorwaarde stellen. Zij laten de pseudonimisatiedienst voor secundair gebruik (PRS) het pseudoniem maken ([SG-ID-4](./identification-su.html#sg-id-4-zeggenschapscheck)).
 - *Hetzelfde patroon als de NVI.* Lokalisatie en zeggenschap gebruiken dezelfde PRS-stappen; implementaties hergebruiken ze.
 - *Niet te koppelen.* Omdat het register zijn pseudoniem niet teruggeeft, kunnen bronhouders hun patiënten er niet mee koppelen.
 
-**Toets aan de EHDS.** De EHDS schrijft geen identificatiekenmerk voor. Een bronhouder hoeft geen extra gegevens te verkrijgen alleen om de opt-out toe te passen (artikel 71, lid 8); met de PD kan een bronhouder met een pseudo-BSN de keuze toch opvragen.
+**Toets aan de EHDS.** De EHDS schrijft geen identificatiekenmerk voor. Een bronhouder hoeft geen extra gegevens te verkrijgen alleen om de opt-out toe te passen (artikel 71, lid 8); met de PRS kan een bronhouder met een pseudo-BSN de keuze toch opvragen.
 
 **Gevolgen.**
 - Het register kan de burger niet zelf benaderen, bijvoorbeeld per e-mail. Communicatie loopt via de burgerinterface.
-- De burgerinterface heeft het BSN uit de DigiD-authenticatie nodig om het pseudoniem te laten maken.
+- De burgerinterface krijgt het BSN niet. De burger logt in met DigiD via de authenticatiedienst (VAD), die het BSN versleuteld voor de pseudonimisatiedienst (PRS) doorstuurt. De PRS maakt daaruit het pseudoniem voor het register ([SG-ID-1](./identification-su.html#sg-id-1-pseudo-bsn-via-vad-met-digid)).
 - Het verwerken van het BSN tot een pseudoniem voor secundair gebruik vraagt een wetswijziging ([aanname 2 van GF Identificatie](./identification-su-adrs.html#aannames)).
 - Burgers zonder BSN kunnen op deze manier geen keuzes vastleggen.
 
@@ -344,7 +344,7 @@ Een 'Nee' op onderzoek dekt alle soorten gegevens; de vervolgvragen vervallen da
 - *MijnMitz kan blijven.* De API sluit niet uit dat MijnMitz een van de burgerinterfaces wordt.
 
 **Gevolgen.**
-- Hoe de burgerinterface zich authenticeert bij het register en de PRS, moet worden uitgewerkt.
+- Hoe de burgerinterface zich authenticeert bij het register, en de VAD bij de PRS, moet worden uitgewerkt.
 - Vertegenwoordiging en ondersteuning ([aanname 4](#aannames)) moeten in de burgerinterface en de API worden uitgewerkt.
 
 ## GF-CDC-ADR-9: Hoe kent de bronhouder de actuele keuze?

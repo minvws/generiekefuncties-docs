@@ -248,7 +248,7 @@ In addition to [Validation by the resource server](./authentication.html#validat
 - reject a request for a recipient (`recipientOrganization` and `recipientScope`) that does not accept the `purpose_of_use` and the mandate codes recorded for the access token, with `403`;
 - check that the care provider in `sub` may request OPRF pseudonyms, and that the recipient may receive them.
 
-A client that acts for a citizen, such as the [Consent Management Client](./citizen-data-control.html#consent-management-client), has no mandate of a care provider. How it authenticates to the PRS is an [open issue](#open-issues).
+A client that acts for a citizen does not derive the pseudonym itself. The [Consent Management Client](./citizen-data-control.html#consent-management-client), for example, never receives the BSN: the citizen logs in with DigiD through the trusted authentication service (VAD, *Vertrouwde Authenticatie Dienst*), and the PRS derives the register pseudonym from the BSN that DigiD encrypted for it ([SG-ID-1](./identification-su.html#sg-id-1-pseudo-bsn-via-vad-met-digid)). How the VAD authenticates to the PRS is an [open issue](#open-issues).
 
 ### Reference implementation
 
@@ -298,47 +298,47 @@ A consulting practitioner's Localization Search Client wants to discover which o
 
 #### Use case: secondary use with a custodian-specific pseudo-BSN
 
-A cohort study is a custodian that may not process the BSN. For each participant it holds a custodian-specific pseudo-BSN, the pseudo-BSN (custodian), which it obtained through DigiD ([SG-ID-1](./identification-su.html#sg-id-1-pseudo-bsn-via-ad-met-digid)) or with personal characteristics ([SG-ID-2](./identification-su.html#sg-id-2-pseudo-bsn-via-bd-met-persoonskenmerken)). A custodian that processes the BSN can also hold one ([SG-ID-3](./identification-su.html#sg-id-3-pseudo-bsn-via-bsn-verwerkende-bronhouder)). Without the BSN, the custodian cannot perform the client steps of [GF-PSD-1](#gf-psd-1-evaluate-blinded-input) itself. It therefore asks the pseudonymisation service (PD, *pseudonimisatiedienst*) to exchange its pseudo-BSN for the pseudonym of the recipient. The PD turns the pseudo-BSN back into the BSN internally; the custodian never sees the BSN. [GF Identification for secondary use](./identification-su.html) describes these patterns (in Dutch).
+A cohort study is a custodian that may not process the BSN. For each participant it holds a custodian-specific pseudo-BSN, the pseudo-BSN (custodian), which it obtained through DigiD ([SG-ID-1](./identification-su.html#sg-id-1-pseudo-bsn-via-vad-met-digid)) or with personal characteristics ([SG-ID-2](./identification-su.html#sg-id-2-pseudo-bsn-via-bd-met-persoonskenmerken)). A custodian that processes the BSN can also hold one ([SG-ID-3](./identification-su.html#sg-id-3-pseudo-bsn-via-bsn-verwerkende-bronhouder)). Without the BSN, the custodian cannot perform the client steps of [GF-PSD-1](#gf-psd-1-evaluate-blinded-input) itself. It therefore asks the PRS to exchange its pseudo-BSN for the pseudonym of the recipient. The PRS turns the pseudo-BSN back into the BSN internally; the custodian never sees the BSN. [GF Identification for secondary use](./identification-su.html) describes these patterns (in Dutch).
 
-| Recipient | Pattern | The PD returns to the custodian | Pseudonym of the recipient |
+| Recipient | Pattern | The PRS returns to the custodian | Pseudonym of the recipient |
 |---|---|---|---|
 | NVI (`nationale-verwijsindex`) | [SG-ID-5](./identification-su.html#sg-id-5-lokalisatie): register at or search the NVI | The JWE and the `blind_factor`, as the client obtains them in GF-PSD-1 | The NVI pseudonym: one-way, and the same as in primary use |
 | Citizen Data Control Register (`zeggenschapsregister`) | [SG-ID-4](./identification-su.html#sg-id-4-zeggenschapscheck): consent check | The JWE and the `blind_factor`, as the client obtains them in GF-PSD-1 | The register pseudonym: one-way, and the same as in primary use |
-| HDAB, with the data permit as `recipientScope` | [SG-ID-7](./identification-su.html#sg-id-7-datauitgifte-met-een-pseudo-bsn): data release | The pseudo-BSN (SPE), encrypted for the HDAB | The pseudo-BSN (SPE): reversible by the PD only, and the same for all custodians that deliver under the same data permit |
+| HDAB, with the data permit as `recipientScope` | [SG-ID-7](./identification-su.html#sg-id-7-datauitgifte-met-een-pseudo-bsn): data release | The pseudo-BSN (SPE), encrypted for the HDAB | The pseudo-BSN (SPE): reversible by the PRS only, and the same for all custodians that deliver under the same data permit |
 
-For the NVI and the Citizen Data Control Register, the PD performs the client steps of GF-PSD-1 on the BSN: it builds the `Identifier`, derives the HKDF pseudonym for the recipient, blinds it with a new `blind_factor`, and has the OPRF evaluated. It returns the JWE and the `blind_factor` without keeping them. The custodian uses them as any other client does, so the NVI and the Citizen Data Control Register see no difference.
+For the NVI and the Citizen Data Control Register, the PRS performs the client steps of GF-PSD-1 itself on the BSN: it builds the `Identifier`, derives the HKDF pseudonym for the recipient, blinds it with a new `blind_factor`, and evaluates the OPRF. It returns the JWE and the `blind_factor` without keeping them. The custodian uses them as any other client does, so the NVI and the Citizen Data Control Register see no difference.
 
-For a data release, the custodian sends the request of the HDAB with its pseudo-BSN (EHDS, art. 68(7)). The PD checks that the custodian may deliver under this data permit, and returns the pseudo-BSN (SPE). With it, the data user links the data of all custodians within the data permit in the SPE, but not across data permits.
+For a data release, the custodian sends the request of the HDAB with its pseudo-BSN (EHDS, art. 68(7)). The PRS checks that the custodian may deliver under this data permit, and returns the pseudo-BSN (SPE). With it, the data user links the data of all custodians within the data permit in the SPE, but not across data permits.
 
 The cohort study registers its participants at the NVI, so that it can be found for research. When the HDAB requests data under a data permit, the cohort study checks the consent of each participant before it releases data:
 
 ```mermaid
 sequenceDiagram
     participant custodian as Custodian<br/>(pseudo-BSN only)
-    participant pd as Pseudonymisation<br/>service (PD)
+    participant prs as Pseudonym Registration<br/>Service (PRS)
     participant nvi as NVI
     participant zr as Citizen Data Control<br/>Register
     participant hdab as HDAB
     participant spe as SPE
 
     Note over custodian,nvi: SG-ID-5: registration at the NVI
-    custodian->>pd: NVI pseudonym<br/>for pseudo-BSN (custodian)
-    pd->>pd: Pseudo-BSN → BSN<br/>HKDF, blind, OPRF (GF-PSD-1)
-    pd-->>custodian: JWE (NVI) and blind_factor
+    custodian->>prs: NVI pseudonym<br/>for pseudo-BSN (custodian)
+    prs->>prs: Pseudo-BSN → BSN<br/>HKDF, blind, OPRF (GF-PSD-1)
+    prs-->>custodian: JWE (NVI) and blind_factor
     custodian->>nvi: GF-LOC-1: register<br/>(JWE and blind_factor)
 
     hdab->>custodian: Request for data (data permit)
     Note over custodian,zr: SG-ID-4: consent check
-    custodian->>pd: Register pseudonym<br/>for pseudo-BSN (custodian)
-    pd->>pd: Pseudo-BSN → BSN<br/>HKDF, blind, OPRF (GF-PSD-1)
-    pd-->>custodian: JWE (register) and blind_factor
+    custodian->>prs: Register pseudonym<br/>for pseudo-BSN (custodian)
+    prs->>prs: Pseudo-BSN → BSN<br/>HKDF, blind, OPRF (GF-PSD-1)
+    prs-->>custodian: JWE (register) and blind_factor
     custodian->>zr: GF-CDC-3: search with purpose HRESCH<br/>(JWE and blind_factor)
     zr-->>custodian: Consent for secondary use
     opt No objection to research
         Note over custodian,spe: SG-ID-7: data release
-        custodian->>pd: Pseudo-BSN (SPE) for pseudo-BSN (custodian)<br/>with the request of the HDAB
-        pd->>pd: Check the request<br/>pseudo-BSN (custodian) → BSN → pseudo-BSN (SPE)
-        pd-->>custodian: Pseudo-BSN (SPE), encrypted for the HDAB
+        custodian->>prs: Pseudo-BSN (SPE) for pseudo-BSN (custodian)<br/>with the request of the HDAB
+        prs->>prs: Check the request<br/>pseudo-BSN (custodian) → BSN → pseudo-BSN (SPE)
+        prs-->>custodian: Pseudo-BSN (SPE), encrypted for the HDAB
         custodian->>spe: Data with pseudo-BSN (SPE)
     end
 ```
@@ -347,13 +347,13 @@ The custodian applies the Consent for secondary use as in [GF Citizen Data Contr
 
 A custodian that is a care provider requests each exchange for the purpose `HRESCH`, with the mandate code `HRESCH-custodian` ([Authentication and Authorization](#authentication-and-authorization)). A custodian that processes the BSN can also use GF-PSD-1 itself, with the BSN, for the NVI and the Citizen Data Control Register.
 
-The exchange of a pseudo-BSN is not yet specified in this guide (see [Open issues](#open-issues)). The reference implementation offers the exchange for a pseudo-BSN (SPE), but not the exchange for the NVI pseudonym and the register pseudonym, and does not yet check the request of the HDAB ([Appendix of GF Identification for secondary use](./identification-su.html#bijlage-omkeerbare-pseudoniemen-in-de-pd)).
+The exchange of a pseudo-BSN is not yet specified in this guide (see [Open issues](#open-issues)). The reference implementation offers the exchange for a pseudo-BSN (SPE), but not the exchange for the NVI pseudonym and the register pseudonym, and does not yet check the request of the HDAB ([Appendix of GF Identification for secondary use](./identification-su.html#bijlage-omkeerbare-pseudoniemen-in-de-prs)).
 
 ### Roadmap for GF Pseudonymisation
 
 #### Open issues
 - The base URL of the PRS, from which a client finds its [Protected Resource Metadata](#authentication-and-authorization).
-- Authentication of a client that acts for a citizen, such as the Consent Management Client of [GF Citizen Data Control](./citizen-data-control.html#open-issues), in a central citizen interface or in an MGO or PGO app.
+- Authentication of the VAD to the PRS, which derives the register pseudonym for the Consent Management Client of [GF Citizen Data Control](./citizen-data-control.html#open-issues) from a DigiD assertion.
 - Identification of organizations: the [reference implementation](https://github.com/minvws/gfmodules-pseudoniemendienst/blob/main/docs/trust-model.md) identifies the caller, the client and the recipient as `oin:` followed by the OIN, and requires each calling organization to be registered at the PRS. This guide uses the identifiers of [GF Authentication](./authentication.html): the URA of the care provider (`sub`), and the [service provider identifier](./authentication.html#service-provider-identifier) of the client (`act.sub`) and of the recipient (`recipientOrganization`). The reference implementation has to be adapted.
-- The exchange of a pseudo-BSN for the NVI pseudonym, the register pseudonym and the pseudo-BSN (SPE) ([use case](#use-case-secondary-use-with-a-custodian-specific-pseudo-bsn)): its interface and scope, and the form of the request of the HDAB that the PD checks.
+- The exchange of a pseudo-BSN for the NVI pseudonym, the register pseudonym and the pseudo-BSN (SPE) ([use case](#use-case-secondary-use-with-a-custodian-specific-pseudo-bsn)): its interface and scope, and the form of the request of the HDAB that the PRS checks.
 - Authentication of a custodian that is not a care provider, such as a cohort study: it has no URA, and therefore no mandate as in [GF Authentication](./authentication.html).

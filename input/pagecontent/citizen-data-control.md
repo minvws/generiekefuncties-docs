@@ -38,8 +38,8 @@ When this page says that a citizen or custodian sends a request, its Consent Man
 
 Citizens record their choices:
 
-1. The citizen opens the citizen interface and logs in with DigiD.
-2. The Consent Management Client derives the register pseudonym with the PRS, using the BSN from the authentication, in an OPRF exchange with a random blinding factor. The Citizen Data Control Register never receives the BSN.
+1. The citizen opens the citizen interface and logs in with DigiD, through the trusted authentication service (VAD, *Vertrouwde Authenticatie Dienst*). DigiD gives the VAD the BSN, encrypted for the PRS, as in [SG-ID-1](./identification-su.html#sg-id-1-pseudo-bsn-via-vad-met-digid).
+2. The PRS decrypts the BSN and derives the register pseudonym from it, performing the client steps of [GF-PSD-1](./pseudonymisation.html#gf-psd-1-evaluate-blinded-input) itself. Through the VAD, the Consent Management Client receives the PRS object: the JWE for the Citizen Data Control Register and the `blind_factor`. The client and the VAD never see the BSN, and the Citizen Data Control Register never receives it.
 3. The client retrieves the current choices of the citizen from the Citizen Data Control Register, and shows them. Without stored choices, it shows the defaults.
 4. The citizen changes his or her choices, and the client records them: one Consent for primary use and one for secondary use.
 5. The Citizen Data Control Register de-blinds the pseudonym and stores the Consents under it.
@@ -52,8 +52,10 @@ Custodians retrieve the choices of a patient:
 
 ```mermaid
 flowchart LR
-    C([Citizen]) -- DigiD --> CMC["Consent Management Client<br/>(citizen interface or MGO/PGO app)"]
-    CMC -- GF-PSD-1 --> PRS[Pseudonym Registration Service]
+    C([Citizen]) --> CMC["Consent Management Client<br/>(citizen interface or MGO/PGO app)"]
+    C -- DigiD --> VAD["Vertrouwde Authenticatie Dienst (VAD)"]
+    VAD -- "BSN, encrypted for the PRS" --> PRS[Pseudonym Registration Service]
+    VAD -- "PRS object" --> CMC
     CMC -- "GF-CDC-1, GF-CDC-2" --> ZR[("Citizen Data Control<br/>Register")]
     CQC["Consent Query Client<br/>(custodian)"] -- GF-PSD-1 --> PRS
     CQC -- GF-CDC-3 --> ZR
@@ -74,7 +76,9 @@ The Citizen Data Control Register SHALL implement these [FHIR capabilities](./Ca
 
 #### Consent Management Client
 
-The Consent Management Client SHALL support [GF-CDC-1](#gf-cdc-1-retrieve-consents) and [GF-CDC-2](#gf-cdc-2-record-consent), and record the answers of the citizen as specified in [Mapping from the citizen interface](#mapping-from-the-citizen-interface). It SHALL NOT store the BSN or the register pseudonym beyond the session of the citizen.
+The Consent Management Client SHALL support [GF-CDC-1](#gf-cdc-1-retrieve-consents) and [GF-CDC-2](#gf-cdc-2-record-consent), and record the answers of the citizen as specified in [Mapping from the citizen interface](#mapping-from-the-citizen-interface).
+
+The client does not receive the BSN. The citizen logs in with DigiD through the VAD, as in [SG-ID-1](./identification-su.html#sg-id-1-pseudo-bsn-via-vad-met-digid): DigiD gives the VAD the BSN encrypted for the PRS, and the PRS derives the register pseudonym from it, performing the client steps of [GF-PSD-1](./pseudonymisation.html#gf-psd-1-evaluate-blinded-input) itself. The client receives the resulting PRS object through the VAD, and SHALL NOT store it beyond the session of the citizen.
 
 #### Consent Query Client
 
@@ -82,7 +86,7 @@ The Consent Query Client acts for a custodian. It SHALL support [GF-CDC-3](#gf-c
 
 #### Pseudonym Registration Service
 
-The Pseudonym Registration Service (PRS) derives the register pseudonym as for the NVI in [GF Localization](./localization.html#gf-loc-1-register-patient), with the Citizen Data Control Register as recipient: `recipientOrganization` is the [service provider identifier](./authentication.html#service-provider-identifier) of the organization that operates the Citizen Data Control Register, and `recipientScope` is `zeggenschapsregister`. A custodian that holds only a pseudo-BSN has the pseudonymisation service perform these steps ([SG-ID-4](./identification-su.html#sg-id-4-zeggenschapscheck)).
+The Pseudonym Registration Service (PRS) derives the register pseudonym as for the NVI in [GF Localization](./localization.html#gf-loc-1-register-patient), with the Citizen Data Control Register as recipient: `recipientOrganization` is the [service provider identifier](./authentication.html#service-provider-identifier) of the organization that operates the Citizen Data Control Register, and `recipientScope` is `zeggenschapsregister`. For the Consent Management Client, and for a custodian that holds only a pseudo-BSN, the PRS also performs the client steps itself ([SG-ID-1](./identification-su.html#sg-id-1-pseudo-bsn-via-vad-met-digid), [SG-ID-4](./identification-su.html#sg-id-4-zeggenschapscheck)).
 
 ### Transactions
 
@@ -341,7 +345,8 @@ If the Citizen Data Control Register or the PRS cannot be reached in time, or re
 
 | Transaction | OAuth client | Access token identifies | Never sent |
 |---|---|---|---|
-| PRS evaluation | Consent Management Client or Consent Query Client | For the Consent Query Client: as for [GF-CDC-3](#gf-cdc-3-search-consent), with the scope `prs:oprf-pseudonym` ([GF Pseudonymisation](./pseudonymisation.html#security)). For the Consent Management Client: an [open issue](#open-issues). | The BSN or the derived pseudonym, to the PRS |
+| PRS evaluation | Consent Query Client | As for [GF-CDC-3](#gf-cdc-3-search-consent), with the scope `prs:oprf-pseudonym` ([GF Pseudonymisation](./pseudonymisation.html#security)) | The BSN or the derived pseudonym, to the PRS |
+| Register pseudonym for the citizen interface | VAD, to the PRS | An [open issue](#open-issues) | The readable BSN, to the VAD and the Consent Management Client: DigiD encrypts it for the PRS |
 | [GF-CDC-1](#gf-cdc-1-retrieve-consents) and [GF-CDC-2](#gf-cdc-2-record-consent) | Consent Management Client | The client; the citizen is identified by the register patient identifier | The BSN, to the Citizen Data Control Register |
 | [GF-CDC-3](#gf-cdc-3-search-consent) | Consent Query Client | The custodian (`sub`) and the `purpose_of_use` | The BSN, to the Citizen Data Control Register; the register pseudonym, to the custodian |
 
@@ -349,7 +354,7 @@ If the Citizen Data Control Register or the PRS cannot be reached in time, or re
 
 The Consent Query Client authenticates to the PRS as specified in [GF Pseudonymisation](./pseudonymisation.html#authentication-and-authorization), with the `purpose_of_use` and mandate code of its search ([GF-CDC-3](#gf-cdc-3-search-consent)).
 
-The citizen authenticates to the Consent Management Client with DigiD, at least at level Substantieel. The Consent Management Client takes the BSN from the authentication only to derive the register pseudonym. How the Consent Management Client authenticates to the Citizen Data Control Register and the PRS is an [open issue](#open-issues).
+The citizen logs in with DigiD, at least at level Substantieel, through the VAD. The Consent Management Client does not receive the BSN, but the PRS object that the PRS derives from it (see [Consent Management Client](#consent-management-client)). How the Consent Management Client authenticates to the Citizen Data Control Register, and the VAD to the PRS, is an [open issue](#open-issues).
 
 The Citizen Data Control Register SHALL publish its authorization servers in its Protected Resource Metadata ([RFC 9728](https://www.rfc-editor.org/rfc/rfc9728)), as a resource server does in [GF-AUTN-3](./authentication.html#gf-autn-3-get-protected-resource-metadata). A client retrieves the metadata at the well-known path for the base URL of the Citizen Data Control Register:
 
@@ -384,20 +389,20 @@ A citizen does not want the care providers of Zorgcentrum De Horizon to access h
 sequenceDiagram
     actor citizen as Citizen
     participant cmc as Consent Management Client<br/>(MGO app)
-    participant prs as Pseudonym Registration Service
+    participant vad as Vertrouwde Authenticatie<br/>Dienst (VAD)
+    participant prs as Pseudonym Registration<br/>Service (PRS)
     participant zr as Citizen Data Control<br/>Register
 
-    citizen->>cmc: Log in with DigiD
-    cmc->>cmc: Derive pseudonym from BSN<br/>and blind it
-    cmc->>prs: GF-PSD-1: OPRF exchange
-    prs-->>cmc: JWE for the register
+    citizen->>vad: Log in with DigiD
+    vad->>prs: DigiD assertion<br/>(BSN encrypted for the PRS)
+    prs->>prs: Decrypt the BSN<br/>HKDF, blind, OPRF (GF-PSD-1)
+    prs-->>vad: PRS objects for the register
+    vad-->>cmc: PRS objects (no BSN)
     cmc->>zr: GF-CDC-1: POST /Consent/_search<br/>patient:identifier
     zr->>zr: Decrypt and de-blind
     zr-->>cmc: No Consent for primary use
     cmc-->>citizen: Show the defaults ('Ja')
     citizen->>cmc: Keep 'Ja', exclude Zorgcentrum De Horizon
-    cmc->>prs: GF-PSD-1: OPRF exchange
-    prs-->>cmc: JWE for the register
     cmc->>zr: GF-CDC-2: POST /Consent (If-None-Exist)<br/>permit TREAT,<br/>deny for URA 33333333
     zr->>zr: Decrypt, de-blind, validate,<br/>store under the register pseudonym
     zr-->>cmc: 201 Created
@@ -413,7 +418,8 @@ Before a data holder releases data to the Secure Processing Environment under a 
 ### Roadmap for GF Citizen Data Control
 
 #### Open issues
-- Authentication of the Consent Management Client to the Citizen Data Control Register and the PRS, for a central citizen interface and for MGO and PGO apps. The PRS now expects a client that acts for a care provider.
+- Authentication of the Consent Management Client to the Citizen Data Control Register, for a central citizen interface and for MGO and PGO apps, and of the VAD to the PRS.
+- How the PRS provides a new PRS object for each transaction in a citizen's session, after one DigiD login. As in [SG-ID-1](./identification-su.html#sg-id-1-pseudo-bsn-via-vad-met-digid), DigiD has to be able to encrypt the BSN for the PRS.
 - The base URL of the Citizen Data Control Register, from which a client finds its [Protected Resource Metadata](#authentication-and-authorization).
 - The transition from existing consent registrations, such as in Mitz. These are not converted (assumption 5 in [GF Zeggenschap: ontwerpbeslissingen](./citizen-data-control-adrs.html#aannames)); whether they coexist with GF Citizen Data Control during the transition is open.
 - The full opt-out for primary use (EHDS, art. 10), which the Netherlands provides for, and how far it reaches.
