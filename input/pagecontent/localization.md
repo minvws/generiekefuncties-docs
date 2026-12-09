@@ -291,7 +291,7 @@ Authorization: [access token]
 - accept multiple requests for the same patient within one search, one for each resource type of the requested data categories;
 - identify the patient by the custodian-assigned identifier alone, without the BSN or NVI pseudonym;
 - accept an access token that identifies the data user and the `purpose_of_use` of the search, and has the NVI as acting party;
-- evaluate the request using the data user's authorization policy, including consent or access restrictions for that `purpose_of_use` (see [GF Consent](./consent.html#evaluating-a-consent));
+- evaluate the request using the data user's authorization policy, including consent or access restrictions for that `purpose_of_use` (see [GF Citizen Data Control](./citizen-data-control.html#evaluating-a-consent));
 - respond with `200 OK` for allow or `204 No Content` for deny;
 - respond within 1 second.
 
@@ -505,4 +505,4 @@ The NVI returns a `searchset` Bundle of matching Patient resources to the author
 - Minimum specificity of a search context.
 - A CapabilityStatement for the Custodian Server, specifying `HEAD` support and Authorization Decision responses.
 - Specifying Authorization Decision mechanisms for non-FHIR APIs or data categories (e.g. DICOM).
-- Availability: a data user stores the result of its last search for a patient, so that it can use that result when the NVI cannot be reached, as a custodian does with a Consent in GF Consent ([GF-CNS-ADR-11](./consent-adrs.html#gf-cns-adr-11-wat-als-het-register-niet-bereikbaar-is)). To be specified: how long a stored result may be used. The custodians still authorize every data request.
+- Availability: a data user stores the result of its last search for a patient, so that it can use that result when the NVI cannot be reached, as a custodian does with a Consent in GF Citizen Data Control ([GF-CDC-ADR-11](./citizen-data-control-adrs.html#gf-cdc-adr-11-wat-als-het-register-niet-bereikbaar-is)). To be specified: how long a stored result may be used. The custodians still authorize every data request.

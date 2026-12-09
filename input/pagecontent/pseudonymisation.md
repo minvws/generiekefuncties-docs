@@ -189,7 +189,7 @@ During a key rotation, the JWE carries the evaluation under the latest key and, 
 
 | Transaction | OAuth client | Access token identifies | Never sent |
 |---|---|---|---|
-| [GF-PSD-1](#gf-psd-1-evaluate-blinded-input) | Pseudonymization Client, as part of a client of the recipient, such as a [Localization Registration Client](./localization.html#localization-registration-client), [Localization Search Client](./localization.html#localization-search-client) or [Consent Query Client](./consent.html#consent-query-client) | The care provider (`sub`), the service provider (`client_id`), the `purpose_of_use` of the downstream transaction, and the scope `prs:oprf-pseudonym` | The Identifier, the HKDF output and the `blind_factor`, to the PRS; the pseudonym, to the client |
+| [GF-PSD-1](#gf-psd-1-evaluate-blinded-input) | Pseudonymization Client, as part of a client of the recipient, such as a [Localization Registration Client](./localization.html#localization-registration-client), [Localization Search Client](./localization.html#localization-search-client) or [Consent Query Client](./citizen-data-control.html#consent-query-client) | The care provider (`sub`), the service provider (`client_id`), the `purpose_of_use` of the downstream transaction, and the scope `prs:oprf-pseudonym` | The Identifier, the HKDF output and the `blind_factor`, to the PRS; the pseudonym, to the client |
 
 #### Authentication and Authorization
 
@@ -239,7 +239,7 @@ The PRS accepts the `purpose_of_use` and the [mandate codes](./authentication.ht
 |---|---|---|---|---|
 | NVI (`nationale-verwijsindex`) | [GF-LOC-1](./localization.html#gf-loc-1-register-patient) | The custodian | `TREAT`, `PATRQT`, `HRESCH` or `HQUALIMP` | `TREAT-custodian`, `PATRQT-custodian`, `HRESCH-custodian` or `HQUALIMP-custodian` |
 | NVI (`nationale-verwijsindex`) | [GF-LOC-4](./localization.html#gf-loc-4-search-localization) | The data user | `TREAT`, `ETREAT`, `PATRQT`, `HRESCH` or `HQUALIMP` | `TREAT-user`, `ETREAT-user`, `PATRQT-user`, `HRESCH-user` or `HQUALIMP-user` |
-| Consent Register (`zeggenschapsregister`) | [GF-CNS-3](./consent.html#gf-cns-3-search-consent) | The custodian | `TREAT`, `HRESCH` or `HQUALIMP` | `TREAT-custodian`, `HRESCH-custodian` or `HQUALIMP-custodian` |
+| Citizen Data Control Register (`zeggenschapsregister`) | [GF-CDC-3](./citizen-data-control.html#gf-cdc-3-search-consent) | The custodian | `TREAT`, `HRESCH` or `HQUALIMP` | `TREAT-custodian`, `HRESCH-custodian` or `HQUALIMP-custodian` |
 
 The mandate code SHALL be for the same purpose as `purpose_of_use`, as at the recipient ([Validation by the authorization server](./authentication.html#validation-by-the-authorization-server)).
 
@@ -248,7 +248,7 @@ In addition to [Validation by the resource server](./authentication.html#validat
 - reject a request for a recipient (`recipientOrganization` and `recipientScope`) that does not accept the `purpose_of_use` and the mandate codes recorded for the access token, with `403`;
 - check that the care provider in `sub` may request OPRF pseudonyms, and that the recipient may receive them.
 
-A client that acts for a citizen, such as the [Consent Management Client](./consent.html#consent-management-client), has no mandate of a care provider. How it authenticates to the PRS is an [open issue](#open-issues).
+A client that acts for a citizen, such as the [Consent Management Client](./citizen-data-control.html#consent-management-client), has no mandate of a care provider. How it authenticates to the PRS is an [open issue](#open-issues).
 
 ### Reference implementation
 
@@ -303,10 +303,10 @@ A cohort study is a custodian that may not process the BSN. For each participant
 | Recipient | Pattern | The PD returns to the custodian | Pseudonym of the recipient |
 |---|---|---|---|
 | NVI (`nationale-verwijsindex`) | [SG-ID-5](./identification-su.html#sg-id-5-lokalisatie): register at or search the NVI | The JWE and the `blind_factor`, as the client obtains them in GF-PSD-1 | The NVI pseudonym: one-way, and the same as in primary use |
-| Consent Register (`zeggenschapsregister`) | [SG-ID-4](./identification-su.html#sg-id-4-zeggenschapscheck): consent check | The JWE and the `blind_factor`, as the client obtains them in GF-PSD-1 | The register pseudonym: one-way, and the same as in primary use |
+| Citizen Data Control Register (`zeggenschapsregister`) | [SG-ID-4](./identification-su.html#sg-id-4-zeggenschapscheck): consent check | The JWE and the `blind_factor`, as the client obtains them in GF-PSD-1 | The register pseudonym: one-way, and the same as in primary use |
 | HDAB, with the data permit as `recipientScope` | [SG-ID-7](./identification-su.html#sg-id-7-datauitgifte-met-een-pseudo-bsn): data release | The pseudo-BSN (SPE), encrypted for the HDAB | The pseudo-BSN (SPE): reversible by the PD only, and the same for all custodians that deliver under the same data permit |
 
-For the NVI and the Consent Register, the PD performs the client steps of GF-PSD-1 on the BSN: it builds the `Identifier`, derives the HKDF pseudonym for the recipient, blinds it with a new `blind_factor`, and has the OPRF evaluated. It returns the JWE and the `blind_factor` without keeping them. The custodian uses them as any other client does, so the NVI and the Consent Register see no difference.
+For the NVI and the Citizen Data Control Register, the PD performs the client steps of GF-PSD-1 on the BSN: it builds the `Identifier`, derives the HKDF pseudonym for the recipient, blinds it with a new `blind_factor`, and has the OPRF evaluated. It returns the JWE and the `blind_factor` without keeping them. The custodian uses them as any other client does, so the NVI and the Citizen Data Control Register see no difference.
 
 For a data release, the custodian sends the request of the HDAB with its pseudo-BSN (EHDS, art. 68(7)). The PD checks that the custodian may deliver under this data permit, and returns the pseudo-BSN (SPE). With it, the data user links the data of all custodians within the data permit in the SPE, but not across data permits.
 
@@ -317,7 +317,7 @@ sequenceDiagram
     participant custodian as Custodian<br/>(pseudo-BSN only)
     participant pd as Pseudonymisation<br/>service (PD)
     participant nvi as NVI
-    participant zr as Consent Register
+    participant zr as Citizen Data Control<br/>Register
     participant hdab as HDAB
     participant spe as SPE
 
@@ -331,8 +331,8 @@ sequenceDiagram
     Note over custodian,zr: SG-ID-4: consent check
     custodian->>pd: Register pseudonym<br/>for pseudo-BSN (custodian)
     pd->>pd: Pseudo-BSN → BSN<br/>HKDF, blind, OPRF (GF-PSD-1)
-    pd-->>custodian: JWE (Consent Register) and blind_factor
-    custodian->>zr: GF-CNS-3: search with purpose HRESCH<br/>(JWE and blind_factor)
+    pd-->>custodian: JWE (register) and blind_factor
+    custodian->>zr: GF-CDC-3: search with purpose HRESCH<br/>(JWE and blind_factor)
     zr-->>custodian: Consent for secondary use
     opt No objection to research
         Note over custodian,spe: SG-ID-7: data release
@@ -343,9 +343,9 @@ sequenceDiagram
     end
 ```
 
-The custodian applies the Consent for secondary use as in [GF Consent](./consent.html#secondary-use). With a `deny` for `research`, it releases no data of the participant. With a `deny` for a kind of data, such as body material, it releases no data of that kind. Without a Consent, it releases no raw genetic data.
+The custodian applies the Consent for secondary use as in [GF Citizen Data Control](./citizen-data-control.html#secondary-use). With a `deny` for `research`, it releases no data of the participant. With a `deny` for a kind of data, such as body material, it releases no data of that kind. Without a Consent, it releases no raw genetic data.
 
-A custodian that is a care provider requests each exchange for the purpose `HRESCH`, with the mandate code `HRESCH-custodian` ([Authentication and Authorization](#authentication-and-authorization)). A custodian that processes the BSN can also use GF-PSD-1 itself, with the BSN, for the NVI and the Consent Register.
+A custodian that is a care provider requests each exchange for the purpose `HRESCH`, with the mandate code `HRESCH-custodian` ([Authentication and Authorization](#authentication-and-authorization)). A custodian that processes the BSN can also use GF-PSD-1 itself, with the BSN, for the NVI and the Citizen Data Control Register.
 
 The exchange of a pseudo-BSN is not yet specified in this guide (see [Open issues](#open-issues)). The reference implementation offers the exchange for a pseudo-BSN (SPE), but not the exchange for the NVI pseudonym and the register pseudonym, and does not yet check the request of the HDAB ([Appendix of GF Identification for secondary use](./identification-su.html#bijlage-omkeerbare-pseudoniemen-in-de-pd)).
 
@@ -353,7 +353,7 @@ The exchange of a pseudo-BSN is not yet specified in this guide (see [Open issue
 
 #### Open issues
 - The base URL of the PRS, from which a client finds its [Protected Resource Metadata](#authentication-and-authorization).
-- Authentication of a client that acts for a citizen, such as the Consent Management Client of [GF Consent](./consent.html#open-issues), in a central citizen interface or in an MGO or PGO app.
+- Authentication of a client that acts for a citizen, such as the Consent Management Client of [GF Citizen Data Control](./citizen-data-control.html#open-issues), in a central citizen interface or in an MGO or PGO app.
 - Identification of organizations: the [reference implementation](https://github.com/minvws/gfmodules-pseudoniemendienst/blob/main/docs/trust-model.md) identifies the caller, the client and the recipient as `oin:` followed by the OIN, and requires each calling organization to be registered at the PRS. This guide uses the identifiers of [GF Authentication](./authentication.html): the URA of the care provider (`sub`), and the [service provider identifier](./authentication.html#service-provider-identifier) of the client (`act.sub`) and of the recipient (`recipientOrganization`). The reference implementation has to be adapted.
 - The exchange of a pseudo-BSN for the NVI pseudonym, the register pseudonym and the pseudo-BSN (SPE) ([use case](#use-case-secondary-use-with-a-custodian-specific-pseudo-bsn)): its interface and scope, and the form of the request of the HDAB that the PD checks.
 - Authentication of a custodian that is not a care provider, such as a cohort study: it has no URA, and therefore no mandate as in [GF Authentication](./authentication.html).

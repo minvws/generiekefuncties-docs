@@ -163,16 +163,16 @@ Description: """An (unique) identifier ***that was assigned by the original cust
 * assigner.identifier.type.coding.code = #custodian
 
 
-Profile: ConsentRegisterIdentifier
+Profile: CitizenDataControlRegisterIdentifier
 Parent: Identifier
-Id: nl-gf-consent-register-identifier
-Title: "Consent Register Identifier"
-Description: """Identifier of a citizen at the Consent Register (zeggenschapsregister): the pseudo-BSN that the Pseudonym Registration Service derives for the Consent Register only. In a request, the value is the base64url-encoded PRS object with `evaluated_output` and `blind_factor`. The Consent Register stores the de-blinded pseudonym and never returns it."""
+Id: nl-gf-citizen-data-control-register-identifier
+Title: "Citizen Data Control Register Identifier"
+Description: """Identifier of a citizen at the Citizen Data Control Register (zeggenschapsregister): the pseudo-BSN that the Pseudonym Registration Service derives for the Citizen Data Control Register only. In a request, the value is the base64url-encoded PRS object with `evaluated_output` and `blind_factor`. The Citizen Data Control Register stores the de-blinded pseudonym and never returns it."""
 * system 1..1
 * system = "http://generiekefuncties.nl/zeggenschapsregister/identifier" (exactly)
 * value 1..1
 
-// Constraints shared by the GF Consent profiles. The structure follows the EHDS Advance Directive
+// Constraints shared by the GF Citizen Data Control profiles. The structure follows the EHDS Advance Directive
 // Consent (http://hl7.eu/fhir/eps/StructureDefinition/consent-eu-eps), with another scope and a
 // constrained provision, and aligns with IHE Privacy Consent on FHIR (PCF): policy.uri, no
 // provision.action, actor role IRCP. Nested provisions are constrained in each profile before this
@@ -187,7 +187,7 @@ RuleSet: NlGfConsentCommon
 * patient only Reference(Patient)
 * patient.reference ..0
 * patient.identifier 1..1
-* patient.identifier only ConsentRegisterIdentifier
+* patient.identifier only CitizenDataControlRegisterIdentifier
 * dateTime 1..1
 * organization ..0
 * source[x] ..0
@@ -212,7 +212,7 @@ Profile: NlGfConsentPrimaryUse
 Parent: Consent
 Id: nl-gf-consent-primary-use
 Title: "NL Generic Functions Consent for Primary Use"
-Description: """A citizen's choice about access to his or her health data by care providers at other institutions for treatment (purpose of use `TREAT`), recorded in the Consent Register. The type of the root provision is the answer to the question whether care providers at other institutions may access the data: `permit` (yes) or `deny` (no). An optional nested provision lists the care providers that are an exception: with `permit` the care providers that may not access the data, with `deny` the care providers that may. As in IHE Privacy Consent on FHIR, the consent has no `policyRule`: the root provision records the decision."""
+Description: """A citizen's choice about access to his or her health data by care providers at other institutions for treatment (purpose of use `TREAT`), recorded in the Citizen Data Control Register. The type of the root provision is the answer to the question whether care providers at other institutions may access the data: `permit` (yes) or `deny` (no). An optional nested provision lists the care providers that are an exception: with `permit` the care providers that may not access the data, with `deny` the care providers that may. As in IHE Privacy Consent on FHIR, the consent has no `policyRule`: the root provision records the decision."""
 * provision.provision 0..1
 * provision.provision.type 1..1
 * provision.provision.period ..0
@@ -238,7 +238,7 @@ Profile: NlGfConsentSecondaryUse
 Parent: Consent
 Id: nl-gf-consent-secondary-use
 Title: "NL Generic Functions Consent for Secondary Use"
-Description: """A citizen's choices about the secondary use of his or her health data and body material, recorded in the Consent Register. The root provision always permits use for quality improvement (`HQUALIMP`) and research (`HRESCH`): use is allowed unless the citizen objects. Each objection is a nested `deny` provision for one sub-purpose from the NL GF Secondary Use Purpose CodeSystem. An objection to research with one kind of data only is a nested `deny` provision for `HRESCH` with the class `Specimen` (body material), `Immunization` (vaccination data) or `MolecularSequence` (raw genetic data). Such an objection applies only while research is allowed, because a deny of `research` covers all research. Without a nested provision for a sub-purpose, the citizen has not objected to it."""
+Description: """A citizen's choices about the secondary use of his or her health data and body material, recorded in the Citizen Data Control Register. The root provision always permits use for quality improvement (`HQUALIMP`) and research (`HRESCH`): use is allowed unless the citizen objects. Each objection is a nested `deny` provision for one sub-purpose from the NL GF Secondary Use Purpose CodeSystem. An objection to research with one kind of data only is a nested `deny` provision for `HRESCH` with the class `Specimen` (body material), `Immunization` (vaccination data) or `MolecularSequence` (raw genetic data). Such an objection applies only while research is allowed, because a deny of `research` covers all research. Without a nested provision for a sub-purpose, the citizen has not objected to it."""
 * provision.provision 0..5
 * provision.provision.type 1..1
 * provision.provision.type = #deny

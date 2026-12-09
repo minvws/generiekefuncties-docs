@@ -65,7 +65,7 @@ Description: "The purposes of use supported by GF Authentication: the allowed va
 ValueSet: NlGfSecondaryUseConsentPurposeVS
 Id: nl-gf-secondary-use-consent-purpose-vs
 Title: "NL GF Secondary Use Consent Purposes ValueSet"
-Description: "The HL7 v3 ActReason purposes of use that a GF Consent for secondary use covers."
+Description: "The HL7 v3 ActReason purposes of use that a Consent for secondary use covers."
 * ^status = #active
 * $v3-ActReason#HRESCH "healthcare research"
 * $v3-ActReason#HQUALIMP "health quality improvement"
@@ -73,7 +73,7 @@ Description: "The HL7 v3 ActReason purposes of use that a GF Consent for seconda
 ValueSet: NlGfSecondaryUsePurposeVS
 Id: nl-gf-secondary-use-purpose-vs
 Title: "NL GF Secondary Use Objections ValueSet"
-Description: "The purposes to which a citizen can object in a GF Consent for secondary use: the sub-purposes of the NL GF Secondary Use Purpose CodeSystem, and `HRESCH` for an objection to research with one kind of data only (body material, vaccination data or genetic data)."
+Description: "The purposes to which a citizen can object in a Consent for secondary use: the sub-purposes of the NL GF Secondary Use Purpose CodeSystem, and `HRESCH` for an objection to research with one kind of data only (body material, vaccination data or genetic data)."
 * ^status = #active
 * include codes from system NlGfSecondaryUsePurposeCS
 * $v3-ActReason#HRESCH "healthcare research"
@@ -81,7 +81,7 @@ Description: "The purposes to which a citizen can object in a GF Consent for sec
 ValueSet: NlGfSecondaryUseDataClassVS
 Id: nl-gf-secondary-use-data-class-vs
 Title: "NL GF Secondary Use Data Classes ValueSet"
-Description: "The FHIR resource types for which a citizen can object to research in a GF Consent for secondary use: body material (`Specimen`), vaccination data (`Immunization`) and raw genetic data (`MolecularSequence`)."
+Description: "The FHIR resource types for which a citizen can object to research in a Consent for secondary use: body material (`Specimen`), vaccination data (`Immunization`) and raw genetic data (`MolecularSequence`)."
 * ^status = #active
 * $resource-types#Specimen "Specimen"
 * $resource-types#Immunization "Immunization"

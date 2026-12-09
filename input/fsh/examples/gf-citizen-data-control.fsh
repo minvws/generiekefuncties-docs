@@ -1,6 +1,6 @@
-// Examples of GF Consent, based on the answers in the citizen interface prototype; the
-// screenshots input/images/consent-ui-*.png show each example. The patient identifier carries the
-// PRS object as submitted by the Consent Management Client; the Consent Register stores the de-blinded pseudonym.
+// Examples of GF Citizen Data Control, based on the answers in the citizen interface prototype; the
+// screenshots input/images/citizen-data-control-ui-*.png show each example. The patient identifier carries the
+// PRS object as submitted by the Consent Management Client; the Citizen Data Control Register stores the de-blinded pseudonym.
 
 // ----------------------------------------------------------------
 // Primary use (treatment)

@@ -110,10 +110,10 @@ pages:
   localization.md:
     title: Data Localization
 
-  consent.md:
-    title: Consent (Zeggenschap)
+  citizen-data-control.md:
+    title: Citizen Data Control (Zeggenschap)
 
-  consent-adrs.md:
+  citizen-data-control-adrs.md:
     title: "GF Zeggenschap: ontwerpbeslissingen"
 
 
@@ -175,7 +175,7 @@ menu:
 
   Localization: localization.html
 
-  # Consent: consent.html
+  # Citizen Data Control: citizen-data-control.html
 
   # Logging: logging.html
 
