@@ -91,6 +91,9 @@ pages:
   authorization.md:
     title: Authorization
 
+  authorization-adrs.md:
+    title: "GF Autorisatie: communicatiepatronen en ontwerpbeslissingen"
+
   authentication-mandate.md:
     title: "Authentication: obtaining a mandate"
 
