@@ -85,45 +85,41 @@ Description: "Example: LRZa - Organization 3 - Organization"
 Instance: fe43d49a-4748-5c42-a731-e40d614be8f9
 InstanceOf: NlGfOrganizationAffiliation
 Usage: #example
-Title: "Authorization: Organization 1 authorizes ZorgICT Noord"
-Description: "Example: Authorization: Organization 1 authorizes ZorgICT Noord"
+Title: "Collaboration: Organization 1 works with Organization 2 in the region"
+Description: "Example: regional collaboration of Huisartsenpraktijk De Linde (Organization 1) with Duinzicht Ziekenhuis (Organization 2). An OrganizationAffiliation grants no rights; service providers act on the basis of mandates (see GF Authentication)."
 * language = #en
 * insert CustodianAssignedIdentifier("urn:ietf:rfc:3986","urn:uuid:a7f6cdb4-c6c5-4dc4-b5a9-b0f95f682f01","http://fhir.nl/fhir/NamingSystem/ura", "11111111")
 * active = true
 * organization = Reference(Organization/8e18530e-2ce1-5dc2-b34b-7d5de91a5c07)
-* participatingOrganization.identifier.system = "http://kvk.nl"
-* participatingOrganization.identifier.value = "51494752"
-* participatingOrganization.display = "ZorgICT Noord B.V."
-* code = NlGfAuthorizationTypeCS#lrza-careprovider-admin "LRZa Care Provider Administration"
+* participatingOrganization = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8)
+* code = http://hl7.org/fhir/organization-role#member "Member"
 
 Instance: c5d6c9d6-7562-589e-9b34-c20a3488daa1
 InstanceOf: NlGfOrganizationAffiliation
 Usage: #example
-Title: "Authorization: Organization 2 authorizes ExampleSoft"
-Description: "Example: Authorization: Organization 2 authorizes ExampleSoft"
+Title: "Collaboration: Organization 2 works with Organization 3 in the region"
+Description: "Example: regional collaboration of Duinzicht Ziekenhuis (Organization 2) with Zorgcentrum De Horizon (Organization 3). An OrganizationAffiliation grants no rights; service providers act on the basis of mandates (see GF Authentication)."
 * language = #en
 * insert CustodianAssignedIdentifier("urn:ietf:rfc:3986","urn:uuid:6a41ef31-c95a-4894-a6ef-4c39d8ea3e2a","http://fhir.nl/fhir/NamingSystem/ura", "22222222")
 * active = true
 * organization = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8)
-* participatingOrganization.identifier.system = "http://kvk.nl"
-* participatingOrganization.identifier.value = "90001234"
-* participatingOrganization.display = "ExampleSoft B.V."
-* code = NlGfAuthorizationTypeCS#lrza-careprovider-admin "LRZa Care Provider Administration"
+* participatingOrganization = Reference(Organization/7c98f969-6c3b-5dd3-a18e-e9cf02c8497d)
+* code = http://hl7.org/fhir/organization-role#member "Member"
 
 
-// Optional digital signature (Provenance) over the OrganizationAffiliation mandate above.
+// Optional digital signature (Provenance) over the OrganizationAffiliation above.
 // Signing is optional (see National Constraint "Mutation signing (optional)"); when present the LRZa
 // Directory verifies it and it is synchronized to replicas so any party may verify it independently.
 Instance: b7d9e2a1-4c3f-5a6b-8e0d-1f2a3b4c5d6e
 InstanceOf: Provenance
 Usage: #example
-Title: "Signed Provenance for OrganizationAffiliation mandate (Organization 2 authorizes ExampleSoft)"
-Description: "Example: digital signature over the OrganizationAffiliation mandate 'Organization 2 authorizes ExampleSoft'. The care provider (Organization 2) signs the stored resource version with a UZI or PKIoverheid certificate. The detached JWS in signature.data is computed over the canonical JSON form of the OrganizationAffiliation using canonicalization type http://hl7.org/fhir/canonicalization/json#static (Resource.meta and narrative removed, then RFC 8785 JCS). See the [Mutation signing](signing.html) page for the step-by-step derivation of this value."
+Title: "Signed Provenance for OrganizationAffiliation (Organization 2 works with Organization 3)"
+Description: "Example: digital signature over the OrganizationAffiliation 'Organization 2 works with Organization 3 in the region'. The care provider (Organization 2) registered the affiliation itself and signs the stored resource version with its UZI server certificate. The detached JWS in signature.data is computed over the canonical JSON form of the OrganizationAffiliation using canonicalization type http://hl7.org/fhir/canonicalization/json#static (Resource.meta and narrative removed, then RFC 8785 JCS). See the [Mutation signing](signing.html) page for the step-by-step derivation of this value."
 * language = #en
 * target = Reference(OrganizationAffiliation/c5d6c9d6-7562-589e-9b34-c20a3488daa1)
 * recorded = "2026-07-14T10:15:00Z"
 * agent[+].type = $provenance-participant-type#author
-* agent[=].who = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8) // care provider (Organization 2), responsible for the mandate
+* agent[=].who = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8) // care provider (Organization 2), responsible for the mutation
 * agent[=].who.identifier.system = "http://fhir.nl/fhir/NamingSystem/ura" // URA register OID; the OID-URN form http://fhir.nl/fhir/NamingSystem/ura.22222222 is the certificate SAN
 * agent[=].who.identifier.value = "22222222" // URA of Organization 2 (matches the certificate Subject Alternative Name)
 * signature[+].type = $signature-type#1.2.840.10065.1.12.1.1 "Author's Signature"
@@ -131,24 +127,22 @@ Description: "Example: digital signature over the OrganizationAffiliation mandat
 * signature[=].who = Reference(Organization/ca56444f-f98c-5d9b-aad2-65a0729ac8f8) // care provider signs with its certificate
 * signature[=].who.identifier.system = "http://fhir.nl/fhir/NamingSystem/ura"
 * signature[=].who.identifier.value = "22222222"
-* signature[=].targetFormat = #"application/fhir+json;canonicalization=http://hl7.org/fhir/canonicalization/json#static"
+* signature[=].targetFormat = #"application/fhir+json" // the canonicalization is in the signed JWS header ("canon")
 * signature[=].sigFormat = #"application/jose"
-* signature[=].data = "ZXlKaGJHY2lPaUpTVXpJMU5pSXNJblI1Y0NJNklrcFBVMFVpTENKallXNXZiaUk2SW1oMGRIQTZMeTlvYkRjdWIzSm5MMlpvYVhJdlkyRnViMjVwWTJGc2FYcGhkR2x2Ymk5cWMyOXVJM04wWVhScFl5SXNJbk5wWjFRaU9pSXlNREkyTFRBM0xURTBWREV3T2pFMU9qQXdXaUlzSW5OeVEyMXpJanBiZXlKamIyMXRTV1FpT25zaWFXUWlPaUoxY200NmIybGtPakV1TWk0NE5EQXVNVEF3TmpVdU1TNHhNaTR4TGpFaUxDSmtaWE5qSWpvaVFYVjBhRzl5SjNNZ1UybG5ibUYwZFhKbEluMTlYU3dpZURWaklqcGJJazFKU1VSa2FrTkRRV3cyWjBGM1NVSkJaMGxIUVZoUmRsTnVjamhOUVRCSFExTnhSMU5KWWpORVVVVkNRM2RWUVUxRVozaE9ha0V3UW1kT1ZrSkJUVTFNVmxKc1l6TlJaMWt5Vm5sa1IyeHRZVmRPYUdSSFZXZGlWMFl3V1RKb2NHSnRZMmRqYWtsM1RrUm9kMk50YkRKWldGSnNZVEpXTlV4dVFteGlWRUZsUm5jd2VVNXFRVE5OVkZGNFRYcEJNVTFxU21GR2R6QjZUbnBCTTAxVVVYaE5la0V4VFdwS1lVMUVaM2hPYWtFd1FtZE9Wa0pCVFUxTVZsSnNZek5SWjFreVZubGtSMnh0WVZkT2FHUkhWV2RpVjBZd1dUSm9jR0p0WTJkamFrbDNUa1JvZDJOdGJESlpXRkpzWVRKV05VeHVRbXhpVkVORFFWTkpkMFJSV1VwTGIxcEphSFpqVGtGUlJVSkNVVUZFWjJkRlVFRkVRME5CVVc5RFoyZEZRa0ZMWWxOdFkyaFVNSEppTldwd1Z6bEdiMjlVWjFsYVVqRkxLM05DVVhoM2RuSldkVFJUVVV4dVdEQXdUMXBvTWxWTFVXWkVOa1JOT1U4M2JsZFJVRzVTZGtoWlZrTkVOVXBzTldGa1ZUUkZVa2h0UlhneldXTlpZbTQ1VFhaNGIxYzJWMklyVTFReVFqaGtPRWR5Vkhab01XcDBjVzFLU1RCVVFraExNVzlVZWtoWGJGcEZkakV6ZGpWWmJXcElTMDFQU1RKTFJtMW9XblpHWVVjemJVeE5iRkU1YlRGc2JtTndaVWsyUlhoQ1JUVjBWMlZQTUZvMU16QmtaVnBHV1ZaaWJsWmhkemg0UWxwcVQwb3hNV1lyYmxwcFNVNW1UMFZUVWs5SlltSmpRVkpqVldaTGJWRnJRWE5GTkdsYWNrdE5hV05ZTVVWa1FuSlBTR3A1Yms5aVFXUkVWVFZLYUZkWVQxcEtWVVZ2Y2xobGRUQlRXamx3V0ZsWE5taFBlRXRSTldWR05WTk1abXhOYVhsYWRGbE1aMmRhWWxsdGRrRkpTa2gxTTFZM2IyRlJaVFJWVDJsNVkwZFBRa2s0TjFsYVEyWkRSRGhEUVhkRlFVRmhUMEpvVkVOQ1oycEJaRUpuVGxaSVVUUkZSbWRSVlRZNGRXNUpOWFZLVFd0dk9WVlROQzh2VDI5eGRHMU1SRTVRTkhkSWQxbEVWbEl3YWtKQ1ozZEdiMEZWTmpoMWJrazFkVXBOYTI4NVZWTTBMeTlQYjNGMGJVeEVUbEEwZDBSM1dVUldVakJVUVZGSUwwSkJWWGRCZDBWQ0wzcEJka0puVGxaSVVrVkZTMFJCYldocFVqRmpiVFEyWWpKc2EwOXFTWFZOVkZsMVRsUkpORXhxUlhWTlZFRjNUbmswZWt4cVRYVk5ha2w1VFdwSmVVMXFTWGRFVVZsS1MyOWFTV2gyWTA1QlVVVk1RbEZCUkdkblJVSkJRbmhxZVVORFdtSkNXRnBXVlZCQ1ZrcFZZelZSTm0xSU1saHpTREZ4VnpaMmNVNUJkVlJIU21JMFlXbFdNU3RFTUV4cWR6TnFiWGh5Y1Rka2VrOHJRMUJ3UVhoaFRGbHlkaThyWkRKNVZEWndkV1pPVVhncldXWjRNakV5T1d3d2RHWklZamxoWkcxNmNYWkxaR3BMY3pGVmFrUkdRV2R4ZVVGUk0ySk5VblJ1TVcxMU1UTjBXbkZPUlc1SVdtZFFSWGxsWmxnM1QzQnVSR2RFVEc1NmIwZHBOM00zTkZBNU5saHBkVVI0ZVRCQ2NYUkRVSHBwTkV4Tk4xVklkelJGV1U5dGIwRXZjbmRJTnpaS1prcFRVR0UxV2tFMGVEaDZPV3BpWVRrdlV5dE5VSGt4UnpGMVVHMUlRVlpEV2xSdlEyMU5lWE5pU0V0NllTOVZkQzlyV0ZSU1oxSlRlbXhzYnpjdkt6UllTVFJMTWxCU2QxVmtSMU51WW5KT2JXRmlkbVExYXpKcWEzVm1WSFJ5ZUZOUldrVkphRlpQU0ZRNFJUVmxSR3N4U3paR05VbE1XRTQ1VG1kNmJVMDRZV04zTWtWNVNGbG5QU0pkZlEuLkVaRXNuYUo0QlAtUFpOMVNaUE5iZHdXUHMybGxuQVhkeW5JRE5PUVFHOXgzTGJ4d1ItcUR1SFBjTWRVclU1aWtEVVpKbFB5eEVjODNKdW9keGo4S1JoRVBScDVlSkVCaVh1NU5lZlFEb25YZjdzdWUzV29RVXVNdS1sQmhIbkYwQzNvQ2cyUnkyVUZ3SVZlbnhFLU05eGtiVXRZUTFVaTRjblJRRnRSM3N3VnlVa3A3WFBxakd2dUpnXzJBVWpuNVU0amVjTjV6VkM5SVE1MXJ0YVJVR0hpU0V5elRSa3pxeUpjc2Vha0szRVpNYmN1YnJTMDZKZl8xS2IxbXhsOXZPQkxkYVRVWHFfaWRROUd2TnVjWTZBank2aENLak1jMGE5TjJvQmxGc0dkdDlzWVh0dkNhV2VndW9MOEFwRUZMVHo0dVBtUlBBbWp0V0U3Nmd6OWVhQQ=="
+* signature[=].data = "ZXlKaGJHY2lPaUpTVXpJMU5pSXNJblI1Y0NJNklrcFBVMFVpTENKallXNXZiaUk2SW1oMGRIQTZMeTlvYkRjdWIzSm5MMlpvYVhJdlkyRnViMjVwWTJGc2FYcGhkR2x2Ymk5cWMyOXVJM04wWVhScFl5SXNJbk5wWjFRaU9pSXlNREkyTFRBM0xURTBWREV3T2pFMU9qQXdXaUlzSW5OeVEyMXpJanBiZXlKamIyMXRTV1FpT25zaWFXUWlPaUoxY200NmIybGtPakV1TWk0NE5EQXVNVEF3TmpVdU1TNHhNaTR4TGpFaUxDSmtaWE5qSWpvaVFYVjBhRzl5SjNNZ1UybG5ibUYwZFhKbEluMTlYU3dpZURWaklqcGJJazFKU1VSa2FrTkRRV3cyWjBGM1NVSkJaMGxIUVZoUmRsTnVjamhOUVRCSFExTnhSMU5KWWpORVVVVkNRM2RWUVUxRVozaE9ha0V3UW1kT1ZrSkJUVTFNVmxKc1l6TlJaMWt5Vm5sa1IyeHRZVmRPYUdSSFZXZGlWMFl3V1RKb2NHSnRZMmRqYWtsM1RrUm9kMk50YkRKWldGSnNZVEpXTlV4dVFteGlWRUZsUm5jd2VVNXFRVE5OVkZGNFRYcEJNVTFxU21GR2R6QjZUbnBCTTAxVVVYaE5la0V4VFdwS1lVMUVaM2hPYWtFd1FtZE9Wa0pCVFUxTVZsSnNZek5SWjFreVZubGtSMnh0WVZkT2FHUkhWV2RpVjBZd1dUSm9jR0p0WTJkamFrbDNUa1JvZDJOdGJESlpXRkpzWVRKV05VeHVRbXhpVkVORFFWTkpkMFJSV1VwTGIxcEphSFpqVGtGUlJVSkNVVUZFWjJkRlVFRkVRME5CVVc5RFoyZEZRa0ZMWWxOdFkyaFVNSEppTldwd1Z6bEdiMjlVWjFsYVVqRkxLM05DVVhoM2RuSldkVFJUVVV4dVdEQXdUMXBvTWxWTFVXWkVOa1JOT1U4M2JsZFJVRzVTZGtoWlZrTkVOVXBzTldGa1ZUUkZVa2h0UlhneldXTlpZbTQ1VFhaNGIxYzJWMklyVTFReVFqaGtPRWR5Vkhab01XcDBjVzFLU1RCVVFraExNVzlVZWtoWGJGcEZkakV6ZGpWWmJXcElTMDFQU1RKTFJtMW9XblpHWVVjemJVeE5iRkU1YlRGc2JtTndaVWsyUlhoQ1JUVjBWMlZQTUZvMU16QmtaVnBHV1ZaaWJsWmhkemg0UWxwcVQwb3hNV1lyYmxwcFNVNW1UMFZUVWs5SlltSmpRVkpqVldaTGJWRnJRWE5GTkdsYWNrdE5hV05ZTVVWa1FuSlBTR3A1Yms5aVFXUkVWVFZLYUZkWVQxcEtWVVZ2Y2xobGRUQlRXamx3V0ZsWE5taFBlRXRSTldWR05WTk1abXhOYVhsYWRGbE1aMmRhWWxsdGRrRkpTa2gxTTFZM2IyRlJaVFJWVDJsNVkwZFBRa2s0TjFsYVEyWkRSRGhEUVhkRlFVRmhUMEpvVkVOQ1oycEJaRUpuVGxaSVVUUkZSbWRSVlRZNGRXNUpOWFZLVFd0dk9WVlROQzh2VDI5eGRHMU1SRTVRTkhkSWQxbEVWbEl3YWtKQ1ozZEdiMEZWTmpoMWJrazFkVXBOYTI4NVZWTTBMeTlQYjNGMGJVeEVUbEEwZDBSM1dVUldVakJVUVZGSUwwSkJWWGRCZDBWQ0wzcEJka0puVGxaSVVrVkZTMFJCYldocFVqRmpiVFEyWWpKc2EwOXFTWFZOVkZsMVRsUkpORXhxUlhWTlZFRjNUbmswZWt4cVRYVk5ha2w1VFdwSmVVMXFTWGRFVVZsS1MyOWFTV2gyWTA1QlVVVk1RbEZCUkdkblJVSkJRbmhxZVVORFdtSkNXRnBXVlZCQ1ZrcFZZelZSTm0xSU1saHpTREZ4VnpaMmNVNUJkVlJIU21JMFlXbFdNU3RFTUV4cWR6TnFiWGh5Y1Rka2VrOHJRMUJ3UVhoaFRGbHlkaThyWkRKNVZEWndkV1pPVVhncldXWjRNakV5T1d3d2RHWklZamxoWkcxNmNYWkxaR3BMY3pGVmFrUkdRV2R4ZVVGUk0ySk5VblJ1TVcxMU1UTjBXbkZPUlc1SVdtZFFSWGxsWmxnM1QzQnVSR2RFVEc1NmIwZHBOM00zTkZBNU5saHBkVVI0ZVRCQ2NYUkRVSHBwTkV4Tk4xVklkelJGV1U5dGIwRXZjbmRJTnpaS1prcFRVR0UxV2tFMGVEaDZPV3BpWVRrdlV5dE5VSGt4UnpGMVVHMUlRVlpEV2xSdlEyMU5lWE5pU0V0NllTOVZkQzlyV0ZSU1oxSlRlbXhzYnpjdkt6UllTVFJMTWxCU2QxVmtSMU51WW5KT2JXRmlkbVExYXpKcWEzVm1WSFJ5ZUZOUldrVkphRlpQU0ZRNFJUVmxSR3N4U3paR05VbE1XRTQ1VG1kNmJVMDRZV04zTWtWNVNGbG5QU0pkZlEuLkZCU01lRW1vZDRyMjJXUERodUlEQnZOaTdESHQwY2RaT251UHVFQjFOVkhmSTFZdmpwVnF5NlVmV2tVRW9vdGZ3ZzEyc0g2MnRzbTkzeWRHMDE2bGNSSUZLdVl0MEdWSldmMTJFX2FfMHl0dVFpckFlUkR3SEFWZU13ek1NQnk1QVpfUEJhdUpGa1d5Z09XR1J3UVhDZVFPTEZ0U2NscTVpZzFQWjVuMHJfR1RPYVV0TVJQbC1hellqWGxnd2R0Q3dvUEFLcnYzVVBiTldwOXlEdmRnTUVidVhLOHRHcGtLNUhyTXR1NHZUNmk3YVRHWV9aRmtqRTVTN3FqY1NIaUNUNjBLU1VIYXpRZlM5UWNibFUzMUV6NlJ0NFBoY3J0WmVmWm1VZ3paNWFucm1Qc0hZTzBCWjhaWkc2UU8yVVg5UkJ5SGdabWl3aXA5ZmgyclIxcjNOUQ=="
 
 
 Instance: 8ee51b54-bafb-562d-87d1-9429f8bbfc1b
 InstanceOf: NlGfOrganizationAffiliation
 Usage: #example
-Title: "Authorization: Organization 3 authorizes Zorgdata Zuid B.V."
-Description: "Example: Authorization: Organization 3 authorizes Zorgdata Zuid B.V."
+Title: "Collaboration: Organization 3 works with Organization 1 in the region"
+Description: "Example: regional collaboration of Zorgcentrum De Horizon (Organization 3) with Huisartsenpraktijk De Linde (Organization 1). An OrganizationAffiliation grants no rights; service providers act on the basis of mandates (see GF Authentication)."
 * language = #en
 * insert CustodianAssignedIdentifier("urn:ietf:rfc:3986","urn:uuid:7f420cc6-8f8a-4c8f-b0d9-bc6f121d83f4","http://fhir.nl/fhir/NamingSystem/ura", "33333333")
 * active = true
 * organization = Reference(Organization/7c98f969-6c3b-5dd3-a18e-e9cf02c8497d)
-* participatingOrganization.identifier.system = "http://kvk.nl"
-* participatingOrganization.identifier.value = "34270859"
-* participatingOrganization.display = "Zorgdata Zuid B.V."
-* code = NlGfAuthorizationTypeCS#lrza-careprovider-admin "LRZa Care Provider Administration"
+* participatingOrganization = Reference(Organization/8e18530e-2ce1-5dc2-b34b-7d5de91a5c07)
+* code = http://hl7.org/fhir/organization-role#member "Member"
 
 
 // // ----------------------------------------------------------------

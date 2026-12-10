@@ -1,17 +1,13 @@
 {
   "package-id" : "nl.generiekefuncties.fhir",
-  "version" : "26.2.0",
-  "path" : "https://fhir.generiekefuncties.nl/26.2.0",
+  "version" : "26.3.0",
+  "path" : "https://fhir.generiekefuncties.nl/26.3.0",
   "mode" : "milestone",
   "status" : "trial-use",
   "sequence" : "Publications",
   "first" : false,
-  "title" : "Care Service Directory - Implementation Guide",
-  "category" : "National Base",
-  "ci-build" : "https://build.fhir.org/ig/minvws/generiekefuncties-docs",
   "registry-description" : "Specifies the technical components of the Generic Functions programme for data exchange in Dutch healthcare, led by the Ministry of Health, Welfare and Sport (VWS). This guide covers Care Service Directory, based on the IHE mCSD profile.",
   "registry-country" : "nl",
   "registry-authority" : "Ministry of Health, Welfare and Sport",
-  "introduction" : "Specifies the technical components of the Generic Functions programme for data exchange in Dutch healthcare, led by the Ministry of Health, Welfare and Sport (VWS). This guide covers Care Service Directory (Addressing), based on the IHE mCSD profile, and Localization (Medical Record Localization) through the national Medical Record Localization Service (Nationale Verwijs Index, NVI).",
-  "desc" : "Maintenance updates to FSH artifacts and local build tooling"
+  "desc" : "Adds draft secondary-use identification guidance and reorganizes guide navigation"
 }

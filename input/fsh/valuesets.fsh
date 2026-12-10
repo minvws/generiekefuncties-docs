@@ -45,22 +45,47 @@ Description: "The data exchange capabilities supported: HL7 endpoint-payload-typ
 
 ValueSet: NlGfAffiliationTypeVS
 Id: nl-gf-affiliation-type-vs
-Title: "NL GF Authorization Type ValueSet"
-Description: "Authorization types supported by NL Generic Functions."
+Title: "NL GF Affiliation Type ValueSet"
+Description: "Types of relationships between organizations, for example care providers that collaborate in a region."
 * ^status = #active
-* include codes from system NlGfAuthorizationTypeCS
 * include codes from system http://hl7.org/fhir/organization-role
 
 ValueSet: NlGfPurposeOfUseVS
 Id: nl-gf-purpose-of-use-vs
 Title: "NL GF Purpose of Use ValueSet"
-Description: "The purposes of use supported by GF Authentication: the allowed values of `purpose_of_use` in the RAR object, and the purpose part of mandate codes (`<purpose>-<role>`). The codes come from HL7 v3 ActReason (PurposeOfUse). Only the listed codes are allowed, and each code stands only for itself: a mandate for a code does not grant rights for its child codes in the ActReason hierarchy. A mandate for `TREAT`, for example, does not cover `ETREAT`, `BTG` or `POPHLTH`."
+Description: "The purposes of use supported by GF Authentication: the allowed values of `purpose_of_use` in the RAR object, and the purpose part of mandate codes, such as `TREAT` in `TREAT-user`. The codes come from HL7 v3 ActReason (PurposeOfUse). Only the listed codes are allowed, and each code stands only for itself: a mandate for a code does not grant rights for its child codes in the ActReason hierarchy. A mandate for `TREAT`, for example, does not cover `ETREAT`, `BTG` or `POPHLTH`."
 * ^status = #active
 * $v3-ActReason#TREAT "treatment"
 * $v3-ActReason#ETREAT "Emergency Treatment"
 * $v3-ActReason#PATRQT "patient requested"
 * $v3-ActReason#HRESCH "healthcare research"
+* $v3-ActReason#HQUALIMP "health quality improvement"
 * $v3-ActReason#HSYSADMIN "health system administration"
+
+ValueSet: NlGfSecondaryUseConsentPurposeVS
+Id: nl-gf-secondary-use-consent-purpose-vs
+Title: "NL GF Secondary Use Consent Purposes ValueSet"
+Description: "The HL7 v3 ActReason purposes of use that a Consent for secondary use covers."
+* ^status = #active
+* $v3-ActReason#HRESCH "healthcare research"
+* $v3-ActReason#HQUALIMP "health quality improvement"
+
+ValueSet: NlGfSecondaryUsePurposeVS
+Id: nl-gf-secondary-use-purpose-vs
+Title: "NL GF Secondary Use Objections ValueSet"
+Description: "The purposes to which a citizen can object in a Consent for secondary use: the sub-purposes of the NL GF Secondary Use Purpose CodeSystem, and `HRESCH` for an objection to research with one kind of data only (body material, vaccination data or genetic data)."
+* ^status = #active
+* include codes from system NlGfSecondaryUsePurposeCS
+* $v3-ActReason#HRESCH "healthcare research"
+
+ValueSet: NlGfSecondaryUseDataClassVS
+Id: nl-gf-secondary-use-data-class-vs
+Title: "NL GF Secondary Use Data Classes ValueSet"
+Description: "The FHIR resource types for which a citizen can object to research in a Consent for secondary use: body material (`Specimen`), vaccination data (`Immunization`) and raw genetic data (`MolecularSequence`)."
+* ^status = #active
+* $resource-types#Specimen "Specimen"
+* $resource-types#Immunization "Immunization"
+* $resource-types#MolecularSequence "MolecularSequence"
 
 ValueSet: NlGfServiceTypeVS
 Id: nl-gf-service-types-vs

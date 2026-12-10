@@ -1,10 +1,10 @@
 Instance: nl-gf-directory-for-ITI-91-NL
 InstanceOf: CapabilityStatement
 Usage: #definition
-* version = "20250828"
+* version = "20261207"
 * title = "Directory capability [ITI-91-NL] for an Update Client actor"
 * status = #active
-* date = "2025-08-28"
+* date = "2026-12-07"
 * description = "ITI-91-NL; Dutch profile of the IHE ITI mCSD ITI-91 endpoint."
 * kind = #requirements
 * fhirVersion = #4.0.1
@@ -13,6 +13,9 @@ Usage: #definition
 * rest
   * mode = #server
   * documentation = "ITI-91-NL; Dutch profile of the IHE ITI mCSD ITI-91 endpoint."
+  * security
+    * service = http://terminology.hl7.org/CodeSystem/restful-security-service#OAuth "OAuth"
+    * description = """An Update Client SHALL authenticate as specified in [GF Authentication](authentication.html): over mTLS, with an access token requested with the JWT bearer grant, `purpose_of_use` `HSYSADMIN` and a mandate with the code `HSYSADMIN-user` of a care provider. See [Authentication and authorization](csd.html#authentication-and-authorization)."""
   * resource[+]
     * insert Expectation(SHALL)
     * type = #Organization
@@ -65,7 +68,7 @@ Usage: #definition
     * insert Expectation(SHALL)
     * type = #OrganizationAffiliation
     * supportedProfile[+] = Canonical(NlGfOrganizationAffiliation)
-    * documentation = "."
+    * documentation = "Relationships between organizations, for example care providers that collaborate in a region."
     * interaction[+]
       * insert Expectation(SHALL)
       * code = #history-type
