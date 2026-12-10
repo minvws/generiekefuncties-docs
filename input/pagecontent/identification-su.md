@@ -45,20 +45,20 @@ Deze pagina werkt uit hoe het pseudo-BSN als gemeenschappelijk koppelkenmerk kan
 
 ### Oplossingsoverzicht
 
-Een bronhouder verkrijgt één keer een eigen pseudo-BSN (bronhouder), via een van drie patronen:
+Een bronhouder zonder BSN verkrijgt één keer een eigen pseudo-BSN (bronhouder), via een van twee patronen. Een bronhouder met BSN heeft geen pseudo-BSN nodig:
 
 1. [SG-ID-1](#sg-id-1-pseudo-bsn-via-vad-met-digid): via de VAD, nadat de burger via DigiD heeft ingelogd bij de bronhouder.
 2. [SG-ID-2](#sg-id-2-pseudo-bsn-via-bd-met-persoonskenmerken): via de BD, op basis van persoonskenmerken. Voor bestaande datasets gebeurt dit bij de uitgifte.
-3. [SG-ID-3](#sg-id-3-pseudo-bsn-via-bsn-verwerkende-bronhouder): de BSN-verwerkende bronhouder laat het BSN zelf pseudonimiseren.
+3. [SG-ID-3](#sg-id-3-bronhouder-met-bsn): de BSN-verwerkende bronhouder gebruikt in de use-cases het BSN zelf.
 
-Daarna gebruikt de bronhouder dat pseudo-BSN in vier use-cases. De PRS zet het per use-case om naar het pseudoniem voor de ontvanger; de bronhouder ziet daarbij het BSN niet:
+Daarna gebruikt de bronhouder dat pseudo-BSN, of het BSN, in vier use-cases. De PRS zet het per use-case om naar het pseudoniem voor de ontvanger; een bronhouder zonder BSN ziet daarbij het BSN niet:
 
 4. [SG-ID-4](#sg-id-4-zeggenschapscheck): de zeggenschapscheck, als deelproces van SG-ID-6 en SG-ID-7.
 5. [SG-ID-5](#sg-id-5-lokalisatie): lokalisatie via de Lokalisatiedienst.
 6. [SG-ID-6](#sg-id-6-re-identificatie-bij-een-nevenbevinding): re-identificatie bij een nevenbevinding.
 7. [SG-ID-7](#sg-id-7-datauitgifte-met-een-pseudo-bsn): datauitgifte met een pseudo-BSN aan de SPE.
 
-In alle patronen verwerkt de PRS het BSN: zij ontvangt het BSN om er een pseudo-BSN van te maken, en kan een pseudo-BSN later omzetten of terugzetten. De patronen gaan uit van de toegangs- en ontvangerregels uit de voorbeeldimplementatie in de [bijlage](#bijlage-omkeerbare-pseudoniemen-in-de-prs); een andere invulling moet gelijkwaardige waarborgen bieden. SG-ID-6 en SG-ID-7 vragen daarnaast dat de PRS een verklaring of verzoek van de HDAB controleert; de voorbeeldimplementatie biedt dat nog niet. Zie [PRS](#prs).
+In alle patronen behalve SG-ID-3 verwerkt de PRS het BSN: zij ontvangt het BSN om er een pseudo-BSN van te maken, en kan een pseudo-BSN later omzetten of terugzetten. De patronen gaan uit van de toegangs- en ontvangerregels uit de voorbeeldimplementatie in de [bijlage](#bijlage-omkeerbare-pseudoniemen-in-de-prs); een andere invulling moet gelijkwaardige waarborgen bieden. SG-ID-6 en SG-ID-7 vragen daarnaast dat de PRS een verklaring of verzoek van de HDAB controleert; de voorbeeldimplementatie biedt dat nog niet. Zie [PRS](#prs).
 
 Het eerste overzicht toont vereenvoudigd hoe een bronhouder zonder BSN een pseudo-BSN verkrijgt. Elke stroom eindigt bij deze bronhouder, die alleen een pseudo-BSN ontvangt. De VAD (die in SG-ID-1 de uitwisseling afhandelt zonder het BSN te kunnen lezen) staat in de communicatiepatronen. *Legenda: rood verwerkt het BSN, groen verwerkt geen BSN.*
 
@@ -72,13 +72,11 @@ flowchart LR
     bd -- "BSN" --> pd2["Pseudonimisatiedienst"]
     pd2 -- "pseudo-BSN" --> nv2b["Bronhouder<br/>(zonder BSN)"]
 
-    bron["Bronhouder<br/>(zorgaanbieder)"] -- "BSN" --> pd3["Pseudonimisatiedienst"]
-    pd3 -- "pseudo-BSN" --> nv3["Bronhouder<br/>(zonder BSN)"]
 
     classDef bsnNode fill:#f8d7da,stroke:#b02a37,stroke-width:2px,color:#000
     classDef geenBsnNode fill:#d1e7dd,stroke:#146c43,color:#000
-    class digid,bd,pd1,pd2,pd3,bron bsnNode
-    class nv1,nv2a,nv2b,nv3 geenBsnNode
+    class digid,bd,pd1,pd2 bsnNode
+    class nv1,nv2a,nv2b geenBsnNode
 ```
 
 Het tweede overzicht toont vereenvoudigd de vier use-cases. Re-identificatie is de onderste verkrijgstroom in omgekeerde richting: de PRS zet het pseudo-BSN terug naar het BSN voor een bronhouder die het BSN mag verwerken, zoals een zorgaanbieder. Datauitgifte gebeurt op verzoek van de HDAB, na een gegevensvergunning; re-identificatie na een melding van de HDAB.
@@ -112,7 +110,7 @@ flowchart LR
 |---|---|---|
 | Burger (deelnemer) | Logt in of meldt zich aan bij een bronhouder (SG-ID-1, SG-ID-2), schrijft zich in bij een zorgaanbieder (SG-ID-3) en wordt bij een nevenbevinding geïnformeerd (SG-ID-6) | n.v.t. (eigen BSN) |
 | Niet-BSN-verwerkende bronhouder | Verkrijgt een eigen pseudo-BSN (SG-ID-1, SG-ID-2) en gebruikt dat in de use-cases (SG-ID-4 tot en met SG-ID-7) | Nee |
-| BSN-verwerkende bronhouder | Laat het BSN pseudonimiseren (SG-ID-3) en ontvangt bij re-identificatie het BSN terug (SG-ID-6) | **Ja** |
+| BSN-verwerkende bronhouder | Gebruikt het BSN in de use-cases (SG-ID-3), en ontvangt bij re-identificatie het BSN terug (SG-ID-6) | **Ja** |
 | [VAD](#vad) | Handelt in SG-ID-1 de uitwisseling tussen de bronhouder, DigiD en de PRS af | Nee, stuurt het BSN alleen versleuteld door |
 | [DigiD](#digid) | Authenticeert de burger (SG-ID-1) | **Ja** |
 | [BD](#bd) | Zoekt het BSN op bij persoonskenmerken (SG-ID-2) of controleert het BSN (SG-ID-3) | **Ja** |
@@ -163,7 +161,7 @@ De HDAB ontvangt het BSN zelf niet, ook niet versleuteld.
 
 #### Verkrijgen van een pseudo-BSN
 
-In SG-ID-1 tot en met SG-ID-3 verkrijgt de bronhouder een eigen pseudo-BSN (bronhouder) en registreert zij de deelnemer daarmee.
+In SG-ID-1 en SG-ID-2 verkrijgt een bronhouder zonder BSN een eigen pseudo-BSN (bronhouder), en registreert hij de deelnemer daarmee. SG-ID-3 beschrijft de bronhouder met BSN, die geen pseudo-BSN nodig heeft.
 
 #### SG-ID-1: Pseudo-BSN via VAD met DigiD
 
@@ -230,33 +228,19 @@ sequenceDiagram
     bronhouder->>bronhouder: Registreer deelnemer<br/>met pseudo-BSN (bronhouder)
 ```
 
-#### SG-ID-3: Pseudo-BSN via BSN-verwerkende bronhouder
+#### SG-ID-3: Bronhouder met BSN
 
-Een BSN-verwerkende bronhouder, zoals een zorgaanbieder, heeft het BSN al vanuit het zorgproces.
+Een BSN-verwerkende bronhouder, zoals een zorgaanbieder, heeft het BSN al vanuit het zorgproces. Hij heeft geen eigen pseudo-BSN nodig.
 
 1. De patiënt of cliënt schrijft zich in bij de bronhouder met BSN.
-2. De bronhouder controleert het BSN via een BD die dit ondersteunt en waarvoor zij bevoegd is.
-3. De bronhouder laat de PRS van het BSN het pseudo-BSN (bronhouder) maken.
+2. De bronhouder controleert het BSN via een BD die dit ondersteunt en waarvoor hij bevoegd is, zoals hij in het zorgproces al doet.
+3. In de use-cases gebruikt de bronhouder het BSN als invoer. In SG-ID-4 en SG-ID-5 gebruikt hij GF-PSD-1 zelf, met het BSN. In SG-ID-7 laat hij het BSN door de PRS omzetten naar het pseudo-BSN (SPE). In SG-ID-6 zet de PRS het pseudo-BSN (SPE) terug naar het BSN.
 
-Stap 3 vraagt volgens [aanname 2](./identification-su-adrs.html#aannames) een aanpassing van wetgeving. In de use-cases kan een BSN-verwerkende bronhouder ook het BSN zelf als invoer aan de PRS geven, in plaats van het pseudo-BSN (bronhouder).
-
-```mermaid
-sequenceDiagram
-    actor patient as Patiënt/cliënt
-    participant bron as Bronhouder<br/>(zorgaanbieder)
-    participant bd as BSN-dienst<br/>(BD)
-    participant pd as Pseudonym Registration<br/>Service (PRS)
-
-    patient->>bron: Inschrijven met BSN
-    bron->>bd: BSN-check
-    bd-->>bron: Resultaat BSN-check
-    bron->>pd: Pseudonimiseer BSN<br/>voor bronhouder
-    pd-->>bron: Pseudo-BSN (bronhouder)
-```
+Het gebruik van het BSN in de use-cases vraagt volgens [aanname 2](./identification-su-adrs.html#aannames) een aanpassing van wetgeving.
 
 #### Gebruik van het pseudo-BSN
 
-Elke use-case begint bij een bronhouder met een eigen pseudo-BSN (bronhouder). De PRS zet dit om naar het pseudoniem voor de beoogde ontvanger; de bronhouder ziet daarbij het BSN niet.
+Elke use-case begint bij een bronhouder met een eigen pseudo-BSN (bronhouder), of met het BSN (SG-ID-3). De PRS zet dit om naar het pseudoniem voor de beoogde ontvanger; een bronhouder zonder BSN ziet daarbij het BSN niet.
 
 #### SG-ID-4: Zeggenschapscheck
 
@@ -356,7 +340,7 @@ De bronhouder levert gegevens met het pseudo-BSN (SPE) aan de SPE. Deze use-case
 
 1. Na het verlenen van een gegevensvergunning vraagt de HDAB de gegevens op bij de bronhouder (EHDS artikel 68, lid 7).
 2. Deelproces [zeggenschapscheck](#sg-id-4-zeggenschapscheck): de bronhouder controleert per deelnemer of die op het moment van levering een opt-out heeft. Gegevens van deelnemers met een opt-out verlaten de bronhouder niet, ook als de opt-out na de vergunning is vastgelegd ([GF-ID-ADR-10](./identification-su-adrs.html#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats)).
-3. De bronhouder laat de PRS, met het verzoek van de HDAB, haar pseudo-BSN (bronhouder) omzetten naar het pseudo-BSN (SPE) voor de gegevensvergunning. De PRS controleert dat de bronhouder voor deze vergunning mag leveren.
+3. De bronhouder laat de PRS, met het verzoek van de HDAB, zijn pseudo-BSN (bronhouder) of het BSN omzetten naar het pseudo-BSN (SPE) voor de gegevensvergunning. De PRS controleert dat de bronhouder voor deze vergunning mag leveren.
 4. De bronhouder levert de gegevens met het pseudo-BSN (SPE) aan de SPE (EHDS artikel 73, lid 2). Met dit pseudo-BSN koppelt de gegevensgebruiker in de SPE gegevens van verschillende bronhouders binnen dezelfde vergunning.
 
 ```mermaid
@@ -374,7 +358,7 @@ sequenceDiagram
         zr-->>bronhouder: Wel of geen opt-out
     end
     opt Geen opt-out
-        bronhouder->>pd: Zet pseudo-BSN (bronhouder) om<br/>voor de gegevensvergunning (verzoek HDAB)
+        bronhouder->>pd: Zet pseudo-BSN (bronhouder) of BSN om<br/>voor de gegevensvergunning (verzoek HDAB)
         pd->>pd: Controleer verzoek
         pd-->>bronhouder: Pseudo-BSN (SPE)
         bronhouder->>spe: Data met pseudo-BSN (SPE)
@@ -388,15 +372,15 @@ sequenceDiagram
 | DigiD | **BSN** | – | – | – | – | – | – |
 | VAD | versleuteld BSN | – | – | – | – | – | – |
 | BD | – | **BSN** | **BSN** | – | – | – | – |
-| PRS | **BSN** | **BSN** | **BSN** | **BSN** | **BSN** | **BSN** | **BSN** |
-| BSN-verwerkende bronhouder | – | – | **BSN** | – | – | **BSN** | – |
+| PRS | **BSN** | **BSN** | – | **BSN** | **BSN** | **BSN** | **BSN** |
+| BSN-verwerkende bronhouder | – | – | **BSN** | **BSN** | **BSN** | **BSN** | **BSN** |
 | Niet-BSN-verwerkende bronhouder | pseudo-BSN | persoonskenmerken, pseudo-BSN | – | pseudo-BSN | pseudo-BSN | pseudo-BSN | pseudo-BSN |
 | Zeggenschapsregister | – | – | – | pseudoniem | – | pseudoniem | pseudoniem |
 | Lokalisatiedienst | – | – | – | – | pseudoniem | – | – |
 | HDAB | – | – | – | – | – | pseudo-BSN | – |
 | SPE | – | – | – | – | – | pseudo-BSN | pseudo-BSN |
 
-Een BSN-verwerkende bronhouder kan in SG-ID-7 ook het BSN als invoer aan de PRS geven, en gebruikt in SG-ID-4 en SG-ID-5 GF-PSD-1 zelf. De PRS zet een pseudo-BSN bij het omzetten intern terug naar het BSN; daarom verwerkt zij het BSN in alle patronen. Het zeggenschapsregister en de Lokalisatiedienst bevatten volgens [aanname 3](./identification-su-adrs.html#aannames) alleen pseudoniemen.
+Een BSN-verwerkende bronhouder gebruikt in SG-ID-4 en SG-ID-5 GF-PSD-1 zelf, met het BSN, en geeft in SG-ID-7 het BSN als invoer aan de PRS. De PRS zet een pseudo-BSN bij het omzetten intern terug naar het BSN; daarom verwerkt zij het BSN in alle patronen behalve SG-ID-3. Het zeggenschapsregister en de Lokalisatiedienst bevatten volgens [aanname 3](./identification-su-adrs.html#aannames) alleen pseudoniemen.
 
 ### Privacy- en beveiligingsoverwegingen
 
@@ -414,7 +398,7 @@ Een BSN-verwerkende bronhouder kan in SG-ID-7 ook het BSN als invoer aan de PRS 
 #### Openstaande punten
 
 - **Juridische bevestiging.** De [aannames](./identification-su-adrs.html#aannames) moeten nog juridisch worden bevestigd.
-- **Wettelijke grondslag.** De BD, de BSN-verwerkende bronhouder en de PRS hebben een grondslag nodig om het BSN voor SG om te zetten naar een pseudo-BSN, en terug. De nationale wet moet ook de PRS aanwijzen als vertrouwde derde partij (EHDS artikel 66, lid 3), en de plicht van bronhouders regelen om een pseudo-BSN te registreren ([GF-ID-ADR-2](./identification-su-adrs.html#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte), [GF-ID-ADR-4](./identification-su-adrs.html#gf-id-adr-4-wie-is-verantwoordelijk-voor-de-pseudonimisatiedienst)). De [samenvatting voor wetgevers](./identification-su-adrs.html#bijlage-c-samenvatting-voor-wetgevers) geeft alle benodigde regelgeving.
+- **Wettelijke grondslag.** De BD, de BSN-verwerkende bronhouder en de PRS hebben een grondslag nodig om het BSN voor SG om te zetten naar een pseudo-BSN, en terug. De nationale wet moet ook de PRS aanwijzen als vertrouwde derde partij (EHDS artikel 66, lid 3), en de plicht van bronhouders regelen om een pseudo-BSN te registreren ([GF-ID-ADR-2](./identification-su-adrs.html#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte), [GF-ID-ADR-4](./identification-su-adrs.html#gf-id-adr-4-wie-is-verantwoordelijk-voor-de-pseudonimisatiedienst)). De [samenvatting voor wetgevers](./identification-su-adrs.html#bijlage-c-samenvatting-voor-wetgevers) geeft per doel de verwerkingen van het BSN die een grondslag nodig hebben.
 - **Versleuteld BSN.** Geldt het doorsturen van een versleuteld BSN door de VAD (SG-ID-1) als verwerking van het BSN?
 - **Verzoek en verklaring van de HDAB.** De PRS moet het verzoek van de HDAB (SG-ID-7) en de verklaring bij een nevenbevinding (SG-ID-6) kunnen controleren. De voorbeeldimplementatie ondersteunt dit nog niet: zij zet een pseudoniem alleen om of terug voor de organisatie waaraan het is uitgegeven. Ook de vorm van het verzoek en de verklaring moet worden vastgesteld.
 - **Peilmoment van de opt-out.** De opt-out wordt getoetst op het moment van levering. Dat is strenger dan EHDS artikel 71, lid 3, dat uitgaat van de datum van de vergunning, en moet juridisch worden bevestigd ([GF-ID-ADR-10](./identification-su-adrs.html#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats)).
@@ -441,7 +425,7 @@ Deze bijlage beschrijft de [pseudoniemendienst](https://github.com/minvws/gfmodu
 | `POST /oprf/eval` | Geblindeerde invoer | OPRF-evaluatie, niet omkeerbaar | [GF Localization](./localization.html) ([GF-PSD-1](./pseudonymisation.html#gf-psd-1-evaluate-blinded-input)) |
 | *Nieuw:* pseudoniem (Lokalisatiedienst of ZR) bij een omkeerbaar pseudoniem | Omkeerbaar pseudoniem van de aanvrager | JWE met de OPRF-evaluatie en de `blind_factor`, zoals bij GF-PSD-1. Nog niet in de voorbeeldimplementatie. | SG-ID-4, SG-ID-5 |
 | `POST /saml-exchange/reversible-pseudonym` | SAML-assertie van DigiD, versleuteld voor de PRS | Omkeerbaar pseudoniem. Nu nog een mock, die geen pseudoniem maakt. | SG-ID-1 |
-| `POST /exchange/reversible-pseudonym` | BSN, of een omkeerbaar pseudoniem van de aanvrager | Omkeerbaar pseudoniem | SG-ID-2, SG-ID-3, SG-ID-7 |
+| `POST /exchange/reversible-pseudonym` | BSN, of een omkeerbaar pseudoniem van de aanvrager | Omkeerbaar pseudoniem | SG-ID-2, SG-ID-7 |
 | `POST /exchange/irreversible-pseudonym` | BSN, of een omkeerbaar pseudoniem van de aanvrager | Niet-omkeerbaar pseudoniem | – |
 | `POST /exchange/personal-id` | Omkeerbaar pseudoniem van de aanvrager | BSN | SG-ID-6 |
 
@@ -449,7 +433,7 @@ Elk verzoek noemt de ontvanger met `recipientOrganization` (een OIN) en `recipie
 
 #### Voorbeelden
 
-Een pseudo-BSN maken van een BSN (SG-ID-2 en SG-ID-3), hier voor de bronhouder zelf:
+Een pseudo-BSN maken van een BSN (SG-ID-2), hier voor de bronhouder:
 
 ```
 POST [pd-base-url]/exchange/reversible-pseudonym HTTP/1.1
@@ -511,11 +495,10 @@ De PRS antwoordt met `201 Created` en `Content-Type: application/jwe`. De ontsle
 |---|---|---|---|---|---|
 | SG-ID-1 | Verkrijgen | `/saml-exchange/reversible-pseudonym` | VAD | SAML-assertie van DigiD | Bronhouder |
 | SG-ID-2 | Verkrijgen | `/exchange/reversible-pseudonym` | BD | BSN | Bronhouder |
-| SG-ID-3 | Verkrijgen | `/exchange/reversible-pseudonym` | Bronhouder | BSN | Bronhouder |
 | SG-ID-4 | Zeggenschapscheck | Nieuwe functie (zie [Functies](#functies)) | Bronhouder | Pseudo-BSN (bronhouder) | Zeggenschapsregister |
 | SG-ID-5 | Lokalisatie | Nieuwe functie (zie [Functies](#functies)) | Bronhouder | Pseudo-BSN (bronhouder) | Lokalisatiedienst |
 | SG-ID-6 | Re-identificatie | `/exchange/personal-id` | Bronhouder, met de verklaring van de HDAB | Pseudo-BSN (SPE) | Bronhouder |
 | SG-ID-6 | Re-identificatie bij een niet-BSN-verwerkende bronhouder | `/exchange/reversible-pseudonym` | Bronhouder, met de verklaring van de HDAB | Pseudo-BSN (SPE) | Bronhouder |
-| SG-ID-7 | Datauitgifte | `/exchange/reversible-pseudonym` | Bronhouder, met het verzoek van de HDAB | Pseudo-BSN (bronhouder) | HDAB, met de gegevensvergunning als scope |
+| SG-ID-7 | Datauitgifte | `/exchange/reversible-pseudonym` | Bronhouder, met het verzoek van de HDAB | Pseudo-BSN (bronhouder) of BSN | HDAB, met de gegevensvergunning als scope |
 
 > **Let op:** In SG-ID-6 en SG-ID-7 controleert de PRS een bewijs van de HDAB: de verklaring bij een nevenbevinding en het verzoek bij datauitgifte. In SG-ID-6 is de aanvrager bovendien niet de organisatie waaraan het pseudo-BSN (SPE) is uitgegeven. De voorbeeldimplementatie ondersteunt beide nog niet: zij zet een pseudoniem alleen om of terug voor de organisatie waaraan het is uitgegeven (zie [Regels](#regels)).

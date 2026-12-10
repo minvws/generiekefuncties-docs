@@ -1,6 +1,6 @@
 **Concept** · 25 november 2026
 
-Dit document legt de ontwerpbeslissingen vast voor de identificatie en koppeling van deelnemers bij secundair gebruik van gezondheidsgegevens. Het is de basis voor [GF Identificatie voor Secundair Gebruik](./identification-su.html) (hierna: de SG-pagina), die de beslissingen uitwerkt in communicatiepatronen. Per beslissing staan de vraag, de opties, het besluit, de reden, de toets aan de EHDS en de gevolgen. Elke beslissing is getoetst aan de tekst van de EHDS ([Verordening (EU) 2025/327](https://eur-lex.europa.eu/eli/reg/2025/327/oj)) zelf. Waar richtlijnen (TEHDAS2), afsprakenstelsels (Health-RI) of de praktijk (ZorgTTP) eisen toevoegen of de verordening strikter uitleggen, staat dat apart. De bijlagen beschrijven de onderzochte referentiemodellen en de bronnen, en vatten voor wetgevers samen welke regelgeving het ontwerp vraagt ([bijlage C](#bijlage-c-samenvatting-voor-wetgevers)).
+Dit document legt de ontwerpbeslissingen vast voor de identificatie en koppeling van deelnemers bij secundair gebruik van gezondheidsgegevens. Het is de basis voor [GF Identificatie voor Secundair Gebruik](./identification-su.html) (hierna: de SG-pagina), die de beslissingen uitwerkt in communicatiepatronen. Per beslissing staan de vraag, de opties, het besluit, de reden, de toets aan de EHDS en de gevolgen. Elke beslissing is getoetst aan de tekst van de EHDS ([Verordening (EU) 2025/327](https://eur-lex.europa.eu/eli/reg/2025/327/oj)) zelf. Waar richtlijnen (TEHDAS2), afsprakenstelsels (Health-RI) of de praktijk (ZorgTTP) eisen toevoegen of de verordening strikter uitleggen, staat dat apart. De bijlagen beschrijven de onderzochte referentiemodellen en de bronnen, en vatten voor wetgevers samen welke verwerkingen van het BSN het ontwerp vraagt ([bijlage C](#bijlage-c-samenvatting-voor-wetgevers)).
 {: .ig-lead}
 
 > **Let op:** Dit is een concept. De [aannames](#aannames) zijn nog niet juridisch bevestigd. Wijzigt een beslissing, dan wordt de SG-pagina daarop aangepast.
@@ -38,11 +38,6 @@ Dit document legt de ontwerpbeslissingen vast voor de identificatie en koppeling
   - [A.6 Andere landen](#a6-andere-landen)
 - [Bijlage B: Bronnen](#bijlage-b-bronnen)
 - [Bijlage C: Samenvatting voor wetgevers](#bijlage-c-samenvatting-voor-wetgevers)
-  - [C.1 Begrippen](#c1-begrippen)
-  - [C.2 Wat de verordening al regelt](#c2-wat-de-verordening-al-regelt)
-  - [C.3 Wat moet worden geregeld](#c3-wat-moet-worden-geregeld)
-  - [C.4 Bestaande regelgeving die wordt geraakt](#c4-bestaande-regelgeving-die-wordt-geraakt)
-  - [C.5 Open juridische vragen](#c5-open-juridische-vragen)
 
 # Aanleiding
 
@@ -573,151 +568,21 @@ Voor dit ontwerp laat PEP zien dat omzetten en terugzetten ook kan zonder een ce
 
 # Bijlage C: Samenvatting voor wetgevers
 
-Deze bijlage vat samen welke regelgeving dit ontwerp vraagt: welke grondslagen nieuw moeten worden gemaakt, en welke bestaande wetten worden geraakt. Zij is bedoeld voor wetgevingsjuristen, en volgt de terminologie van de verordening (Verordening (EU) 2025/327) en van het wetsvoorstel [Wet op het gezondheidsinformatiestelsel](https://www.internetconsultatie.nl/ehds/b1) (Wet GIS, consultatieversie mei 2026). Het is een inventarisatie vanuit het ontwerp, geen juridisch advies. De [aannames](#aannames) zijn nog niet juridisch bevestigd.
+Deze bijlage vat samen welke verwerkingen van het burgerservicenummer (BSN) dit ontwerp vraagt: per doel wie het BSN verwerkt, hoe, en met welke waarborgen. Zij is bedoeld voor wetgevingsjuristen, en volgt waar mogelijk de terminologie van de verordening (Verordening (EU) 2025/327) en van het wetsvoorstel [Wet op het gezondheidsinformatiestelsel](https://www.internetconsultatie.nl/ehds/b1) (Wet GIS): *gegevenshouder* voor de bronhouder, en *lokalisatieregister (NVI)* voor de Lokalisatiedienst. Het is een inventarisatie vanuit het ontwerp, geen juridisch advies. De [aannames](#aannames) zijn nog niet juridisch bevestigd.
 
-## C.1 Begrippen
+*P = primair gebruik, S = secundair gebruik.*
 
-Dit document gebruikt werktermen. De tabel geeft de overeenkomende term in de verordening en de Wet GIS. De termen *gegevensvergunning* en *gegevensgebruiker* volgen de Wet GIS al.
+| Doel | P/S | Functionele eisen: wie verwerkt het BSN, en hoe | Waarborgen |
+|---|---|---|---|
+| **Een pseudo-BSN verkrijgen**, voor gegevenshouders zonder BSN en de Dienst voor Toegang, als basis voor de andere doelen. | P en S | **Een BSN-dienst** (een aan te wijzen partij met toegang tot de SBV-Z of de BV BRP): zoekt voor een gegevenshouder zonder BSN het BSN op bij geboortedatum, geboortenaam en geslacht, ook voor bestaande datasets.<br/>**DigiD en de VAD** (aan te wijzen op grond van de Wdo): sturen bij het inloggen het BSN versleuteld door naar de PRS, voor de Dienst voor Toegang en voor gegevenshouders zonder BSN die contact hebben met de persoon, zoals apps, registers, cohorten en biobanken (artikel 51, lid 1, EHDS).<br/>**PRS** (betrouwbare derde, artikel 66, lid 3, EHDS): maakt van het BSN het pseudo-BSN. | Het BSN gaat alleen naar de PRS, zonder andere persoonsgegevens. De gegevenshouder zonder BSN, de Dienst voor Toegang en de VAD kunnen het BSN niet lezen. Per ontvanger een ander pseudo-BSN. Regels voor geen of meer treffers. Geen opslag van BSN of koppeltabel. |
+| **Het bevragen van het zeggenschapsregister**: vóór het beschikbaar stellen voor zorg of voor een gegevensvergunning, vóór levering aan een kwaliteitsregistratie (artikel 11q Wkkgz) en vóór het in kennis stellen na een significante bevinding. De persoon bekijkt en wijzigt er zijn keuzes via de Dienst voor Toegang.<br/>**Het bevragen van en registreren bij het lokalisatieregister (NVI)**. De persoon ziet zo via de Dienst voor Toegang bij welke gegevenshouders gegevens over hem staan. | P en S | **Gegevenshouder met BSN**: leidt van het BSN een geblindeerde waarde af, met software van de PRS.<br/>**PRS**: evalueert die waarde, of zet het pseudo-BSN van een gegevenshouder zonder BSN of van de Dienst voor Toegang om naar het niet-omkeerbare pseudoniem voor het register. | De PRS ziet het BSN niet als de gegevenshouder het blindeert. De registers krijgen geen BSN. De PRS zet een pseudo-BSN alleen om voor de partij waaraan het is uitgegeven. |
+| **Toegang van de persoon tot zijn gegevens** bij gegevenshouders, via de Dienst voor Toegang (artikel 3 en 4 EHDS) | P | **PRS**: zet het pseudo-BSN van de Dienst voor Toegang om naar het BSN of het pseudo-BSN dat de gegevenshouder kent.<br/>**Gegevenshouder met BSN**: ontvangt het BSN, versleuteld voor hem. | Versleuteld voor de gegevenshouder: de Dienst voor Toegang kan het niet lezen. |
+| **Beschikbaar stellen aan de HDAB voor een gegevensvergunning**, door upload naar de SPE (artikel 60, lid 1, artikel 68, lid 7, en artikel 73, lid 2, EHDS) | S | **Gegevenshouder**: laat het BSN of zijn pseudo-BSN, met het verzoek van de HDAB, omzetten.<br/>**PRS**: zet het om naar het pseudoniem voor de gegevensvergunning. | Alleen op verzoek van de HDAB; de PRS controleert dat de gegevenshouder voor die vergunning mag leveren. Per vergunning een ander pseudoniem. Vooraf het zeggenschapsregister bevragen (opt-out). |
+| **De persoon of zijn behandelaar in kennis stellen na een significante bevinding** (artikel 58, lid 3, EHDS) | S | **PRS**: zet het pseudoniem voor de gegevensvergunning terug naar het BSN, of naar het pseudo-BSN van een gegevenshouder zonder BSN.<br/>**Gegevenshouder met BSN**: ontvangt het BSN, versleuteld voor hem. | Alleen met een verklaring van de HDAB. Vooraf het zeggenschapsregister bevragen (recht op niet-weten). |
 
-| In dit document | In de verordening en de Wet GIS |
-|---|---|
-| Bronhouder | Houder van gezondheidsgegevens, kortweg gegevenshouder (artikel 2, tweede lid, onderdeel t, van de verordening) |
-| BSN-verwerkende bronhouder | Gegevenshouder die het burgerservicenummer verwerkt op grond van de Wet aanvullende bepalingen verwerking persoonsgegevens in de zorg (Wabvpz), zoals een zorgaanbieder |
-| Niet-BSN-verwerkende bronhouder | Gegevenshouder die het burgerservicenummer niet mag verwerken, zoals een ontwikkelaar van een wellnessapp of een onderzoekscohort |
-| Gegevensgebruiker | Gebruiker van gezondheidsgegevens (artikel 2, tweede lid, onderdeel u, van de verordening) |
-| HDAB | Gezondheidsdata-autoriteit, in haar taak als instantie voor toegang tot gezondheidsgegevens (artikel 55 van de verordening; artikel 2.1.1, tweede lid, onderdeel b, Wet GIS) |
-| SPE | Beveiligde verwerkingsomgeving (artikel 73 van de verordening) |
-| Datauitgifte | Het beschikbaar stellen van elektronische gezondheidsgegevens door de gegevenshouder aan de Gezondheidsdata-autoriteit (artikel 60, eerste lid, en artikel 68, zevende lid, van de verordening) |
-| Deelnemer | Natuurlijke persoon; de betrokkene in de zin van de AVG |
-| Nevenbevinding | Significante bevinding in verband met de gezondheid van een natuurlijke persoon (artikel 58, derde lid, en artikel 61, vijfde lid, van de verordening) |
-| Recht op niet-weten | Het recht te verzoeken om niet van significante bevindingen in kennis te worden gesteld (artikel 58, derde lid, van de verordening) |
-| Opt-out voor secundair gebruik | Opt-outrecht (artikel 71 van de verordening) |
-| Zeggenschapsregister (ZR) | Opt-out-mechanisme (artikel 71, tweede lid, van de verordening), dat ook het verzoek vastlegt om niet in kennis te worden gesteld |
-| Pseudonimisatiedienst (PRS) | Betrouwbare derde: *"een instantie die als betrouwbare derde overeenkomstig het nationale recht optreedt"* (artikel 66, derde lid, van de verordening) |
-| Pseudo-BSN | Geen begrip in de verordening of de Wet GIS. Een gepseudonimiseerd gegeven (artikel 4, onder 5, AVG), en daarmee een persoonsgegeven (overweging 26 AVG) |
-| Vertrouwde Authenticatie Dienst (VAD) | Geen begrip in de verordening of de Wet GIS. Let op: in artikel 1 van de Wet digitale overheid (Wdo) is een *authenticatiedienst* een partij die op basis van een identificatiemiddel een authenticatieverklaring afgeeft. De VAD in dit ontwerp is dat niet; een regeling kiest dus beter een andere naam |
-| BSN-dienst (BD) | Geen begrip in de verordening of de Wet GIS |
-| Dienst voor Toegang (DvT) | Dienst voor toegang tot elektronische gezondheidsgegevens (artikel 4 van de verordening; hoofdstuk 3, § 2, Wet GIS) |
+**Geen leesbaar BSN** ontvangen: het zeggenschapsregister, het lokalisatieregister (NVI), de HDAB, de SPE, de Dienst voor Toegang en de VAD.
 
-## C.2 Wat de verordening al regelt
-
-- *Beschikbaar stellen.* De gegevenshouder stelt elektronische gezondheidsgegevens op verzoek beschikbaar aan de Gezondheidsdata-autoriteit, overeenkomstig een gegevensvergunning (artikel 60, eerste lid, en artikel 68, zevende lid, van de verordening). Volgens overweging 52 is dat een wettelijke verplichting in de zin van artikel 6, eerste lid, onder c, AVG, in overeenstemming met artikel 9, tweede lid, onder i en j, AVG. Volgens de memorie van toelichting bij de Wet GIS is het ook de wettelijke basis om het medisch beroepsgeheim te doorbreken.
-- *Geen koppelkenmerk of techniek.* De verordening schrijft niet voor waarmee wordt gekoppeld, wie pseudonimiseert of hoe het opt-outrecht wordt gecontroleerd ([Toetsing aan de EHDS](#toetsing-aan-de-ehds)).
-- *Verwijzingen naar het nationale recht.* Op drie plaatsen laat de verordening de regeling uitdrukkelijk aan de lidstaat:
-  - de betrouwbare derde die de informatie heeft om de pseudonimisering terug te draaien (artikel 66, derde lid);
-  - de voorwaarden waaronder de gegevenshouder een natuurlijke persoon in kennis stelt van een significante bevinding (artikel 58, derde lid);
-  - het opt-out-mechanisme (artikel 71, tweede lid).
-- *Het burgerservicenummer valt erbuiten.* Voor het gebruik van het burgerservicenummer gelden artikel 87 AVG, artikel 46 UAVG, de Wet algemene bepalingen burgerservicenummer (Wabb) en de Wabvpz.
-
-De Wet GIS is de eerste tranche van de uitvoeringswetgeving. Zij stelt de Gezondheidsdata-autoriteit in en regelt het toezicht. Volgens de memorie van toelichting volgen de nadere invulling van de artikelen 56 tot en met 72 van de verordening en het opt-outrecht in de tweede tranche. Het wetsvoorstel bevat daarvoor al lege paragrafen. De punten in C.3 horen dus grotendeels in de tweede tranche.
-
-## C.3 Wat moet worden geregeld
-
-| | Onderwerp | Plaats in de Wet GIS (voorstel) |
-|---|---|---|
-| 1 | Burgerservicenummer bij secundair gebruik door de zorgaanbieder | Hoofdstuk 4, § 4 (gebruik burgerservicenummer voor secundair gebruik) |
-| 2 | De pseudonimisatiedienst als betrouwbare derde | Hoofdstuk 4, § 3 (aanvullende waarborgen elektronische gezondheidsgegevens) en § 4; voor primair gebruik hoofdstuk 3, § 5 |
-| 3 | Pseudo-BSN bij gegevenshouders zonder burgerservicenummer | Hoofdstuk 4, § 3 of § 4 |
-| 4 | De BSN-dienst | Hoofdstuk 4, § 4 |
-| 5 | De authenticatiedienst en DigiD | Hoofdstuk 3, § 7 (identificatie en authenticatie), hoofdstuk 4, § 4, en de bijlage bij de Wdo |
-| 6 | Het opt-outrecht en het zeggenschapsregister | Hoofdstuk 5 (rechten van burgers), naast § 2 (opt-outrecht primair gebruik); de plicht van de gegevenshouder in hoofdstuk 4 |
-| 7 | Significante bevindingen | Hoofdstuk 4, § 3, of hoofdstuk 5 |
-| 8 | Lokalisatie bij secundair gebruik | Hoofdstuk 4, in samenhang met de lokalisatie bij primair gebruik in hoofdstuk 3 |
-| 9 | Toezicht | Hoofdstuk 7 (toezicht en handhaving) |
-
-**1. Burgerservicenummer bij secundair gebruik door de zorgaanbieder** ([GF-ID-ADR-1](#gf-id-adr-1-waarmee-wordt-gekoppeld), [GF-ID-ADR-9](#gf-id-adr-9-wie-re-identificeert-bij-een-nevenbevinding), [GF-ID-ADR-10](#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats))
-
-De zorgaanbieder verwerkt het burgerservicenummer om te waarborgen dat de persoonsgegevens bij de verlening van zorg op de cliënt betrekking hebben (artikel 4 Wabvpz). Voor een ander doel mag het alleen als de wet dat doel bepaalt (artikel 46 UAVG). Te regelen is dat de zorgaanbieder, en elke andere gegevenshouder die het burgerservicenummer mag verwerken, het burgerservicenummer ook gebruikt om:
-- het bij het beschikbaar stellen door de pseudonimisatiedienst te laten omzetten naar het pseudoniem voor de gegevensvergunning;
-- het zeggenschapsregister te raadplegen over het opt-outrecht en over het verzoek om niet in kennis te worden gesteld;
-- de natuurlijke persoon bij secundair gebruik te lokaliseren;
-- de natuurlijke persoon na een significante bevinding terug te vinden.
-
-**2. De pseudonimisatiedienst als betrouwbare derde** ([GF-ID-ADR-4](#gf-id-adr-4-wie-is-verantwoordelijk-voor-de-pseudonimisatiedienst) tot en met [GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem))
-
-Alleen de Gezondheidsdata-autoriteit of een betrouwbare derde *"overeenkomstig het nationale recht"* mag de informatie hebben om de pseudonimisering terug te draaien (artikel 66, derde lid, van de verordening). Een overeenkomst met de Gezondheidsdata-autoriteit is daarom niet genoeg. Te regelen:
-- de aanwijzing van één pseudonimisatiedienst als betrouwbare derde, los van de Gezondheidsdata-autoriteit;
-- haar taken: een pseudo-BSN maken, het omzetten naar het pseudoniem voor een andere ontvanger, het terugzetten naar het burgerservicenummer, en een niet-omkeerbaar pseudoniem maken voor de lokalisatiedienst en het zeggenschapsregister;
-- de bevoegdheid om daarvoor het burgerservicenummer te verwerken;
-- haar rol onder de AVG: zelfstandig verwerkingsverantwoordelijke, of verwerker van de gegevenshouder of van de Gezondheidsdata-autoriteit (overweging 79 van de verordening);
-- de waarborgen: omzetten naar het pseudoniem voor een gegevensvergunning alleen op verzoek van de Gezondheidsdata-autoriteit (artikel 68, zevende lid), terugzetten alleen met haar verklaring (punt 7), en geen opslag van het burgerservicenummer of van een koppeltabel;
-- nadere regels over sleutelbeheer, beveiliging en logging, bij of krachtens algemene maatregel van bestuur.
-
-Dezelfde dienst maakt bij primair gebruik het pseudoniem voor de lokalisatiedienst. Die taak hoort in hoofdstuk 3, § 5 (gebruik burgerservicenummer voor primair gebruik).
-
-**3. Pseudo-BSN bij gegevenshouders zonder burgerservicenummer** ([GF-ID-ADR-2](#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte), [GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn))
-
-Zonder pseudo-BSN kan een gegevenshouder die het burgerservicenummer niet mag verwerken, het opt-outrecht niet per natuurlijke persoon toepassen en de persoon na een significante bevinding niet terugvinden. Zijn gegevens kunnen dan alleen op persoonskenmerken worden gekoppeld. De verordening verplicht hem niet om alleen voor het opt-outrecht aanvullende gegevens te verkrijgen (artikel 71, achtste lid). Een plicht moet daarom in het nationale recht staan, en ook steunen op het koppelen en op significante bevindingen. Te regelen:
-- de plicht om bij de inschrijving van een natuurlijke persoon een pseudo-BSN te verkrijgen, via de authenticatiedienst of de BSN-dienst, en dat te bewaren;
-- voor bestaande gegevens: de plicht om het pseudo-BSN bij het beschikbaar stellen op te vragen via de BSN-dienst;
-- de categorieën gegevenshouders waarvoor de plicht geldt (artikel 51 van de verordening);
-- de doeleinden waarvoor de gegevenshouder het pseudo-BSN gebruikt, en het verbod om het voor andere doeleinden te gebruiken of buiten de pseudonimisatiedienst om te koppelen;
-- dat de plicht geen plicht inhoudt om andere persoonskenmerken vast te leggen (artikel 5, eerste lid, onder c, AVG).
-
-Schrijft de wet het gebruik van het pseudo-BSN voor, dan kan het een *"nummer dat ter identificatie van een persoon bij wet is voorgeschreven"* worden (artikel 46 UAVG). Het mag dan alleen worden gebruikt voor de doeleinden die de wet bepaalt.
-
-**4. De BSN-dienst** ([GF-ID-ADR-2](#gf-id-adr-2-vooraf-registreren-of-koppelen-bij-uitgifte), [GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn))
-
-Een partij die geen overheidsorgaan is, mag het burgerservicenummer alleen gebruiken als dat bij of krachtens de wet is voorgeschreven (artikel 1, onderdeel d, onder 2°, Wabb). Te regelen:
-- de aanwijzing van de BSN-dienst en haar taak: bij persoonskenmerken het burgerservicenummer opzoeken of een burgerservicenummer controleren, en het door de pseudonimisatiedienst laten omzetten naar een pseudo-BSN;
-- de toegang tot de voorzieningen van de beheervoorziening burgerservicenummer (artikel 3, eerste lid, onder c en d, Wabb), zoals zorgaanbieders die hebben via het register van artikel 14 Wabvpz, of tot de basisregistratie personen;
-- de afhandeling als er geen of meer treffers zijn.
-
-**5. De authenticatiedienst en DigiD** ([GF-ID-ADR-3](#gf-id-adr-3-hoe-verkrijgt-een-bronhouder-zonder-bsn-een-pseudo-bsn))
-
-DigiD mag alleen worden gebruikt voor de toegang tot elektronische dienstverlening door bestuursorganen en aangewezen organisaties (artikel 8, eerste lid, Wdo). Zorgaanbieders zijn aangewezen voor de taken waarvoor zij op grond van de Wabvpz het burgerservicenummer gebruiken (bijlage bij artikel 2, tweede lid, onderdeel a, Wdo). Een authenticatiedienst voor gegevenshouders zonder burgerservicenummer is niet aangewezen. Te regelen of na te gaan:
-- de aanwijzing van de authenticatiedienst als aangewezen organisatie (artikel 2, zesde lid, Wdo), of een categorie in de bijlage bij de Wdo (artikel 2, vierde lid, Wdo);
-- of het inloggen met DigiD om een pseudo-BSN aan een gegevenshouder te laten verstrekken, toegang is tot een elektronische dienst van de authenticatiedienst of van de gegevenshouder;
-- of het doorsturen van een burgerservicenummer dat voor de pseudonimisatiedienst is versleuteld, een verwerking van het burgerservicenummer door de authenticatiedienst is, en zo ja, de bevoegdheid daartoe;
-- de samenhang met de dienst voor toegang tot elektronische gezondheidsgegevens, die dezelfde authenticatiedienst gebruikt (hoofdstuk 3, § 2 en § 7, Wet GIS).
-
-**6. Het opt-outrecht en het zeggenschapsregister** ([GF-ID-ADR-7](#gf-id-adr-7-omkeerbaar-of-niet-omkeerbaar), [GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem), [GF-ID-ADR-10](#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats))
-
-De lidstaat voorziet in een opt-out-mechanisme (artikel 71, tweede lid, van de verordening). Volgens de memorie van toelichting wordt het opt-outrecht voor primair en secundair gebruik in de tweede tranche uitgewerkt. Het wetsvoorstel heeft nu alleen een paragraaf voor het opt-outrecht bij primair gebruik (hoofdstuk 5, § 2). Te regelen:
-- het zeggenschapsregister als opt-out-mechanisme voor secundair gebruik, en de beheerder ervan;
-- dat het register de natuurlijke persoon kent onder een niet-omkeerbaar pseudoniem van de pseudonimisatiedienst, en niet onder het burgerservicenummer; dat is hetzelfde pseudoniem als bij primair gebruik;
-- dat de natuurlijke persoon zijn keuzes vastlegt via een burgerinterface, met DigiD en de authenticatiedienst;
-- de plicht van de gegevenshouder om vóór het beschikbaar stellen per natuurlijke persoon het register te raadplegen;
-- het peilmoment.
-
-*Peilmoment.* Dit ontwerp toetst het opt-outrecht op het moment van beschikbaarstelling. De verordening gaat uit van het moment waarop de gegevensvergunning is afgegeven (artikel 71, derde lid), en verplicht de gegevenshouder om de gegevens overeenkomstig de vergunning beschikbaar te stellen (artikel 60, eerste lid). Overweging 52 laat strengere maatregelen en aanvullende waarborgen op nationaal niveau toe, maar met het oog op de gevoeligheid van bepaalde gegevens. Of het peilmoment bij beschikbaarstelling daaronder valt, moet worden nagegaan. Kan het niet, dan bewaart het register de datum van de opt-out, en stuurt de gegevenshouder de datum van de gegevensvergunning mee.
-
-**7. Significante bevindingen** ([GF-ID-ADR-7](#gf-id-adr-7-omkeerbaar-of-niet-omkeerbaar), [GF-ID-ADR-9](#gf-id-adr-9-wie-re-identificeert-bij-een-nevenbevinding), [GF-ID-ADR-10](#gf-id-adr-10-waar-en-wanneer-vindt-de-zeggenschapscheck-plaats))
-
-De gegevenshouder stelt de natuurlijke persoon of de gezondheidswerker die hem behandelt in kennis *"onder de in het nationale recht vastgelegde voorwaarden"* (artikel 58, derde lid, van de verordening). De natuurlijke persoon heeft het recht te verzoeken om niet in kennis te worden gesteld. Te regelen:
-- de voorwaarden waaronder de gegevenshouder in kennis stelt, en dat hij daarover beslist;
-- de bevoegdheid van de gegevenshouder om de pseudonimisatiedienst het pseudoniem uit de beveiligde verwerkingsomgeving te laten terugzetten naar het burgerservicenummer of naar zijn eigen pseudo-BSN;
-- de verklaring van de Gezondheidsdata-autoriteit dat de melding via haar is gekomen, als voorwaarde voor het terugzetten, en haar taak om die verklaring af te geven;
-- de registratie van het verzoek om niet in kennis te worden gesteld in het zeggenschapsregister, en de plicht van de gegevenshouder om dat verzoek te raadplegen voordat hij in kennis stelt;
-- welke gegevenshouder in kennis stelt als de gegevens uit meer bronnen komen.
-
-**8. Lokalisatie bij secundair gebruik** ([GF-ID-ADR-8](#gf-id-adr-8-voor-wie-geldt-een-pseudoniem))
-
-De lokalisatiedienst is ingericht voor primair gebruik. Bij secundair gebruik zoekt een gegevenshouder met hetzelfde pseudoniem, en vindt hij ook de vermeldingen die zorgaanbieders voor primair gebruik hebben geregistreerd. Verdere verwerking voor wetenschappelijk onderzoek of statistische doeleinden geldt volgens de AVG niet als onverenigbaar met het oorspronkelijke doel (artikel 5, eerste lid, onder b, met artikel 89, eerste lid, AVG). Dat dekt niet alle doeleinden van artikel 53 van de verordening, zoals beleidsvorming of onderwijs. Te regelen:
-- de taak van de lokalisatiedienst bij secundair gebruik;
-- dat een zoekvraag bij secundair gebruik alleen kan binnen een gegevensvergunning, en dat de gegevenshouders die de natuurlijke persoon hebben geregistreerd, de zoekvraag aan die vergunning toetsen;
-- dat de pseudonimisatiedienst voor een gegevenshouder met alleen een pseudo-BSN het pseudoniem voor de lokalisatiedienst maakt.
-
-**9. Toezicht**
-
-Het toezicht op de pseudonimisatiedienst, de BSN-dienst, de authenticatiedienst en het zeggenschapsregister moet worden belegd, naast het toezicht van de Autoriteit persoonsgegevens op de naleving van de AVG.
-
-## C.4 Bestaande regelgeving die wordt geraakt
-
-| Regeling | Bepaling | Gevolg |
-|---|---|---|
-| AVG | Artikel 87 | De lidstaat kan voorwaarden stellen aan de verwerking van een nationaal identificatienummer, met passende waarborgen. Dat is de ruimte voor de regeling in C.3, punt 1 tot en met 5. |
-| UAVG | Artikel 46 | Het burgerservicenummer mag alleen worden gebruikt voor doeleinden die de wet bepaalt. De Wet GIS moet die doeleinden bij secundair gebruik bepalen. Mogelijk geldt dit ook voor een pseudo-BSN dat de wet voorschrijft (C.3, punt 3). |
-| Wabb | Artikel 1, onderdeel d, en artikel 12 | Een partij die geen overheidsorgaan is, is alleen gebruiker van het burgerservicenummer als de wet het gebruik voorschrijft. De gebruiker vergewist zich ervan dat het nummer bij de persoon hoort. Dit raakt de pseudonimisatiedienst, de BSN-dienst en mogelijk de authenticatiedienst. |
-| Wabvpz | Artikel 4 en artikel 14 | Het doel van het gebruik van het burgerservicenummer door de zorgaanbieder uitbreiden naar secundair gebruik, in de Wabvpz of in de Wet GIS. De toegang tot de BSN-voorzieningen via het register van artikel 14 eventueel openstellen voor de BSN-dienst. |
-| Wdo | Artikel 1, artikel 2, artikel 8 en de bijlage | De authenticatiedienst aanwijzen. Het begrip *authenticatiedienst* in artikel 1 heeft een andere betekenis. |
-| Wet basisregistratie personen | Autorisatie | Alleen als de BSN-dienst de basisregistratie personen raadpleegt. |
-| Wet GIS | Artikel 1.1 | Begripsbepalingen toevoegen voor de pseudonimisatiedienst, het pseudo-BSN, de BSN-dienst, de authenticatiedienst en het zeggenschapsregister. |
-
-## C.5 Open juridische vragen
-
-- **Aanname 1.** Is een pseudo-BSN geen burgerservicenummer in de zin van de Wabb, zodat het gebruik ervan geen grondslag voor het burgerservicenummer vraagt? Zie ook C.3, punt 3, over artikel 46 UAVG.
-- **Aanname 2.** Vraagt het omzetten van het burgerservicenummer naar een pseudo-BSN, en terug, voor secundair gebruik een wettelijke grondslag? Dit document gaat daarvan uit (C.3, punt 1 tot en met 4).
-- **Peilmoment.** Mag de nationale wet het opt-outrecht toetsen op het moment van beschikbaarstelling (C.3, punt 6)?
-- **Versleuteld burgerservicenummer.** Verwerkt de authenticatiedienst het burgerservicenummer als zij een voor de pseudonimisatiedienst versleuteld burgerservicenummer doorstuurt (C.3, punt 5)?
-- **Gegevens zonder pseudo-BSN.** Mag een gegevenshouder gegevens beschikbaar stellen van een natuurlijke persoon voor wie de BSN-dienst geen eenduidige treffer vindt, en voor wie hij het zeggenschapsregister dus niet kan raadplegen? Het opt-outrecht geldt als de gegevens *"in een dataset kunnen worden geïdentificeerd"* (artikel 71, derde lid), en een gegevenshouder hoeft niet alleen voor het opt-outrecht aanvullende gegevens te verkrijgen (artikel 71, achtste lid).
+**Daarnaast te regelen**, zonder dat het om een verwerking van het BSN gaat:
+- de aanwijzing van de PRS als betrouwbare derde, en haar rol onder de AVG;
+- de plicht van gegevenshouders zonder BSN om een pseudo-BSN te verkrijgen, te bewaren en alleen voor deze doelen te gebruiken;
+- het toezicht op de PRS, de VAD, de rol van BSN-dienst en het zeggenschapsregister.
