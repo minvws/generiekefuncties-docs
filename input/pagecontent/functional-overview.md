@@ -123,13 +123,9 @@ De generieke functies staan niet op zichzelf:
 
 | Generieke functie | Status in deze IG | Voor zorgaanbieders | Technische specificatie | Ontwerpdocumenten |
 |---|---|---|---|---|
-| Identificatie | Concept; Pseudonimisering: FO/TO Lokalisatie 0.9.0 | | [Identification](identification.html), [Pseudonymisation](pseudonymisation.html) | Pseudonimisering: [generiekefuncties.nl/lokalisatie](https://www.generiekefuncties.nl/lokalisatie) |
-| Authenticatie | Concept | [Handboek Authenticatie](authentication-functional.html) | [Authentication](authentication.html) | [Notitie harmonisatie](authenticatie-en-autorisatie-eOverdracht-BgZ-vMT-DICIO-20260818.html), [vervolgnotitie](authenticatie-en-autorisatie-vervolg-mandaat-clientregistratie.html) |
-| Autorisatie | Nog niet uitgewerkt | | | |
-| Zeggenschap | Concept | | [Citizen Data Control](citizen-data-control.html) | [Ontwerpbeslissingen](citizen-data-control-adrs.html) |
-| Lokalisatie | Concept (FO/TO 0.9.0) | | [Localization](localization.html) | [generiekefuncties.nl/lokalisatie](https://www.generiekefuncties.nl/lokalisatie) |
+| Authenticatie | Trial use voor eOverdracht/BgZ | [Handboek Authenticatie](authentication-functional.html) | [Authentication](authentication.html) | [Notitie harmonisatie](authenticatie-en-autorisatie-eOverdracht-BgZ-vMT-DICIO-20260818.html), [vervolgnotitie](authenticatie-en-autorisatie-vervolg-mandaat-clientregistratie.html) |
+| Lokalisatie | Ballot (FO/TO 0.9.0) | | [Localization](localization.html) | [generiekefuncties.nl/lokalisatie](https://www.generiekefuncties.nl/lokalisatie) |
 | Adressering | Trial use (FO/TO 1.0.0) | [Handboek Adressering](csd-handbook.html) | [Care Service Directory](csd.html) | [generiekefuncties.nl/adressering](https://www.generiekefuncties.nl/adressering) |
-| Logging | Nog niet uitgewerkt; de eisen staan nu per functie, zoals in [Logging](authentication.html#logging) | | | |
 {: .grid}
 
 Een concept kan nog flink veranderen. De wijzigingen per versie staan in de [Release Notes](release-notes.html).
