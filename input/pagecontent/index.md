@@ -1,6 +1,8 @@
 This FHIR Implementation Guide specifies the technical components of the generic functions (in Dutch: "generieke functies") for data availability in the Dutch healthcare system. The generic functions are specified in a national programme led by the Dutch Ministry of Health, Welfare and Sport (VWS). This guide currently covers the generic functions Care Service Directory, Localization and Pseudonymisation.
 {: .ig-lead}
 
+> **Care providers and service providers:** for a short, non-technical overview (in Dutch) of all generic functions, how they work together and what you need to do, see [Generieke functies in het kort](functional-overview.html).
+
 ### Generic functions in this guide
 
 #### Care Service Directory

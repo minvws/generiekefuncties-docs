@@ -2,6 +2,8 @@ GF Authentication specifies how two healthcare providers establish each other's 
 {: .ig-lead}
 
 > **Note:** This page is a draft. It is based on version 0.95 of the memo [*Harmonisatie van authenticatie en autorisatie voor de gegevensuitwisselingen BgZ en eOverdracht*](./authenticatie-en-autorisatie-eOverdracht-BgZ-vMT-DICIO-20260818.html), approved by MT DICIO on 18 August 2026, and on version 0.6.0 (draft, 23 November 2026) of the follow-up memo [*Vervolg harmonisatie: clientregistratie en machtiging*](./authenticatie-en-autorisatie-vervolg-mandaat-clientregistratie.html), whose [proposal](./authenticatie-en-autorisatie-vervolg-mandaat-clientregistratie.html#voorstel-machtiging-in-het-tokenrequest-en-de-protected-resource-metadata) it specifies. The memos explain the choices; this page only specifies what is needed to implement them. A basic understanding of OAuth 2.0 and FHIR is assumed.
+>
+> **Care providers:** for a non-technical guide (in Dutch) on the role of GF Authentication in the trust model of the health information system, designating a trusted service provider and mandating service providers, see the [Handboek Authenticatie voor zorgaanbieders](authentication-functional.html).
 
 ### Scope
 

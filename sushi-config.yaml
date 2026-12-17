@@ -52,6 +52,9 @@ pages:
   index.md:
     title: Home
 
+  functional-overview.md:
+    title: Generieke functies in het kort
+
 
 
 
@@ -73,6 +76,9 @@ pages:
 
   # bulk-export.md:
   #   title: Bulk Export
+
+  authentication-functional.md:
+    title: Authenticatie voor zorgaanbieders
 
   authentication.md:
     title: Authentication (V&O)
@@ -152,6 +158,8 @@ parameters:
 # │ property below.                                                                                │
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
+  Overview: functional-overview.html
+
   Identification:
     Identification of actors: identification.html
     # Identification without BSN: identification-su.html
@@ -159,6 +167,7 @@ menu:
     Pseudonymisation: pseudonymisation.html
 
   Authentication:
+    Handbook: authentication-functional.html
     Authentication: authentication.html
     BgZ-eOverdracht: authentication-bgz-eoverdracht.html
     Resource signing: signing.html

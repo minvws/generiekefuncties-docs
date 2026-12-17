@@ -12,6 +12,7 @@ Dit handboek ondersteunt zorgaanbieders bij het voorbereiden, inrichten en beher
 
 | Onderwerp | Waar vindt u het? |
 |---|---|
+| Alle generieke functies in het kort: hoe ze samenwerken en wat u per functie doet | [Generieke functies in het kort](functional-overview.html) |
 | Wat Adressering is, welke adresgegevens u beheert, welke rol u en uw IT-dienstverleners hebben en welke stappen u zet | Dit handboek |
 | Technische specificatie: actoren, transacties, FHIR-profielen, waardenlijsten en voorbeelden | De technische handleiding: [Care Service Directory](csd.html) in deze Implementation Guide (IG) |
 | Functionele en technische ontwerpbeslissingen en de onderbouwing daarvan | Het FO en TO Adressering op [www.generiekefuncties.nl/adressering](https://www.generiekefuncties.nl/adressering) |
@@ -22,21 +23,7 @@ Dit handboek herhaalt de technische specificatie en de ontwerpbeslissingen niet,
 
 ### Generieke functies
 
-Om gezondheidsgegevens veilig, betrouwbaar en gecontroleerd digitaal uit te wisselen, zijn zorgbrede afspraken, standaarden en voorzieningen nodig. Het ministerie van VWS legt deze vast in de generieke functies. Een generieke functie beschrijft **wat** er nodig is om gegevens uit te wisselen. Gemeenschappelijke voorzieningen, zoals het Landelijk Register Zorgaanbieders (LRZa), geven daar in de praktijk invulling aan: **hoe** het werkt.
-
-Er zijn zes generieke functies. Elke functie beantwoordt een eigen vraag:
-
-| Generieke functie | Welke vraag beantwoordt deze functie? |
-|---|---|
-| Identificatie & Authenticatie | Wie is de persoon of organisatie, en is die wie hij zegt te zijn? |
-| Autorisatie | Welke gegevens mag iemand inzien of gebruiken? |
-| Toestemming | Heeft de patiënt toestemming gegeven voor het delen van zijn gegevens? |
-| Lokalisatie | Welke zorgaanbieder heeft gegevens over deze patiënt? |
-| **Adressering** | **Waar kan ik terecht met een zorgvraag, en wat is de juiste digitale bestemming?** |
-| Logging | Wie heeft welke gegevens geraadpleegd of uitgewisseld, wanneer en waarom? |
-{: .grid}
-
-De generieke functies werken samen. Als ze allemaal zijn ingericht, kunnen gegevens veilig en volgens wet- en regelgeving landelijk worden uitgewisseld. Niet alle generieke functies zijn al even ver uitgewerkt. Hoe Adressering samenhangt met de andere functies, leest u in [Relatie met andere functies en voorzieningen](#relatie-met-andere-functies-en-voorzieningen).
+Adressering is een van de generieke functies: zorgbrede afspraken van het ministerie van VWS voor veilige en betrouwbare digitale gegevensuitwisseling. Wat de generieke functies zijn, hoe ze samenwerken en wat u per functie doet, leest u in [Generieke functies in het kort](functional-overview.html). Hoe Adressering samenhangt met de andere functies, leest u in [Relatie met andere functies en voorzieningen](#relatie-met-andere-functies-en-voorzieningen).
 
 
 ### De generieke functie Adressering
@@ -76,16 +63,11 @@ U hoeft uw adresgegevens dus niet meer voor elk platform of elke dienst apart in
 
 #### Andere generieke functies
 
-Zo hangt Adressering samen met de andere generieke functies:
+Hoe de generieke functies samenwerken, staat in [Generieke functies in het kort](functional-overview.html#hoe-werken-ze-samen). Voor Adressering is vooral van belang:
 
-| Generieke functie | Relatie met Adressering |
-|---|---|
-| Identificatie & Authenticatie | Adressering herkent zorgaanbieders aan de nummers uit de bronregisters: het KvK-nummer en het URA-nummer (Dezi-register). |
-| Autorisatie | Adressering vertelt *waar* een dienst bereikbaar is, niet *wie* er gebruik van mag maken. Welke voorwaarden en beveiligingseisen gelden, volgt uit het afsprakenstelsel waarbinnen de uitwisseling plaatsvindt. |
-| Toestemming | Geen directe relatie. Adressering bevat geen patiëntgegevens. |
-| Lokalisatie | Lokalisatie geeft per patiënt of cliënt de zorgaanbieders (bronhouders) die gegevens over hem of haar hebben. Adressering geeft vervolgens de digitale adressen waar die gegevens kunnen worden opgevraagd. Lokalisatie gebruikt Adressering ook om relevante zorgaanbieders te selecteren, bijvoorbeeld op type zorgaanbieder of zorgdienst. Zie [Lokalisatie](localization.html). |
-| Logging | Geen directe relatie. |
-{: .grid}
+- Adressering herkent zorgaanbieders aan de nummers uit de bronregisters: het KvK-nummer en het URA-nummer (Dezi-register).
+- Adressering vertelt *waar* een dienst bereikbaar is, niet *wie* er gebruik van mag maken. Welke voorwaarden en beveiligingseisen gelden, volgt uit Authenticatie, Autorisatie en het afsprakenstelsel waarbinnen de uitwisseling plaatsvindt.
+- Lokalisatie gebruikt Adressering om relevante zorgaanbieders te selecteren, bijvoorbeeld op type zorgaanbieder of zorgdienst, en om hun digitale adressen te vinden (zie hieronder). Adressering bevat zelf geen patiëntgegevens.
 
 #### Digitaal verwijzen, overdragen, notificeren en dossiers opvragen
 
@@ -254,7 +236,7 @@ flowchart LR
 
 #### Machtigen van IT-dienstverleners
 
-Alle IT-dienstverleners die voor u adresgegevens in het LRZa bijwerken, of daar een kopie van maken, machtigt u. Zo krijgen zij de rechten om gegevens te schrijven en/of te lezen. U keurt een machtiging één keer goed bij uw vertrouwde dienstverlener. Dat is de partij die namens u machtigingen uitgeeft, met de sleutel van uw UZI-servercertificaat. Dat kan ook uw eigen IT-afdeling zijn. Zolang uw goedkeuring geldt, wordt de machtiging elke drie maanden automatisch vernieuwd. Uw IT-dienstverleners regelen de techniek; zie [Obtaining a mandate](authentication-mandate.html).
+Alle IT-dienstverleners die voor u adresgegevens in het LRZa bijwerken, of daar een kopie van maken, machtigt u. Zo krijgen zij de rechten om gegevens te schrijven en/of te lezen. U keurt een machtiging één keer goed bij uw vertrouwde dienstverlener. Dat is de partij die namens u machtigingen uitgeeft, met de sleutel van uw UZI-servercertificaat. Dat kan ook uw eigen IT-afdeling zijn. Zolang uw goedkeuring geldt, wordt de machtiging elke drie maanden automatisch vernieuwd. Hoe machtigen werkt, leest u in het [Handboek Authenticatie](authentication-functional.html#machtigen-van-it-dienstverleners); uw IT-dienstverleners vinden de techniek in [Obtaining a mandate](authentication-mandate.html).
 
 Voor Adressering zijn er twee soorten machtigingen:
 
@@ -388,7 +370,7 @@ Het digitaal ondertekenen van wijzigingen (zie [Resource signing](signing.html))
 | Data Source | De technische rol van het adresboek-bronsysteem. |
 | Dezi-register | Register van het CIBG waarin onder meer het URA-nummer van zorgaanbieders staat. |
 | Endpoint (digitaal adres) | Het adres waarop een systeem berichten ontvangt of waar gegevens kunnen worden opgevraagd. |
-| Generieke functie | Zorgbrede afspraak over wat nodig is voor veilige, betrouwbare en gestandaardiseerde gegevensuitwisseling, zoals Adressering of Lokalisatie. |
+| Generieke functie | Zorgbrede afspraak over wat er nodig is en hoe het moet werken voor veilige, betrouwbare en gestandaardiseerde gegevensuitwisseling, vastgelegd in een functionele beschrijving en technische specificaties, zoals Adressering of Lokalisatie. |
 | IT-dienstverlener | Een leverancier van een EPD, ECD, HIS, adresboekapplicatie of andere dienst die een of meer rollen in Adressering vervult. |
 | KvK Handelsregister | Register van de Kamer van Koophandel, bron voor organisaties en vestigingen in Adressering. |
 | Locatie | Een fysieke plek waar zorg wordt geleverd, zoals een vestiging, gebouw, afdeling of kamer. |
