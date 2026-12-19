@@ -6,6 +6,19 @@
 
 Every published version, with its guide, release notes and NPM package, is listed in the [publication history](https://fhir.generiekefuncties.nl/history.html).
 
+### Version: 26.3.0
+- [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.3.0)
+- [Compare this version to 26.2.0](https://github.com/minvws/generiekefuncties-docs/compare/26.2.0...26.3.0)
+#### Significant changes:
+- General; reorganized the navigation around identification, authentication, authorization, addressing and localization, with links to their related topics. Some draft specifications were added for secondary use and consent (zeggenschap); they are not visible in the navigation menu. These are published to enable  stakeholders to start reviewing. 
+- Identification; added the draft GF [Identification](identification.html) to specify how a person should be identified and/or searched/matched at custodians. For secondary use, a draft [Identification for secondary use](identification-su.html) and [design decisions](identification-su-adrs.html) were added (not in navigation menu). It describes communication patterns for parties that can't process BSN's to obtain a pseudo-BSN and use it for the consent check, localization, re-identification and data release, with the parties that process the BSN.
+- Pseudonymisation; the client authenticates to the PRS as specified in [GF Authentication](authentication.html), with the scope `prs:oprf-pseudonym` and the purpose and mandate code of the transaction for which it obtains the pseudonym. **Breaking:** `recipientOrganization` is now the [service provider identifier](authentication.html#service-provider-identifier) of the recipient instead of `oin:<OIN>`, which changes the derived pseudonyms. Added a [use case for secondary use](pseudonymisation.html#use-case-secondary-use-with-a-custodian-specific-pseudo-bsn).
+- Authentication; added the purpose `HQUALIMP` with its [mandate codes](authentication.html#mandate-codes), and extended the mandate codes to registering and searching at the NVI and consulting consents. For a resource server that serves no care provider, such as the NVI, the LRZa Directory, the Citizen Data Control Register or the PRS, `locations_organization_id` is the service provider identifier of its operator.
+- Authorization; the main authorization page and the secondary-use authorization page are placeholders pending further documentation.
+- Care Services; **breaking:** the LRZa Directory authorizes with mandates as specified in [GF Authentication](authentication.html): `HSYSADMIN-custodian` and `HSYSADMIN-user` replace `lrza-careprovider-admin` and `lrza-endpoint-admin`. An `OrganizationAffiliation` no longer grants rights, and the NL GF Authorization Type CodeSystem is removed. See [Authentication and authorization](csd.html#authentication-and-authorization).
+- Localization; clients authenticate to the NVI with mandates as specified in [GF Authentication](authentication.html), with the purposes `TREAT`, `ETREAT`, `PATRQT`, `HRESCH` or `HQUALIMP`; the NVI passes the purpose of a search on in the Authorization Decision. **Breaking:** `meta.source` is now the URL of the client's Client ID Metadata Document. See [Authentication and Authorization](localization.html#authentication-and-authorization).
+- Citizen Data Control; added the draft [GF Citizen Data Control](citizen-data-control.html) specification (Generieke Functie Zeggenschap), with profiles for consent for primary use (`TREAT`) and secondary use (`HQUALIMP` and `HRESCH`), the Citizen Data Control Register CapabilityStatement, examples with screenshots of a prototype citizen interface, and the design decisions in [GF Zeggenschap: ontwerpbeslissingen](citizen-data-control-adrs.html) (in Dutch).
+
 ### Version: 26.2.0
 - [Source code](https://github.com/minvws/generiekefuncties-docs/tree/26.2.0)
 - [Compare this version to 26.1.1](https://github.com/minvws/generiekefuncties-docs/compare/26.1.1...26.2.0)

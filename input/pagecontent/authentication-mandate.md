@@ -35,7 +35,7 @@ A care provider SHOULD publish the Mandate Issuer of each trusted service provid
 - `managingOrganization`: the trusted service provider;
 - as address the OpenID4VCI Credential Issuer Identifier of the Mandate Issuer.
 
-Who may register this `Endpoint` follows from the rules of [GF Care Service Directory](./csd.html): the care provider itself in the LRZa portal, or a service provider with the right to manage the care provider's endpoints.
+Who may register this `Endpoint` follows from the rules of [GF Care Service Directory](./csd.html#authentication-and-authorization): the trusted service provider registers it as its own Endpoint (mandate code `HSYSADMIN-user`), and the care provider refers to it from its `Organization`, through a service provider with the mandate code `HSYSADMIN-custodian`.
 
 The publication only tells service providers where to request a mandate. It grants no rights, and does not limit who can sign a mandate.
 

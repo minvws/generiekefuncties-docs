@@ -50,4 +50,5 @@ Demographic and clinical Patient data is not part of this profile."""
 * managingOrganization.identifier.value 1..1
 * link ..0
 * meta.source 1..1
-* meta.source ^short = "URI identifying the OAuth client that registered this localization Patient."
+* meta.source ^short = "The client_id of the OAuth client that registered this localization Patient: the URL of its Client ID Metadata Document."
+* meta.source ^definition = "The `client_id` of the OAuth client that registered this localization Patient. As in GF Authentication, this is the URL of the client's Client ID Metadata Document."

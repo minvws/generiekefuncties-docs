@@ -1,16 +1,19 @@
 Instance: nl-gf-localization-repository-patient
 InstanceOf: CapabilityStatement
 Usage: #definition
-* version = "20261008"
+* version = "20261207"
 * title = "Localization Service (Patient)"
 * status = #active
-* date = "2026-10-08"
+* date = "2026-12-07"
 * description = """Dutch requirements for a Localization Service that registers and searches localization records as Patient resources."""
 * kind = #requirements
 * fhirVersion = #4.0.1
 * format[+] = #application/fhir+json
 * rest
   * mode = #server
+  * security
+    * service = http://terminology.hl7.org/CodeSystem/restful-security-service#OAuth "OAuth"
+    * description = """Clients SHALL authenticate as specified in [GF Authentication](authentication.html): over mTLS, with an access token requested with the JWT bearer grant, the mandate of the care provider on whose behalf they act, and a `purpose_of_use`. Registration and maintenance (create, delete, search by `_source`) accept `TREAT`, `PATRQT`, `HRESCH` or `HQUALIMP`, with the mandate code `TREAT-custodian`, `PATRQT-custodian`, `HRESCH-custodian` or `HQUALIMP-custodian` for that purpose. Data-user search accepts `TREAT`, `ETREAT`, `PATRQT`, `HRESCH` or `HQUALIMP`, with the mandate code `TREAT-user`, `ETREAT-user`, `PATRQT-user`, `HRESCH-user` or `HQUALIMP-user` for that purpose. See [Authentication and authorization](localization.html#authentication-and-authorization)."""
   * resource[+]
     * insert Expectation(SHALL)
     * type = #Patient
@@ -20,7 +23,7 @@ Usage: #definition
     * interaction[+]
       * insert Expectation(SHALL)
       * code = #create
-      * documentation = """SHALL support conditional create with `If-None-Exist: identifier=[custodian-assigned identifier]&_source=[client URI]`, so a registering client cannot create duplicate registrations."""
+      * documentation = """SHALL support conditional create with `If-None-Exist: identifier=[custodian-assigned identifier]&_source=[client_id]`, so a registering client cannot create duplicate registrations."""
     * interaction[+]
       * insert Expectation(SHALL)
       * code = #delete
@@ -45,4 +48,4 @@ Usage: #definition
       * name = "_source"
       * definition = "http://hl7.org/fhir/SearchParameter/Resource-source"
       * type = #uri
-      * documentation = "Search by the registering OAuth client URI in meta.source for record maintenance."
+      * documentation = "Search by the `client_id` of the registering OAuth client (the URL of its Client ID Metadata Document) in meta.source, for record maintenance."

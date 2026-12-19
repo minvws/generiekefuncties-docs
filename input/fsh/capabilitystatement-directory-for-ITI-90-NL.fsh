@@ -1,10 +1,10 @@
 Instance: nl-gf-directory-for-ITI-90-NL
 InstanceOf: CapabilityStatement
 Usage: #definition
-* version = "20250828"
+* version = "20261207"
 * title = "Directory capability [ITI-90-NL] for Update Client actor"
 * status = #active
-* date = "2025-08-28"
+* date = "2026-12-07"
 * description = "ITI-90-NL; Dutch profile of the IHE ITI mCSD ITI-90 endpoint. Note that this CapabilityStatement excludes nearly all search parameters. This search interaction SHOULD only be used to retrieve the latest state of all resources of a specific type. For the initial load the server SHALL page results: it SHALL include `Bundle.link` with relation `next` until all results are returned, enforcing a maximum page size (advertised by the server; value in the LRZa SLA)."
 * kind = #requirements
 * fhirVersion = #4.0.1
@@ -13,6 +13,9 @@ Usage: #definition
 * rest
   * mode = #server
   * documentation = "ITI-90-NL; Dutch profile of the IHE ITI mCSD ITI-90 endpoint. Note that this CapabilityStatement excludes nearly all search parameters. This search interaction SHOULD only be used to retrieve the latest state of all resources of a specific type."
+  * security
+    * service = http://terminology.hl7.org/CodeSystem/restful-security-service#OAuth "OAuth"
+    * description = """An Update Client SHALL authenticate as specified in [GF Authentication](authentication.html): over mTLS, with an access token requested with the JWT bearer grant, `purpose_of_use` `HSYSADMIN` and a mandate with the code `HSYSADMIN-user` of a care provider. See [Authentication and authorization](csd.html#authentication-and-authorization)."""
   * resource[+]
     * insert Expectation(SHALL)
     * type = #Organization
@@ -77,7 +80,7 @@ Usage: #definition
     * insert Expectation(SHALL)
     * type = #OrganizationAffiliation
     * supportedProfile[+] = Canonical(NlGfOrganizationAffiliation)
-    * documentation = "."
+    * documentation = "Relationships between organizations, for example care providers that collaborate in a region."
     * interaction[+]
       * insert Expectation(SHALL)
       * code = #search-type

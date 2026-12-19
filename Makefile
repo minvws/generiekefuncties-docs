@@ -1,5 +1,12 @@
+# The latest IG Publisher release, from the redirect of GitHub's releases/latest page.
+# Pin a version with: make builder PUBLISHER_VERSION=3.0.10
+PUBLISHER_VERSION ?= $(shell curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/HL7/fhir-ig-publisher/releases/latest | sed 's|.*/tag/||')
+
 builder:
-	docker build -t ig-builder .
+	@version="$(PUBLISHER_VERSION)"; \
+	test -n "$$version" || { echo "Could not determine the IG Publisher version; set PUBLISHER_VERSION" >&2; exit 1; }; \
+	echo "IG Publisher $$version"; \
+	docker build --build-arg PUBLISHER_VERSION="$$version" -t ig-builder .
 
 ig:
 	mkdir -p ./output
